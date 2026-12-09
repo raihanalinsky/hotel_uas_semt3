@@ -39,12 +39,23 @@ switch ($page) {
         $DashboardController->index();
         break;
 
-    case 'booking':
+
+    // reservasi
+
+    //add reservasi
+    case 'add-reservation':
         if (!isset($_SESSION["full_name"])) {
             header("Location: index.php?page=login");
             exit;
         }
-        $ReservationController->index();
+        switch ($method) {
+            case 'POST':
+                // $ReservationController->create();
+                break;
+            case 'GET':
+                $ReservationController->addViewReservation();
+                break;
+        }
         break;
 
 
@@ -155,7 +166,31 @@ switch ($page) {
         $TypeRoomController->delete();
         break;
 
-    // Default
+
+    // Guest
+    // tampilan guest / tamu
+    case 'guest':
+        $GuestController->index();
+        break;
+
+    case 'add-guest':
+
+        switch ($method) {
+            case 'POST':
+                $GuestController->create();
+                break;
+            case 'GET':
+                $GuestController->createGuest();
+                break;
+        }
+        break;
+
+    case 'delete-guest':
+        $GuestController->delete();
+        break;
+
+
+        // Default
 
     default:
         http_response_code(404);

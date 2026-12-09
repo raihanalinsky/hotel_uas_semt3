@@ -84,7 +84,7 @@
                             <ul id="menuReservasi" class="collapse second-level submenu-level-2">
 
                                 <li class="sidebar-item">
-                                    <a class="sidebar-link" href="index.php?page=booking">
+                                    <a class="sidebar-link" href="index.php?page=reservation">
                                         <i class="mdi mdi-view-list"></i>
                                         <span class="hide-menu">List Reservasi</span>
                                     </a>
@@ -159,6 +159,39 @@
                                         </li>
 
                                     </ul>
+                                </li>
+
+                            </ul>
+                        </li>
+
+
+                        <!-- DATA Guest -->
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow"
+                                data-bs-toggle="collapse"
+                                href="javascript:void(0)"
+                                data-bs-target="#menuGuest"
+                                role="button"
+                                aria-expanded="false"
+                                aria-controls="menuGuest">
+                                <i class="mdi mdi-bed"></i>
+                                <span class="hide-menu">Data Tamu</span>
+                            </a>
+
+                            <ul id="menuGuest" class="collapse second-level submenu-level-2">
+
+                                <li class="sidebar-item">
+                                    <a class="sidebar-link" href="index.php?page=guest">
+                                        <i class="mdi mdi-view-list"></i>
+                                        <span class="hide-menu">List Tamu</span>
+                                    </a>
+                                </li>
+
+                                <li class="sidebar-item">
+                                    <a class="sidebar-link" href="index.php?page=add-guest">
+                                        <i class="mdi mdi-plus-circle"></i>
+                                        <span class="hide-menu">Tambah Tamu</span>
+                                    </a>
                                 </li>
 
                             </ul>

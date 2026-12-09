@@ -114,7 +114,7 @@ include "../app/layouts/navbar.php"; ?>
                                     </label>
 
                                     <select name="room_type_id" id="room_type_id" class="form-control">
-                                        <option selected>Pilih tipe kamar</option>
+                                        <option disabled selected>Pilih tipe kamar</option>
                                         <?php
                                         if (!empty($data)) { ?>
                                             <?php foreach ($data as $row) { ?>
@@ -122,7 +122,7 @@ include "../app/layouts/navbar.php"; ?>
                                             <?php } ?>
                                         <?php } else {
                                         ?>
-                                            <option value="">Tidak ada Data
+                                            <option value="" disabled>Tidak ada Data
                                             </option>
                                         <?php } ?>
                                     </select>
@@ -162,7 +162,7 @@ include "../app/layouts/navbar.php"; ?>
                                     </label>
 
                                     <select name="room_status" id="room_status" class="form-control">
-                                        <option value="" selected>Pilih Status</option>
+                                        <option value="" disabled selected>Pilih Status</option>
                                         <option value="AVAILABLE">Tersedia</option>
                                         <option value="OCCUPIED">Terisi</option>
                                         <option value="MAINTENANCE">Perbaikan</option>

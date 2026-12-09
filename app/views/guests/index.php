@@ -1,0 +1,134 @@
+<?php
+
+/**
+ * @var mixed $data_guests
+ */
+
+?>
+
+<?php include "../app/layouts/navbar.php"; ?>
+<?php include "../app/layouts/sidebar.php"; ?>
+<?php if (isset($_SESSION["status"])) { ?>
+
+    <script>
+        Swal.fire({
+
+            icon: '<?= $_SESSION["status"] ?>',
+            title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
+            text: '<?= $_SESSION["message_guest"] ?>',
+            confirmButtonText: 'Woke boss!'
+        });
+    </script>
+
+    <?php
+    // Hapus session setelah ditampilkan
+    unset($_SESSION["message_guest"]);
+    unset($_SESSION["status"]);
+    ?>
+<?php } ?>
+<div class="preloader">
+    <div class="lds-ripple">
+        <div class="lds-pos"></div>
+        <div class="lds-pos"></div>
+    </div>
+</div>
+<div class="page-wrapper">
+    <div class="container-fluid">
+        <div class="page-breadcrumb">
+            <div class="row">
+                <div class="col-12 d-flex no-block align-items-center">
+
+                    <div>
+                        <h4 class="page-title mb-0">
+                            Daftar Tamu
+                        </h4>
+
+                        <small class="text-muted">
+                            Melihat Tamu secara Real Time
+                        </small>
+                    </div>
+
+                    <div class="ms-auto text-start">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item">
+                                    <a href="#">Home</a>
+                                </li>
+
+                                <li class="breadcrumb-item active"
+                                    aria-current="page">
+                                    Daftar Tamu
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 p-2">
+            <div class="card">
+                <!-- <div class="card-body">
+                    <a href="index.php?page=category-room" class="btn btn-info">
+                        Daftar Kategori Kamar
+                    </a>
+                    <a href="index.php?page=add-category-room" class="btn btn-info">
+                        Tambah Kategori Kamar
+                    </a>
+                    <a href="index.php?page=rooms" class="btn btn-secondary">
+                        Daftar Kamar
+                    </a>
+                    <a href="index.php?page=add-room" class="btn btn-info">
+                        Tambah Kamar
+                    </a>
+                </div> -->
+                <div class="card-body">
+                    <h5 class="card-title">Tabel Tamu</h5>
+                    <div class="table-responsive">
+                        <table id="zero_config" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Tipe Identitas</th>
+                                    <th>Nomor Identitas</th>
+                                    <th>Email</th>
+                                    <th>No HP</th>
+                                    <th>Alamat</th>
+                                    <th>Opsi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php $no = 1; foreach ($data_guests as $row) { ?>
+                                    <tr>
+                                        <td><?= $no++?></td>
+                                        <td><?= $row["full_name"] ?></td>
+                                        <td><?= $row["identity_type"] ?></td>
+                                        <td><?= $row["identity_number"] ?></td>
+                                        <td><?= $row["email"] ?></td>
+                                        <td><?= $row["phone"] ?></td>
+                                        <td><?= $row["address"] ?></td>
+                                        <td>
+                                            <div class="d-grid gap-2" style="width: fit-content;">
+                                                <a href="index.php?page=edit-guest&guest_id=<?= $row['guest_id'] ?>" class="btn btn-info w-100">
+                                                    Edit
+                                                </a>
+
+                                                <form action="index.php?page=delete-guest" method="POST" class="m-0">
+                                                    <input type="hidden" name="guest_id" value="<?= $row['guest_id'] ?>">
+                                                    <button type="submit" class="btn btn-warning w-100">Delete</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php } ?>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php include "../app/layouts/footer.php"; ?>
+</div>
