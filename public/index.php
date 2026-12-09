@@ -1,0 +1,118 @@
+<?php
+
+require_once "../app/bootstrap.php";
+
+//Routing
+$page = $_GET["page"] ?? "login";
+$method = $_SERVER["REQUEST_METHOD"];
+
+switch ($page) {
+
+    //authentikasi
+    case 'login':
+        if (isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=dashboard");
+            exit;
+        }
+
+        switch ($method) {
+            case 'POST':
+                $AuthController->login();
+                break;
+
+            case 'GET':
+                $AuthController->index();
+                break;
+        }
+
+    case 'logout':
+        $AuthController->logout();
+        break;
+
+    // Side Bar
+
+    case 'dashboard':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $DashboardController->index();
+        break;
+
+    // case 'booking':
+    //     if (!isset($_SESSION["full_name"])) {
+    //         header("Location: index.php?page=login");
+    //         exit;
+    //     }
+    //     $ReservationController->index();
+    //     break;
+
+    // room
+    //tampilan Seluruh data Ruangan / Kamar
+    case 'rooms':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        $RoomController->index();
+        break;
+
+    // tampilan untuk menambahkan kamar
+    case 'add-room':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        $RoomController->addViewRoom();
+        break;
+
+    //tampilan seluruh data kategori kamar
+    case 'category-room':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        $TypeRoomController->index();
+        break;
+
+    //menambahkan kategori kamar
+    case 'add-category-room':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        switch ($method) {
+            case 'POST':
+                $TypeRoomController->create();
+                break;
+            case 'GET':
+                $TypeRoomController->createView();
+                break;
+        }
+
+        //edit kategori room
+
+    case 'edit-room-category':
+        switch ($method) {
+            case 'POST':
+                $TypeRoomController->update();
+                break;
+            case 'GET':
+                $TypeRoomController->updateView();
+                break;
+        }
+
+    case 'delete-room-category':
+        $TypeRoomController->delete();
+
+        // Default
+
+    default:
+        http_response_code(404);
+        require_once "../app/html/ltr/error-404.html";
+        break;
+}

@@ -1,13 +1,3 @@
-<?php
-session_start();
-
-//mengecek apakah sudah login atau belum
-if (isset($_SESSION["username"]) || isset($_SESSION["name"])){
-    header("Location: dashboard.php");
-}
-
-
-?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -17,8 +7,9 @@ if (isset($_SESSION["username"]) || isset($_SESSION["name"])){
 
     <title>Login | Mercure Tangerang Centre Hotel</title>
 
-    <link rel="icon" type="../image/png" href="../assets/images/favicon.png">
-    <link href="../dist/css/style.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link href="dist/css/style.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
         * {
@@ -163,6 +154,22 @@ if (isset($_SESSION["username"]) || isset($_SESSION["name"])){
 </head>
 
 <body>
+    <?php if (isset($_SESSION["error_login"])) { ?>
+        <!-- Panggil CDN SweetAlert2 terlebih dahulu jika belum ada di <head> -->
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal Login',
+                text: '<?= $_SESSION["error_login"]; ?>', // Diapit tanda kutip PHP
+                confirmButtonText: 'OK'
+            });
+        </script>
+
+        <?php
+        // Hapus session setelah ditampilkan
+        unset($_SESSION["error_login"]);
+        ?>
+    <?php } ?>
 
     <div class="main-wrapper">
 
@@ -191,7 +198,7 @@ if (isset($_SESSION["username"]) || isset($_SESSION["name"])){
                         Silakan masuk untuk mengakses sistem hotel.
                     </div>
 
-                    <form class="form-horizontal" action="../process/process_login.php" method="POST">
+                    <form class="form-horizontal" action="index.php?page=login" method="POST">
 
                         <div class="form-group">
 
@@ -208,8 +215,7 @@ if (isset($_SESSION["username"]) || isset($_SESSION["name"])){
                                     name="username"
                                     class="form-control"
                                     placeholder="Masukkan username"
-                                    required
-                                >
+                                    required>
 
                             </div>
 
@@ -230,8 +236,7 @@ if (isset($_SESSION["username"]) || isset($_SESSION["name"])){
                                     name="password"
                                     class="form-control"
                                     placeholder="Masukkan password"
-                                    required
-                                >
+                                    required>
 
                             </div>
 
@@ -254,34 +259,10 @@ if (isset($_SESSION["username"]) || isset($_SESSION["name"])){
 
     </div>
 
-    <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
-    <script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- <script>
-
-        $(".preloader").fadeOut();
-
-        // Login and Recover Password
-
-        $('#to-recover').on("click", function (e) {
-
-            e.preventDefault();
-
-            $("#loginform").slideUp();
-            $("#recoverform").fadeIn();
-
-        });
-
-        $('#to-login').on("click", function (e) {
-
-            e.preventDefault();
-
-            $("#recoverform").hide();
-            $("#loginform").fadeIn();
-
-        });
-
-    </script> -->
 
 </body>
+
 </html>
