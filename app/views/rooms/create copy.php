@@ -33,14 +33,14 @@
                 <div class="row">
                     <div class="col-12 d-flex no-block align-items-center">
                         <div>
-                            <h4 class="page-title mb-0">Booking Kamar</h4>
-                            <small class="text-muted">Membuat Pesanan Kamar secara Real Time</small>
+                            <h4 class="page-title mb-0">Tambah Kamar</h4>
+                            <small class="text-muted">Menambah Kamar secara Real Time</small>
                         </div>
                         <div class="ms-auto text-start">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb mb-0">
                                     <li class="breadcrumb-item"><a href="#">Home</a></li>
-                                    <li class="breadcrumb-item active" aria-current="page">Booking</li>
+                                    <li class="breadcrumb-item active" aria-current="page">Tambah Kamar</li>
                                 </ol>
                             </nav>
                         </div>

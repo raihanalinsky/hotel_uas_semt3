@@ -1,8 +1,9 @@
 <?php
+
 /**
  *  @var mixed $result
 
-*/
+ */
 
 include "../app/layouts/navbar.php"; ?>
 
@@ -69,6 +70,9 @@ include "../app/layouts/navbar.php"; ?>
                         <div class="card-body">
                             <a href="index.php?page=category-room" class="btn btn-info">
                                 Daftar Kategori Kamar
+                            </a>
+                            <a href="index.php?page=add-category-room" class="btn btn-info">
+                                Tambah Kategori Kamar
                             </a>
                             <a href="index.php?page=rooms" class="btn btn-info">
                                 Daftar Kamar

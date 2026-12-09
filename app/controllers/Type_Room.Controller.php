@@ -11,13 +11,13 @@ class TypeRoomController
     {
         $categories = $this->type_room_Service->getAllCategory();
 
-        require "../app/views/type_room/index.php";
+        require_once "../app/views/type_room/index.php";
     }
 
     // Menampilkan form tambah
     public function createView()
     {
-        require "../app/views/type_room/create.php";
+        require_once "../app/views/type_room/create.php";
     }
 
     // Memproses penambahan kategori
@@ -59,7 +59,7 @@ class TypeRoomController
     {
         $id = $_GET["room_type_id"];
         $result = $this->type_room_Service->findTypeById($id);
-        require "../app/views/type_room/update.php";
+        require_once "../app/views/type_room/update.php";
     }
     public function update()
     {

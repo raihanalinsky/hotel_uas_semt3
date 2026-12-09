@@ -39,15 +39,18 @@ switch ($page) {
         $DashboardController->index();
         break;
 
-    // case 'booking':
-    //     if (!isset($_SESSION["full_name"])) {
-    //         header("Location: index.php?page=login");
-    //         exit;
-    //     }
-    //     $ReservationController->index();
-    //     break;
+    case 'booking':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $ReservationController->index();
+        break;
+
+
 
     // room
+
     //tampilan Seluruh data Ruangan / Kamar
     case 'rooms':
         if (!isset($_SESSION["full_name"])) {
@@ -65,8 +68,46 @@ switch ($page) {
             exit;
         }
 
-        $RoomController->addViewRoom();
+        switch ($method) {
+            case 'POST':
+                $RoomController->create();
+                break;
+            case 'GET':
+                $RoomController->addViewRoom();
+                break;
+        }
         break;
+
+    case 'edit-room':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        switch ($method) {
+            case 'POST':
+                $RoomController->update();
+                break;
+            case 'GET':
+                $RoomController->updateView();
+                break;
+        }
+        break;
+
+
+    //delete room
+    case 'delete-room':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        $RoomController->delete();
+        break;
+
+
+
+    // kategori room
 
     //tampilan seluruh data kategori kamar
     case 'category-room':
@@ -93,8 +134,9 @@ switch ($page) {
                 $TypeRoomController->createView();
                 break;
         }
+        break;
 
-        //edit kategori room
+    //edit kategori room
 
     case 'edit-room-category':
         switch ($method) {
@@ -105,11 +147,15 @@ switch ($page) {
                 $TypeRoomController->updateView();
                 break;
         }
+        break;
+
+    //delete kategori
 
     case 'delete-room-category':
         $TypeRoomController->delete();
+        break;
 
-        // Default
+    // Default
 
     default:
         http_response_code(404);

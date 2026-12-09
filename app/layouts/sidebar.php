@@ -123,7 +123,7 @@
                                 </li>
 
                                 <li class="sidebar-item">
-                                    <a class="sidebar-link" href="index.php?page=add-rooms">
+                                    <a class="sidebar-link" href="index.php?page=add-room">
                                         <i class="mdi mdi-plus-circle"></i>
                                         <span class="hide-menu">Tambah Kamar</span>
                                     </a>

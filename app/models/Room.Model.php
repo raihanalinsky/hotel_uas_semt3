@@ -20,28 +20,52 @@ class RoomModel
         return $data;
     }
 
-    public function allRooms(){
+    public function allRooms()
+    {
         $stmt = $this->connect->query("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id");
-        $result = $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
+        return $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
+    }
+
+    public function findRoomByRoomId(string $room_id)
+    {
+        $stmt = $this->connect->prepare("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id WHERE room_id = ?");
+        $stmt->bind_param("s", $room_id);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        return $result->fetch_assoc() ?: null;
+    }
+
+    public function addRoom(int $room_type_id, string $room_number, string $floor_number, string $room_status)
+    {
+        $stmt = $this->connect->prepare("INSERT INTO rooms(room_type_id, room_number, floor, room_status) VALUES (?,?,?,?);");
+        $stmt->bind_param("isss", $room_type_id, $room_number, $floor_number, $room_status);
+        $result = $stmt->execute();
+
+        $stmt->close();
+
         return $result;
-
     }
 
-    public function findRoomByRoomNumber(string $room_number){
-        $stmt = $this->connect->prepare("SELECT * FROM rooms WHERE room_number = ?");
-        $stmt->bind_param("s", $room_number);
-        $stmt->execute();
+    public function updateRoom(int $room_id, int $room_type_id, string $room_number,string $floor_number, string $room_status)
+    {
+        $stmt = $this->connect->prepare("UPDATE rooms SET room_type_id = ?, room_number = ?, floor = ?, room_status = ? WHERE room_id = ?");
+        $stmt->bind_param("isssi", $room_type_id, $room_number, $floor_number, $room_status, $room_id);
+        $result = $stmt->execute();
 
-        $result = $stmt->get_result();
-        return $result->fetch_assoc() ?: null;
+        $stmt->close();
+
+        return $result;
     }
 
-    public function addRoom(int $room_type_id, string $room_number, int $floor_number, string $bed_type, string $smoking_status, int $accessibility_status, string $room_status, ?string $notes = null){
-        $stmt = $this->connect->prepare("INSERT INTO rooms(room_type_id, room_number, floor_number, bed_type, smoking_status, accessibility_status, room_status, notes) VALUES (?,?,?,?,?,?,?,?);");
-        $stmt->bind_param("isississ", $room_type_id, $room_number, $floor_number, $bed_type, $smoking_status, $accessibility_status, $room_status, $notes);
-        $stmt->execute();
+    public function deleteTypeRoomById(int $id)
+    {
+        $stmt = $this->connect->prepare("DELETE FROM rooms WHERE room_id = ?;");
+        $stmt->bind_param("i", $id);
+        $result = $stmt->execute();
 
-        $result = $stmt->get_result();
-        return $result->fetch_assoc() ?: null;
+        $stmt->close();
+
+        return $result;
     }
 }

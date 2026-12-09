@@ -61,7 +61,7 @@
 
                                     <li class="breadcrumb-item active"
                                         aria-current="page">
-                                        Booking
+                                        Tambah Tipe Kamar
                                     </li>
                                 </ol>
                             </nav>
@@ -82,6 +82,9 @@
                         <div class="card-body">
                             <a href="index.php?page=category-room" class="btn btn-info">
                                 Daftar Kategori Kamar
+                            </a>
+                            <a href="index.php?page=add-category-room" class="btn btn-secondary">
+                                Tambah Kategori Kamar
                             </a>
                             <a href="index.php?page=rooms" class="btn btn-info">
                                 Daftar Kamar

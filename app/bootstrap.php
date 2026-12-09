@@ -36,13 +36,13 @@ $ReservationModel = new ReservationModel($connect);
 $ReservationService = new ReservationService($ReservationModel);
 $ReservationController = new ReservationController($ReservationService);
 
-$RoomModel = new RoomModel($connect);
-$RoomService = new RoomService($RoomModel);
-$RoomController = new RoomController($RoomService);
-
-$DashboardService = new DashboardService($ReservationModel, $RoomModel);
-$DashboardController = new DashboardController($DashboardService);
-
 $TypeRoomModel = new TypeRoomModel($connect);
 $TypeRoomService = new TypeRoomService($TypeRoomModel);
 $TypeRoomController = new TypeRoomController($TypeRoomService);
+
+$RoomModel = new RoomModel($connect);
+$RoomService = new RoomService($RoomModel);
+$RoomController = new RoomController($RoomService, $TypeRoomService);
+
+$DashboardService = new DashboardService($ReservationModel, $RoomModel);
+$DashboardController = new DashboardController($DashboardService);
