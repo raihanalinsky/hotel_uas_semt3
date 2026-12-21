@@ -22,6 +22,20 @@ class TypeRoomModel
         return $result;
     }
 
+    public function checkTypeName(string $name, ?int $room_type_id = null)
+    {
+        if ($room_type_id == null) {
+            $stmt = $this->connect->prepare("SELECT * FROM room_types WHERE type_name =?;");
+            $stmt->bind_param("s", $name);
+        } else {
+            $stmt = $this->connect->prepare("SELECT * FROM room_types WHERE type_name =? AND room_type_id != ?;");
+            $stmt->bind_param("si", $name, $room_type_id);
+        }
+        $stmt->execute();
+
+        return $stmt->get_result()->num_rows > 0;
+    }
+
     public function findTypeRoomById(string $id)
     {
         $stmt = $this->connect->prepare("SELECT * FROM room_types WHERE room_type_id = ?");

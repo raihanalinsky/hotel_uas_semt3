@@ -49,19 +49,29 @@
                     </div>
 
                     <div class="ms-auto text-start">
+
                         <nav aria-label="breadcrumb">
+
                             <ol class="breadcrumb mb-0">
+
                                 <li class="breadcrumb-item">
-                                    <a href="#">Home</a>
+                                    <a href="index.php?page=dashboard">
+                                        Home
+                                    </a>
                                 </li>
 
-                                <li class="breadcrumb-item active"
-                                    aria-current="page">
+                                <li class="breadcrumb-item active">
                                     Daftar Tamu
                                 </li>
+
+
                             </ol>
+
                         </nav>
+
                     </div>
+
+
 
                 </div>
             </div>
@@ -99,9 +109,10 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php $no = 1; foreach ($data_guests as $row) { ?>
+                                <?php $no = 1;
+                                foreach ($data_guests as $row) { ?>
                                     <tr>
-                                        <td><?= $no++?></td>
+                                        <td><?= $no++ ?></td>
                                         <td><?= $row["full_name"] ?></td>
                                         <td><?= $row["identity_type"] ?></td>
                                         <td><?= $row["identity_number"] ?></td>

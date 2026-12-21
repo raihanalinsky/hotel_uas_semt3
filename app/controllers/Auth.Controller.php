@@ -27,6 +27,8 @@ class AuthController
         }
 
         $_SESSION["full_name"] = $user["full_name"];
+        $_SESSION["username"] = $user["username"];
+        $_SESSION["role"] = $user["role"];
         $_SESSION["message"] = "Selamat datang di Sistem Reservasi Hotel Mercure Tangerang";
 
         header("Location: index.php?page=dashboard");

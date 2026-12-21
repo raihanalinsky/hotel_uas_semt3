@@ -29,6 +29,22 @@ switch ($page) {
         $AuthController->logout();
         break;
 
+
+    case 'my-profile':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        switch ($method) {
+            case 'POST':
+                $UserController->updateProfile();
+                break;
+            case 'GET':
+                $UserController->index();
+                break;
+        }
+        break;
+
     // Side Bar
 
     case 'dashboard':
@@ -142,7 +158,7 @@ switch ($page) {
                 $TypeRoomController->create();
                 break;
             case 'GET':
-                $TypeRoomController->createView();
+                $TypeRoomController->createTypeRoom();
                 break;
         }
         break;
@@ -155,7 +171,7 @@ switch ($page) {
                 $TypeRoomController->update();
                 break;
             case 'GET':
-                $TypeRoomController->updateView();
+                $TypeRoomController->updateTypeRoom();
                 break;
         }
         break;
@@ -185,12 +201,34 @@ switch ($page) {
         }
         break;
 
+    case 'edit-guest':
+        switch ($method) {
+            case 'POST':
+                $GuestController->update();
+                break;
+            case 'GET':
+                $GuestController->updateGuest();
+                break;
+        }
+
+        break;
+
     case 'delete-guest':
         $GuestController->delete();
         break;
 
 
-        // Default
+    // Default
+
+    case '405':
+        http_response_code(405);
+        require_once "../app/html/ltr/error-405.html";
+        break;
+
+    case '403':
+        http_response_code(403);
+        require_once "../app/html/ltr/error-403.html";
+        break;
 
     default:
         http_response_code(404);

@@ -174,7 +174,7 @@
                                 role="button"
                                 aria-expanded="false"
                                 aria-controls="menuGuest">
-                                <i class="mdi mdi-bed"></i>
+                                <i class="mdi mdi-account"></i>
                                 <span class="hide-menu">Data Tamu</span>
                             </a>
 
@@ -189,7 +189,7 @@
 
                                 <li class="sidebar-item">
                                     <a class="sidebar-link" href="index.php?page=add-guest">
-                                        <i class="mdi mdi-plus-circle"></i>
+                                        <i class="mdi mdi-account-plus"></i>
                                         <span class="hide-menu">Tambah Tamu</span>
                                     </a>
                                 </li>
@@ -208,18 +208,50 @@
                         <span class="hide-menu">House Keeping</span>
                     </a>
                 </li>
+                <?php if ($_SESSION["role"] === "admin") { ?>
+
+                    <!-- USER Setting -->
+                    <li class="sidebar-item">
+                        <a class="sidebar-link has-arrow waves-effect waves-dark"
+                            data-bs-toggle="collapse"
+                            href="#menuUser"
+                            role="button"
+                            aria-expanded="false"
+                            aria-controls="menuUser">
+                            <i class="mdi mdi-account-outline"></i>
+                            <span class="hide-menu">Users Setting</span>
+                        </a>
+
+                        <ul id="menuUser" class="collapse first-level submenu-level-1">
+                            <li class="sidebar-item">
+                                <a href="index" class="sidebar-link">
+                                    <i class="mdi mdi-all-inclusive"></i>
+                                    <span class="hide-menu">Daftar Users</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a href="authentication-register.html" class="sidebar-link">
+                                    <i class="mdi mdi-account-plus"></i>
+                                    <span class="hide-menu">Register</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                <?php } ?>
+
 
                 <!-- ENGINEERING -->
-                <li class="sidebar-item">
+                <!-- <li class="sidebar-item">
                     <a class="sidebar-link waves-effect waves-dark sidebar-link"
                         href="index.php?page=engineering">
-                        <i class="mdi mdi-tools"></i>
-                        <span class="hide-menu">Engineering</span>
+                        <i class="mdi mdi-account-outline"></i>
+                        <span class="hide-menu">Users Setting</span>
                     </a>
-                </li>
+                </li> -->
 
                 <!-- CPM -->
-                <li class="sidebar-item">
+                <!-- <li class="sidebar-item">
                     <a class="sidebar-link has-arrow waves-effect waves-dark"
                         data-bs-toggle="collapse"
                         href="#menuCPM"
@@ -245,19 +277,19 @@
                             </a>
                         </li>
                     </ul>
-                </li>
+                </li> -->
 
                 <!-- BUTTONS -->
-                <li class="sidebar-item">
+                <!-- <li class="sidebar-item">
                     <a class="sidebar-link waves-effect waves-dark sidebar-link"
                         href="pages-buttons.html">
                         <i class="mdi mdi-relative-scale"></i>
                         <span class="hide-menu">Buttons</span>
                     </a>
-                </li>
+                </li> -->
 
                 <!-- ICONS -->
-                <li class="sidebar-item">
+                <!-- <li class="sidebar-item">
                     <a class="sidebar-link has-arrow waves-effect waves-dark"
                         data-bs-toggle="collapse"
                         href="#menuIcons"
@@ -283,19 +315,19 @@
                             </a>
                         </li>
                     </ul>
-                </li>
+                </li> -->
 
                 <!-- ELEMENTS -->
-                <li class="sidebar-item">
+                <!-- <li class="sidebar-item">
                     <a class="sidebar-link waves-effect waves-dark sidebar-link"
                         href="pages-elements.html">
                         <i class="mdi mdi-pencil"></i>
                         <span class="hide-menu">Elements</span>
                     </a>
-                </li>
+                </li> -->
 
                 <!-- ADDONS -->
-                <li class="sidebar-item">
+                <!-- <li class="sidebar-item">
                     <a class="sidebar-link has-arrow waves-effect waves-dark"
                         data-bs-toggle="collapse"
                         href="#menuAddons"
@@ -342,39 +374,10 @@
                             </a>
                         </li>
                     </ul>
-                </li>
-
-                <!-- AUTHENTICATION -->
-                <li class="sidebar-item">
-                    <a class="sidebar-link has-arrow waves-effect waves-dark"
-                        data-bs-toggle="collapse"
-                        href="#menuAuthentication"
-                        role="button"
-                        aria-expanded="false"
-                        aria-controls="menuAuthentication">
-                        <i class="mdi mdi-account-key"></i>
-                        <span class="hide-menu">Authentication</span>
-                    </a>
-
-                    <ul id="menuAuthentication" class="collapse first-level submenu-level-1">
-                        <li class="sidebar-item">
-                            <a href="authentication-login.html" class="sidebar-link">
-                                <i class="mdi mdi-all-inclusive"></i>
-                                <span class="hide-menu">Login</span>
-                            </a>
-                        </li>
-
-                        <li class="sidebar-item">
-                            <a href="authentication-register.html" class="sidebar-link">
-                                <i class="mdi mdi-all-inclusive"></i>
-                                <span class="hide-menu">Register</span>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
+                </li> -->
 
                 <!-- ERRORS -->
-                <li class="sidebar-item">
+                <!-- <li class="sidebar-item">
                     <a class="sidebar-link has-arrow waves-effect waves-dark"
                         data-bs-toggle="collapse"
                         href="#menuErrors"
@@ -414,7 +417,7 @@
                             </a>
                         </li>
                     </ul>
-                </li>
+                </li> -->
             </ul>
         </nav>
     </div>

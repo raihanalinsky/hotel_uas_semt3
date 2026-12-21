@@ -50,4 +50,8 @@ class ReservationModel
         $data = $total["total"] ?? 0;
         return $data;
     }
+
+    public function addReservation(){
+        $stmt = $this->connect->prepare("");
+    }
 }

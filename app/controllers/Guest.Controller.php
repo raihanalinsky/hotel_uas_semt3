@@ -7,68 +7,96 @@ class GuestController
     public function index()
     {
 
-        $data_guests = $this->guestService->getAllGuests();
+        $data_guests = $this->guestService->getAllGuests() ?? [];
         require_once "../app/views/guests/index.php";
     }
 
     public function create()
     {
         if ($_SERVER["REQUEST_METHOD"] !== 'POST') {
-            http_response_code(405);
-            exit("Method Not Allowed");
+            header("Location: index.php?page=405");
         }
 
-        $full_name = $_POST["full_name"];
-        $identity_type = $_POST["identity_type"];
-        $identity_number = $_POST["identity_number"];
-        $email = $_POST["email"];
-        $address = $_POST["address"];
+        $guest_id = $_POST["guest_id"] ?? "";
+        $full_name = $_POST["full_name"] ?? "";
+        $identity_type = $_POST["identity_type"] ?? "";
+        $identity_number = $_POST["identity_number"] ?? "";
+        $email = $_POST["email"] ?? "";
+        $phone = $_POST["phone"] ?? "";
+        $address = $_POST["address"] ?? "";
 
-        $result = $this->guestService->addNewGuest($full_name, $identity_type, $identity_number, $email, $address);
+        $result = $this->guestService->addNewGuest($full_name, $identity_type, $identity_number, $email, $phone, $address);
 
-        if ($result === true) {
-            $_SESSION["status"] = "success";
-            $_SESSION["message_guest"] = "Berhasil Menambahkan Data Tamu";
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message_guest"] = $result["message"];
 
-            header("Location: index.php?page=add-guest");
-            exit;
-        } else {
-            $_SESSION["status"] = "error";
-            $_SESSION["message_guest"] = "Gagal Menambahkan Data Tamu, Karena Nomor Identitas Sudah Ada!";
-
-            header("Location: index.php?page=add-guest");
-            exit;
-        }
+        header("Location: index.php?page=add-guest");
+        exit;
     }
 
-    public function createGuest()
+    public function update()
     {
-        require_once "../app/views/guests/create.php";
-    }
+        if ($_SERVER["REQUEST_METHOD"] !== 'POST') {
+            header("Location: index.php?page=405");
+        }
 
+        $guest_id = $_POST["guest_id"] ?? "";
+        $full_name = $_POST["full_name"] ?? "";
+        $identity_type = $_POST["identity_type"] ?? "";
+        $identity_number = $_POST["identity_number"] ?? "";
+        $phone = $_POST["phone"] ?? "";
+        $email = $_POST["email"] ?? "";
+        $address = $_POST["address"] ?? "";
+
+        $result = $this->guestService->updateGuestByGuestId($full_name, $identity_type, $identity_number, $phone, $email, $address, $guest_id);
+
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message_guest"] = $result["message"];
+
+
+        header("Location: index.php?page=guest");
+        exit;
+    }
     public function delete()
     {
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-            http_response_code(405);
-            exit("Method Not Allowed");
+            header("Location: index.php?page=405");
         }
 
         $id = $_POST["guest_id"] ?? "";
 
         $result = $this->guestService->deleteGuestById($id);
 
-        if ($result === true) {
-            $_SESSION["status"] = "success";
-            $_SESSION["message_guest"] = "Tamu berhasil dihapus!";
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message_guest"] = $result["message"];
 
-            header("Location: index.php?page=guest");
-            exit;
-        } else {
-            $_SESSION["status"] = "error";
-            $_SESSION["message_guest"] = "Gagal menghapus Tamu.";
+        header("Location: index.php?page=guest");
+        exit;
+    }
+    public function createGuest()
+    {
+        require_once "../app/views/guests/create.php";
+    }
 
-            header("Location: index.php?page=guest");
+    public function updateGuest()
+    {
+        if (!empty($_GET["guest_id"])) {
+            unset($_SESSION["data"]);
+            $identity = $_GET["guest_id"];
+
+            $cek = $this->guestService->getGuestById($identity);
+            if ($cek["status"] != "success") {
+                $_SESSION["status"] = $cek["status"];
+                $_SESSION["message_guest"] = $cek["message"];
+                header("Location: index.php?page=guest");
+                exit;
+            }
+            $_SESSION["data"] = $cek["data"];
+
+            header("Location: index.php?page=edit-guest");
             exit;
         }
+        $data = $_SESSION["data"] ?? [];
+        require_once "../app/views/guests/update.php";
     }
 }

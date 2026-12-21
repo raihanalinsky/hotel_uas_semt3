@@ -21,6 +21,7 @@ require_once "services/Dashboard.Service.php";
 require_once "services/Room.Service.php";
 require_once "services/Type_Room.Service.php";
 require_once "services/Guest.Service.php";
+require_once "services/User.Service.php";
 
 
 //Load All Controllers
@@ -30,6 +31,7 @@ require_once "controllers/Reservation.Controller.php";
 require_once "controllers/Room.Controller.php";
 require_once "controllers/Type_Room.Controller.php";
 require_once "controllers/Guest.Controller.php";
+require_once "controllers/User.Controller.php";
 
 
 // Inisialisasi
@@ -49,9 +51,12 @@ $RoomModel = new RoomModel($connect);
 $RoomService = new RoomService($RoomModel);
 $RoomController = new RoomController($RoomService, $TypeRoomService);
 
+$UserService = new UserService($UsersModel);
+$UserController = new UserController($UserService);
+
 $ReservationModel = new ReservationModel($connect);
-$ReservationService = new ReservationService($ReservationModel);
-$ReservationController = new ReservationController($ReservationService, $GuestService, $RoomService);
+$ReservationService = new ReservationService($connect, $ReservationModel);
+$ReservationController = new ReservationController($ReservationService, $GuestService, $RoomService, $UserService);
 
 $DashboardService = new DashboardService($ReservationModel, $RoomModel);
 $DashboardController = new DashboardController($DashboardService);

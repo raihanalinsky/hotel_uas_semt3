@@ -22,8 +22,36 @@ class RoomModel
 
     public function allRooms()
     {
-        $stmt = $this->connect->query("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id");
+        $stmt = $this->connect->query("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id ORDER BY room_number asc;");
         return $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
+    }
+
+    public function getAvailableRooms(int $roomTypeId, string $checkIn, string $checkOut)
+    {
+        $stmt = $this->connect->prepare("SELECT r.room_id, r.room_number, r.floor, rt.room_type_id, rt.type_name, rt.price_per_night
+              FROM rooms r
+              JOIN room_types rt on r.room_type_id = rt.room_type_id
+              WHERE r.room_type_id = ? AND r.room_status = 'AVAILABLE' 
+              AND NOT EXISTS (
+                    SELECT 1
+                    FROM reservations res
+                    WHERE
+                        res.room_id = r.room_id
+                        AND res.reservation_status IN ('BOOKED', 'CHECKED_IN')
+                        AND res.check_in < ?
+                        AND res.check_out > ?
+                )");
+
+        $stmt->bind_param(
+            "iss",
+            $roomTypeId,
+            $checkOut,
+            $checkIn
+        );
+
+        $stmt->execute();
+
+        return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     }
 
     public function findRoomByRoomId(string $room_id)
@@ -34,6 +62,20 @@ class RoomModel
 
         $result = $stmt->get_result();
         return $result->fetch_assoc() ?: null;
+    }
+
+    public function checkDuplicateRoomNumber(string $room_number, ?string $room_id = null)
+    {
+        if ($room_id !== null) {
+            $stmt = $this->connect->prepare("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id WHERE room_number = ? AND room_id != ?");
+            $stmt->bind_param("ss", $room_number, $room_id);
+        } else {
+            $stmt = $this->connect->prepare("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id WHERE room_number = ?");
+            $stmt->bind_param("s", $room_number);
+        }
+        $stmt->execute();
+
+        return $stmt->get_result()->num_rows > 0;
     }
 
     public function addRoom(int $room_type_id, string $room_number, string $floor_number, string $room_status)
@@ -47,7 +89,7 @@ class RoomModel
         return $result;
     }
 
-    public function updateRoom(int $room_id, int $room_type_id, string $room_number,string $floor_number, string $room_status)
+    public function updateRoom(int $room_id, int $room_type_id, string $room_number, string $floor_number, string $room_status)
     {
         $stmt = $this->connect->prepare("UPDATE rooms SET room_type_id = ?, room_number = ?, floor = ?, room_status = ? WHERE room_id = ?");
         $stmt->bind_param("isssi", $room_type_id, $room_number, $floor_number, $room_status, $room_id);

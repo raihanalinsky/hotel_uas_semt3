@@ -60,18 +60,25 @@
                         </div>
 
                         <div class="ms-auto text-start">
+
                             <nav aria-label="breadcrumb">
+
                                 <ol class="breadcrumb mb-0">
+
                                     <li class="breadcrumb-item">
-                                        <a href="#">Home</a>
+                                        <a href="index.php?page=dashboard">
+                                            Home
+                                        </a>
                                     </li>
 
-                                    <li class="breadcrumb-item active"
-                                        aria-current="page">
-                                        Tipe Kamar
+                                    <li class="breadcrumb-item active">
+                                        Daftar Tipe Kamar
                                     </li>
+
                                 </ol>
+
                             </nav>
+
                         </div>
 
                     </div>
@@ -116,7 +123,7 @@
                                                     <td><?= $row["room_type_id"] ?></td>
                                                     <td><?= $row["type_name"] ?></td>
                                                     <td><?= $row["description"] ?></td>
-                                                    <td><?= $row["price_per_night"] ?></td>
+                                                    <td>Rp.<?= number_format($row["price_per_night"]) ?></td>
                                                     <td><?= $row["capacity"] ?></td>
                                                     <td>
                                                         <div class="d-grid gap-2" style="width: fit-content;">

@@ -7,7 +7,7 @@
 
     <title>Login | Mercure Tangerang Centre Hotel</title>
 
-    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="assets/images/mercure.png">
     <link href="dist/css/style.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 

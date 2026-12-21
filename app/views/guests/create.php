@@ -59,18 +59,31 @@ include "../app/layouts/navbar.php"; ?>
                         </div>
 
                         <div class="ms-auto text-start">
+
                             <nav aria-label="breadcrumb">
+
                                 <ol class="breadcrumb mb-0">
+
                                     <li class="breadcrumb-item">
-                                        <a href="#">Home</a>
+                                        <a href="index.php?page=dashboard">
+                                            Home
+                                        </a>
                                     </li>
 
-                                    <li class="breadcrumb-item active"
-                                        aria-current="page">
+                                    <li class="breadcrumb-item">
+                                        <a href="index.php?page=guest">
+                                            Daftar Tamu
+                                        </a>
+                                    </li>
+
+                                    <li class="breadcrumb-item active">
                                         Tambah Tamu
                                     </li>
+
                                 </ol>
+
                             </nav>
+
                         </div>
 
                     </div>
@@ -127,8 +140,8 @@ include "../app/layouts/navbar.php"; ?>
                                         Tipe Identitas
                                     </label>
 
-                                    <select name="identity_type" id="identity_type" class="form-control">
-                                        <option disabled selected>Pilih Tipe Identitas</option>
+                                    <select name="identity_type" id="identity_type" class="form-control" required>
+                                        <option disabled selected value="">Pilih Tipe Identitas</option>
                                         <option value="KTP">KTP</option>
                                         <option value="PASPORT">PASPORT</option>
                                     </select>
@@ -159,6 +172,21 @@ include "../app/layouts/navbar.php"; ?>
                                         id="email"
                                         name="email"
                                         placeholder="Masukkan Email">
+
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">
+                                        No Hp
+                                    </label>
+                                    <input
+                                        required
+                                        type="text"
+                                        inputmode="numeric"
+                                        pattern="[0-9]+"
+                                        class="form-control"
+                                        id="phone"
+                                        name="phone"
+                                        placeholder="Masukkan No Hp">
 
                                 </div>
 

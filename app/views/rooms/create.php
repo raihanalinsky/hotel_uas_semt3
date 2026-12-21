@@ -11,9 +11,8 @@ include "../app/layouts/navbar.php"; ?>
 
         <script>
             Swal.fire({
-
                 icon: '<?= $_SESSION["status"] ?>',
-                title: '<?= $_SESSION["status"] === "success" ? "Berhasil menambah data" : "Gagal menambah data" ?>',
+                title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
                 text: '<?= $_SESSION["message_room"] ?>',
                 confirmButtonText: 'Woke boss!'
             });
@@ -161,7 +160,7 @@ include "../app/layouts/navbar.php"; ?>
                                         Room Status
                                     </label>
 
-                                    <select name="room_status" id="room_status" class="form-control">
+                                    <select name="room_status" id="room_status" class="form-control" required>
                                         <option value="" disabled selected>Pilih Status</option>
                                         <option value="AVAILABLE">Tersedia</option>
                                         <option value="OCCUPIED">Terisi</option>

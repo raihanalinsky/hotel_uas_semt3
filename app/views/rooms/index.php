@@ -88,7 +88,7 @@
                         <table id="zero_config" class="table table-striped table-bordered">
                             <thead>
                                 <tr>
-                                    <th>Room ID</th>
+                                    <th>No</th>
                                     <th>Nama Tipe</th>
                                     <th>Nomor Ruangan</th>
                                     <th>Lantai Kamar</th>
@@ -99,14 +99,15 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($all_rooms as $row) { ?>
+                                <?php $n = 1;
+                                 foreach ($all_rooms as $row) { ?>
                                     <tr>
-                                        <td><?= $row["room_id"] ?></td>
+                                        <td><?= $n++ ?></td>
                                         <td><?= $row["type_name"] ?></td>
                                         <td><?= $row["room_number"] ?></td>
                                         <td><?= $row["floor"] ?></td>
                                         <td><?= $row["room_status"] ?></td>
-                                        <td><?= $row["price_per_night"] ?></td>
+                                        <td>Rp.<?= number_format($row["price_per_night"]) ?></td>
                                         <td><?= $row["description"] ?></td>
                                         <td>
                                             <div class="d-grid gap-2" style="width: fit-content;">

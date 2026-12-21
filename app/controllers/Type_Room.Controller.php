@@ -15,7 +15,7 @@ class TypeRoomController
     }
 
     // Menampilkan form tambah
-    public function createView()
+    public function createTypeRoom()
     {
         require_once "../app/views/type_room/create.php";
     }
@@ -24,8 +24,7 @@ class TypeRoomController
     public function create()
     {
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-            http_response_code(405);
-            exit("Method Not Allowed");
+            header("Location: index.php?page=405");
         }
 
         $type_name = $_POST["type_name"] ?? "";
@@ -33,39 +32,41 @@ class TypeRoomController
         $cost_per_night = $_POST["cost_per_night"] ?? "";
         $capacity = $_POST["capacity"] ?? "";
 
-        $result = $this->type_room_Service->addCategory(
-            $type_name,
-            $description,
-            $cost_per_night,
-            $capacity
-        );
+        $result = $this->type_room_Service->addCategory($type_name, $description, $cost_per_night, $capacity);
 
-        if ($result === true) {
-            $_SESSION["status"] = "success";
-            $_SESSION["message_category"] = "Kategori kamar berhasil ditambahkan!";
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message_category"] = $result['message'];
 
-            header("Location: index.php?page=add-category-room");
-            exit;
-        } else {
-            $_SESSION["status"] = "error";
-            $_SESSION["message_category"] = "Gagal menambahkan kategori kamar.";
-
-            header("Location: index.php?page=add-category-room");
-            exit;
-        }
+        header("Location: index.php?page=add-category-room");
+        exit;
     }
 
-    public function updateView()
+    public function updateTypeRoom()
     {
-        $id = $_GET["room_type_id"];
-        $result = $this->type_room_Service->findTypeById($id);
+        if (!empty($_GET["room_type_id"])) {
+            unset($_SESSION["data"]);
+            $id = $_GET["room_type_id"];
+
+            $cek = $this->type_room_Service->findTypeById($id);
+            if ($cek["status"] != "success") {
+                $_SESSION["status"] = $cek["status"];
+                $_SESSION["message_category"] = $cek["message"];
+                header("Location: index.php?page=category-room");
+                exit;
+            }
+
+            $_SESSION["data"] = $cek["data"];
+            header("Location: index.php?page=edit-room-category");
+            exit;
+        }
+
+        $data = $_SESSION["data"] ?? [];
         require_once "../app/views/type_room/update.php";
     }
     public function update()
     {
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-            http_response_code(405);
-            exit("Method Not Allowed");
+            header("Location: index.php?page=405");
         }
 
         $id = $_POST["room_type_id"] ?? "";
@@ -74,51 +75,26 @@ class TypeRoomController
         $cost_per_night = $_POST["cost_per_night"] ?? "";
         $capacity = $_POST["capacity"] ?? "";
 
-        $result = $this->type_room_Service->updateTypeRoom(
-            $type_name,
-            $description,
-            $cost_per_night,
-            $capacity,
-            $id
-        );
+        $result = $this->type_room_Service->updateTypeRoom($type_name, $description, $cost_per_night, $capacity, $id);
 
-        if ($result === true) {
-            $_SESSION["status"] = "success";
-            $_SESSION["message_category"] = "Kategori kamar berhasil diubah!";
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message_category"] = $result["message"];
 
-            header("Location: index.php?page=category-room");
-            exit;
-        } else {
-            $_SESSION["status"] = "error";
-            $_SESSION["message_category"] = "Gagal mengedit kategori kamar.";
-
-            header("Location: index.php?page=category-room");
-            exit;
-        }
+        header("Location: index.php?page=category-room");
     }
     public function delete()
     {
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-            http_response_code(405);
-            exit("Method Not Allowed");
+            header("Location: index.php?page=405");
         }
 
         $id = $_POST["room_type_id"] ?? "";
 
         $result = $this->type_room_Service->deleteTypeRoom($id);
 
-        if ($result === true) {
-            $_SESSION["status"] = "success";
-            $_SESSION["message_category"] = "Kategori kamar berhasil dihapus!";
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message_category"] = $result["message"];
 
-            header("Location: index.php?page=category-room");
-            exit;
-        } else {
-            $_SESSION["status"] = "error";
-            $_SESSION["message_category"] = "Gagal menghapus kategori kamar.";
-
-            header("Location: index.php?page=category-room");
-            exit;
-        }
+        header("Location: index.php?page=category-room");
     }
 }

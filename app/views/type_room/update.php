@@ -1,7 +1,7 @@
 <?php
 
 /**
- *  @var mixed $result
+ *  @var mixed $data
 
  */
 
@@ -32,27 +32,40 @@ include "../app/layouts/navbar.php"; ?>
 
                         <div>
                             <h4 class="page-title mb-0">
-                                Update Kategori Kamar
+                                Edit Kategori Kamar
                             </h4>
 
                             <small class="text-muted">
-                                Update Kategori Kamar secara Real Time
+                                Edit Kategori Kamar secara Real Time
                             </small>
                         </div>
 
                         <div class="ms-auto text-start">
+
                             <nav aria-label="breadcrumb">
+
                                 <ol class="breadcrumb mb-0">
+
                                     <li class="breadcrumb-item">
-                                        <a href="#">Home</a>
+                                        <a href="index.php?page=dashboard">
+                                            Home
+                                        </a>
                                     </li>
 
-                                    <li class="breadcrumb-item active"
-                                        aria-current="page">
-                                        Update Kategori Kamar
+                                    <li class="breadcrumb-item">
+                                        <a href="index.php?page=category-room">
+                                            Daftar Tipe Kamar
+                                        </a>
                                     </li>
+
+                                    <li class="breadcrumb-item active">
+                                        Edit Tipe Kamar
+                                    </li>
+
                                 </ol>
+
                             </nav>
+
                         </div>
 
                     </div>
@@ -90,7 +103,7 @@ include "../app/layouts/navbar.php"; ?>
                             <form method="POST"
                                 action="index.php?page=edit-room-category">
 
-                                <input type="hidden" name="room_type_id" value="<?= $result['room_type_id'] ?>" class="form-control">
+                                <input type="hidden" name="room_type_id" value="<?= $data['room_type_id'] ?>" class="form-control">
 
                                 <div class="form-group">
                                     <label for="type_name">
@@ -104,7 +117,7 @@ include "../app/layouts/navbar.php"; ?>
                                         id="type_name"
                                         name="type_name"
                                         placeholder="Masukkan Nama Tipe Kamar"
-                                        value="<?= $result['type_name'] ?>">
+                                        value="<?= $data['type_name'] ?>">
                                 </div>
 
                                 <div class="form-group">
@@ -119,7 +132,7 @@ include "../app/layouts/navbar.php"; ?>
                                         id="description"
                                         name="description"
                                         placeholder="Masukkan Deskripsi"
-                                        value="<?= $result['description'] ?>">
+                                        value="<?= $data['description'] ?>">
                                 </div>
 
                                 <div class="form-group">
@@ -130,11 +143,12 @@ include "../app/layouts/navbar.php"; ?>
                                     <input
                                         required
                                         type="number"
+                                        min="0"
                                         class="form-control"
                                         id="cost_per_night"
                                         name="cost_per_night"
                                         placeholder="Masukkan Nominal Permalam"
-                                        value="<?= $result['price_per_night'] ?>">
+                                        value="<?= $data['price_per_night'] ?>">
                                 </div>
 
                                 <div class="form-group">
@@ -145,11 +159,12 @@ include "../app/layouts/navbar.php"; ?>
                                     <input
                                         required
                                         type="number"
+                                        min="0"
                                         class="form-control"
                                         id="capacity"
                                         name="capacity"
                                         placeholder="Masukkan Kapasitas Kamar"
-                                        value="<?= $result['capacity'] ?>">
+                                        value="<?= $data['capacity'] ?>">
                                 </div>
 
                                 <button type="submit"
@@ -157,10 +172,10 @@ include "../app/layouts/navbar.php"; ?>
                                     Submit
                                 </button>
 
-                                <button type="reset"
+                                <a href="index.php?page=category-room"
                                     class="btn btn-warning">
-                                    Batal
-                                </button>
+                                    Kembali
+                                </a>
 
                             </form>
 

@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <!-- Tell the browser to be responsive to screen width -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard Mercure Centre</title>
+    <title>Mercure Centre</title>
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="4x4" href="assets/images/mercure.png">
     <!-- Custom CSS -->
@@ -109,7 +109,7 @@
                         <h3 class="dropdown-item">Hai,
                             <?php echo $_SESSION["full_name"]; ?>
                         </h3>
-                        <a class="dropdown-item" href="javascript:void(0)"><i class="ti-user me-1 ms-1"></i>
+                        <a class="dropdown-item" href="index.php?page=my-profile"><i class="ti-user me-1 ms-1"></i>
                             My Profile</a>
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" href="index.php?page=logout"><i class="fa fa-power-off me-1 ms-1"></i>

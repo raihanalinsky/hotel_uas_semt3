@@ -4,14 +4,14 @@
     <?php if (isset($_SESSION["status"])) { ?>
 
         <script>
-        Swal.fire({
-            
-            icon: '<?= $_SESSION["status"] ?>',
-            title: '<?= $_SESSION["status"] === "success" ? "Berhasil menambah data" : "Gagal menambah data" ?>',
-            text: '<?= $_SESSION["message_category"] ?>',
-            confirmButtonText: 'Woke boss!'
-        });
-    </script>
+            Swal.fire({
+
+                icon: '<?= $_SESSION["status"] ?>',
+                title: '<?= $_SESSION["status"] === "success" ? "Berhasil menambah data" : "Gagal menambah data" ?>',
+                text: '<?= $_SESSION["message_category"] ?>',
+                confirmButtonText: 'Woke boss!'
+            });
+        </script>
 
         <?php
         // Hapus session setelah ditampilkan
@@ -53,18 +53,31 @@
                         </div>
 
                         <div class="ms-auto text-start">
+
                             <nav aria-label="breadcrumb">
+
                                 <ol class="breadcrumb mb-0">
+
                                     <li class="breadcrumb-item">
-                                        <a href="#">Home</a>
+                                        <a href="index.php?page=dashboard">
+                                            Home
+                                        </a>
                                     </li>
 
-                                    <li class="breadcrumb-item active"
-                                        aria-current="page">
+                                    <li class="breadcrumb-item">
+                                        <a href="index.php?page=category-room">
+                                            Daftar Tipe Kamar
+                                        </a>
+                                    </li>
+
+                                    <li class="breadcrumb-item active">
                                         Tambah Tipe Kamar
                                     </li>
+
                                 </ol>
+
                             </nav>
+
                         </div>
 
                     </div>
@@ -138,6 +151,7 @@
                                     <input
                                         required
                                         type="number"
+                                        min="0"
                                         class="form-control"
                                         id="cost_per_night"
                                         name="cost_per_night"
@@ -151,6 +165,7 @@
 
                                     <input
                                         required
+                                        min="0"
                                         type="number"
                                         class="form-control"
                                         id="capacity"
@@ -188,6 +203,7 @@
     <!-- End Page Wrapper -->
 
     <!-- End Main Wrapper -->
-</div>
+    </div>
 </body>
+
 </html>
