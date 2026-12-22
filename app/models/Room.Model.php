@@ -26,12 +26,12 @@ class RoomModel
         return $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
     }
 
-    public function getAvailableRooms(int $roomTypeId, string $checkIn, string $checkOut)
+    public function getAvailableRooms(int $roomTypeId, string $checkIn, string $checkOut, int $guest_count)
     {
         $stmt = $this->connect->prepare("SELECT r.room_id, r.room_number, r.floor, rt.room_type_id, rt.type_name, rt.price_per_night
               FROM rooms r
               JOIN room_types rt on r.room_type_id = rt.room_type_id
-              WHERE r.room_type_id = ? AND r.room_status = 'AVAILABLE' 
+              WHERE r.room_type_id = ? AND r.room_status = 'AVAILABLE' AND rt.capacity >= ?
               AND NOT EXISTS (
                     SELECT 1
                     FROM reservations res
@@ -43,8 +43,9 @@ class RoomModel
                 )");
 
         $stmt->bind_param(
-            "iss",
+            "iiss",
             $roomTypeId,
+            $guest_count,
             $checkOut,
             $checkIn
         );

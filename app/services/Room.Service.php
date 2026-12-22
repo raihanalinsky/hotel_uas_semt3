@@ -56,17 +56,24 @@ class RoomService
     public function getRoomById(int $id)
     {
         if (empty($id)) {
-            return ["status" => "error", "message" => "ID tidak boleh kosong!", "data" => ""];
+            return ["status" => "error", "message" => "ID tidak boleh kosong!", "data" => []];
         }
         $cek = $this->roomModel->findRoomByRoomId($id);
         if ($cek !== null) {
             return ["status" => "success", "message" => "Berhasil menemukan data", "data" => $cek];
         }
-        return ["status" => "error", "message" => "Data tidak ditemukan!", "data" => ""];
+        return ["status" => "error", "message" => "Data tidak ditemukan!", "data" => []];
     }
 
-    public function getRoomByTypeAndStatus(int $id, string $checkin, string $checkout)
+    public function getRoomByTypeAndStatus(int $id, string $checkin, string $checkout, int $guest_count)
     {
-        return $this->roomModel->getAvailableRooms($id, $checkin, $checkout);
+        if (empty($id) || empty($checkin) || empty($checkout) || empty($guest_count)) {
+            return ["status" => "error", "message" => "Semua Kolom jumlah tamu, tanggal checkin & checkout, dan tipe kamar wajib diisi!", "data" => []];
+        }
+        $cek =  $this->roomModel->getAvailableRooms($id, $checkin, $checkout, $guest_count);
+        if ($cek != null) {
+            return ["status" => "success", "message" => "Berhasil Menemukan data!", "data" => $cek];
+        }
+        return ["status" => "error", "message" => "Gagal Menemukan data!", "data" => []];
     }
 }

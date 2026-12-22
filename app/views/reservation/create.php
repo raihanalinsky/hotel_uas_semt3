@@ -132,7 +132,7 @@ $data_check = $data_check ?? [];
 
                             <form
                                 method="POST"
-                                action=""
+                                action="index.php?page=add-reservation"
                                 class="form-horizontal">
 
 
@@ -172,6 +172,7 @@ $data_check = $data_check ?? [];
                                                 value="<?= htmlspecialchars(
                                                             $data_guest["identity_type"]
                                                         ) ?>"
+                                                autocomplete="off"
                                                 readonly>
 
                                         <?php } else { ?>
@@ -180,6 +181,7 @@ $data_check = $data_check ?? [];
                                                 class="form-select"
                                                 id="identity_type"
                                                 name="identity_type"
+                                                autocomplete="off"
                                                 required>
 
                                                 <option value="" selected disabled>
@@ -218,6 +220,7 @@ $data_check = $data_check ?? [];
                                             class="form-control"
                                             id="identity_number"
                                             name="identity_number"
+                                            autocomplete="off"
                                             placeholder="Masukkan Nomor Identitas"
                                             value="<?= htmlspecialchars(
                                                         $data_guest["identity_number"] ?? ""
@@ -273,6 +276,7 @@ $data_check = $data_check ?? [];
                                             class="form-control"
                                             id="full_name"
                                             name="full_name"
+                                            autocomplete="name"
                                             placeholder="Masukkan Nama Lengkap"
                                             value="<?= htmlspecialchars(
                                                         $data_guest["full_name"] ?? ""
@@ -304,6 +308,8 @@ $data_check = $data_check ?? [];
                                             class="form-control"
                                             id="email"
                                             name="email"
+                                            required
+                                            autocomplete="email"
                                             placeholder="Masukkan email address"
                                             value="<?= htmlspecialchars(
                                                         $data_guest["email"] ?? ""
@@ -334,6 +340,7 @@ $data_check = $data_check ?? [];
                                             class="form-control"
                                             id="phone"
                                             name="phone"
+                                            autocomplete="tel"
                                             placeholder="Masukkan No HP"
                                             value="<?= htmlspecialchars(
                                                         $data_guest["phone"] ?? ""
@@ -364,7 +371,9 @@ $data_check = $data_check ?? [];
                                             class="form-control"
                                             id="address"
                                             name="address"
+                                            autocomplete="street-address"
                                             rows="3"
+                                            required
                                             placeholder="Masukkan Alamat"
                                             <?= !empty($data_guest) ? "readonly" : "" ?>><?= htmlspecialchars($data_guest["address"] ?? "") ?></textarea>
 
@@ -372,21 +381,68 @@ $data_check = $data_check ?? [];
 
                                 </div>
 
+                                <hr class="my-4">
+
+                                <!-- jumlah tamu -->
+
+                                <h4 class="page-title mb-0">
+
+                                    <i class="fa-solid fa-bed me-2"></i>
+                                    Informasi Booking
+                                    <!-- <i class="fa-solid mdi mdi-account"></i>
+                                    Jumlah Tamu -->
+
+                                </h4>
+
+                                <div class="border mt-2 mb-4"></div>
+
+
+                                <!-- dewasa -->
+
+                                <div class="form-group row mb-3">
+
+                                    <label
+                                        for="guest_count"
+                                        class="col-sm-2 col-form-label">
+
+                                        Tamu
+
+                                    </label>
+
+                                    <div class="col-sm-5">
+
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            name="guest_count"
+                                            id="guest_count"
+                                            autocomplete="off"
+                                            min="1"
+                                            max="5"
+                                            required
+                                            placeholder="Jumlah Tamu"
+                                            <?= !empty($data_check) ? "readonly" : "" ?>
+                                            value="<?= !empty($data_check) ? $data_check['count'] : ''; ?>">
+
+                                    </div>
+
+                                </div>
 
                                 <!-- ================================= -->
                                 <!-- 2. ROOM INFORMATION -->
                                 <!-- ================================= -->
 
-                                <hr class="my-4">
 
-                                <h4 class="page-title mb-0">
+                                <!-- <hr class="my-4"> -->
+
+                                <!-- <h4 class="page-title mb-0">
 
                                     <i class="fa-solid fa-calendar-check me-2"></i>
                                     Tanggal Cek In & Cek Out
 
                                 </h4>
 
-                                <div class="border mt-2 mb-4"></div>
+                                <div class="border mt-2 mb-4"></div> -->
 
 
                                 <!-- Check In -->
@@ -408,6 +464,7 @@ $data_check = $data_check ?? [];
                                             class="form-control"
                                             id="checkin"
                                             name="check_in"
+                                            autocomplete="off"
                                             min="<?= date("Y-m-d") ?>"
                                             required <?= !empty($data_check) ? "readonly" : "" ?>
                                             value="<?= !empty($data_check) ? $data_check["in"] : "" ?>">
@@ -436,6 +493,7 @@ $data_check = $data_check ?? [];
                                             class="form-control"
                                             id="checkout"
                                             name="check_out"
+                                            autocomplete="off"
                                             min="<?= date("Y-m-d", strtotime("+1 day")) ?>"
                                             required
                                             <?= !empty($data_check) ? "readonly" : "" ?>
@@ -445,16 +503,16 @@ $data_check = $data_check ?? [];
 
                                 </div>
 
-                                <hr class="my-4">
+                                <!-- <hr class="my-4"> -->
 
-                                <h4 class="page-title mb-0">
+                                <!-- <h4 class="page-title mb-0">
 
                                     <i class="fa-solid fa-bed me-2"></i>
                                     Informasi Kamar
 
                                 </h4>
 
-                                <div class="border mt-2 mb-4"></div>
+                                <div class="border mt-2 mb-4"></div> -->
 
 
                                 <!-- Room Type -->
@@ -471,37 +529,62 @@ $data_check = $data_check ?? [];
 
                                     <div class="col-sm-5">
 
-                                        <select
-                                            name="room_type_id"
-                                            id="room_type_id"
-                                            class="form-select"
-                                            required>
 
-                                            <option
-                                                value=""
-                                                disabled
-                                                <?= empty($data_room_by_search) ? "selected" : "" ?>>
 
-                                                Pilih Tipe Kamar
+                                        <!--  -->
 
-                                            </option>
 
-                                            <?php foreach ($data_room as $row) { ?>
+                                        <?php if (!empty($data_room_by_search)) { ?>
+
+                                            <input
+                                                type="hidden"
+                                                id="room_type_id"
+                                                name="room_type_id"
+                                                value="<?= htmlspecialchars($data_room_by_search[0]["room_type_id"]) ?>">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                value="<?= htmlspecialchars($data_room_by_search[0]["type_name"]) ?>"
+                                                autocomplete="off"
+                                                readonly>
+
+                                        <?php } else { ?>
+
+                                            <select
+                                                name="room_type_id"
+                                                id="room_type_id"
+                                                class="form-select"
+                                                autocomplete="off"
+                                                required>
 
                                                 <option
-                                                    value="<?= $row["room_type_id"] ?>"
-                                                    <?= !empty($data_room_by_search) &&
-                                                        $row["room_type_id"] == $data_room_by_search[0]["room_type_id"]
-                                                        ? "selected"
-                                                        : "" ?>>
+                                                    value=""
+                                                    disabled
+                                                    <?= empty($data_room_by_search) ? "selected" : "" ?>>
 
-                                                    <?= htmlspecialchars($row["type_name"]) ?>
+                                                    Pilih Tipe Kamar
 
                                                 </option>
 
-                                            <?php } ?>
+                                                <?php foreach ($data_room as $row) { ?>
 
-                                        </select>
+                                                    <option
+                                                        value="<?= $row["room_type_id"] ?>">
+
+                                                        <?= htmlspecialchars($row["type_name"]) ?>
+
+                                                    </option>
+                                                <?php }
+                                                ?>
+                                            </select>
+                                        <?php }
+                                        ?>
+
+
+
+                                        <!--  -->
+
+
 
                                     </div>
 
@@ -531,6 +614,7 @@ $data_check = $data_check ?? [];
 
                                 </div>
 
+                                <div class="border mt-2 mb-4"></div>
 
                                 <!-- Room Number -->
 
@@ -550,9 +634,10 @@ $data_check = $data_check ?? [];
                                             name="room_id"
                                             id="room_id"
                                             class="form-select"
+                                            autocomplete="off"
                                             required>
 
-                                            <option value="" selected>
+                                            <option value="" selected disabled>
 
                                                 <?= empty($data_room_by_search)
                                                     ? "Cari Nomor Ruangan Terlebih Dahulu"
@@ -642,7 +727,7 @@ $data_check = $data_check ?? [];
 
                                                 <div class="form-group row mb-3">
 
-                                                    <label class="col-sm-4 col-form-label">
+                                                    <label for="total_nights" class="col-sm-4 col-form-label">
                                                         Total Malam
                                                     </label>
 
@@ -661,7 +746,7 @@ $data_check = $data_check ?? [];
 
                                                 <div class="form-group row mb-3">
 
-                                                    <label class="col-sm-4 col-form-label">
+                                                    <label for="summary_price" class="col-sm-4 col-form-label">
                                                         Harga Permalam
                                                     </label>
 
@@ -680,7 +765,7 @@ $data_check = $data_check ?? [];
 
                                                 <div class="form-group row mb-0">
 
-                                                    <label class="col-sm-4 col-form-label fw-bold">
+                                                    <label for="total_cost" class="col-sm-4 col-form-label fw-bold">
                                                         Total
                                                     </label>
 
@@ -724,7 +809,7 @@ $data_check = $data_check ?? [];
                                     </label>
 
                                     <div class="col-sm-5">
-                                        <select name="payment_method" id="payment_method" class="form-select" required>
+                                        <select name="payment_method" id="payment_method" class="form-select" autocomplete="off" required>
                                             <option value="" selected disabled>Pilih Tipe Pembayaran</option>
                                             <option value="transfer">Transfer</option>
                                             <option value="QRIS">QRIS</option>
@@ -746,7 +831,7 @@ $data_check = $data_check ?? [];
 
                                     <div class="col-sm-5">
 
-                                        <input type="number" name="amount" class="form-control" placeholder="Masukkan Jumlah Uang Pembayaran" min="0">
+                                        <input type="number" id="amount" name="amount" class="form-control" placeholder="Masukkan Jumlah Uang Pembayaran" autocomplete="off" min="0">
 
                                     </div>
 
@@ -851,20 +936,20 @@ $data_check = $data_check ?? [];
 
         function searchRoom() {
 
-            const roomTypeId =
-                document.getElementById("room_type_id").value;
+            const roomTypeId = document.getElementById("room_type_id").value;
+            const guestCount = document.getElementById("guest_count").value;
 
             const dateIn = checkIn.value;
             const dateOut = checkOut.value;
 
 
 
-            if (!roomTypeId || !dateIn || !dateOut) {
+            if (!roomTypeId || !dateIn || !dateOut || !guestCount) {
 
                 Swal.fire({
                     icon: "error",
                     title: "Gagal",
-                    text: "Masukkan data check in, check out, dan tipe kamar terlebih dahulu!",
+                    text: "Masukkan data jumlah tamu, check in, check out, dan tipe kamar terlebih dahulu!",
                     confirmButtonText: "Oke"
                 });
 
@@ -872,7 +957,7 @@ $data_check = $data_check ?? [];
             }
 
             window.location.href =
-                `index.php?page=add-reservation&room_type_id=${encodeURIComponent(roomTypeId)}&check_in=${encodeURIComponent(dateIn)}&check_out=${encodeURIComponent(dateOut)}`;
+                `index.php?page=add-reservation&room_type_id=${encodeURIComponent(roomTypeId)}&check_in=${encodeURIComponent(dateIn)}&check_out=${encodeURIComponent(dateOut)}&guest_count=${encodeURIComponent(guestCount)}`;
 
         }
 
@@ -1028,12 +1113,6 @@ $data_check = $data_check ?? [];
             updateRoomPrice();
         }
 
-
-
-
-
-
-
         // Hitung estimasi total
         function calculateTotal() {
             const checkIn = new Date(
@@ -1063,7 +1142,6 @@ $data_check = $data_check ?? [];
             document.getElementById("total-estimation").textContent =
                 "Rp" + total.toLocaleString("id-ID");
         }
-
     </script>
 
 </body>

@@ -94,6 +94,7 @@
                                     <th>Lantai Kamar</th>
                                     <th>Status Kamar</th>
                                     <th>Harga Permalam</th>
+                                    <th>Kapasitas</th>
                                     <th>Deskripsi</th>
                                     <th>Opsi</th>
                                 </tr>
@@ -108,6 +109,7 @@
                                         <td><?= $row["floor"] ?></td>
                                         <td><?= $row["room_status"] ?></td>
                                         <td>Rp.<?= number_format($row["price_per_night"]) ?></td>
+                                        <td><?= $row["capacity"] ?></td>
                                         <td><?= $row["description"] ?></td>
                                         <td>
                                             <div class="d-grid gap-2" style="width: fit-content;">

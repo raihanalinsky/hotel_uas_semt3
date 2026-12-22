@@ -15,7 +15,17 @@ class GuestModel
         return $result->fetch_assoc() ?: null;
     }
 
-    public function findDuplicateGuestByIdentityNumber(string $identity_type, string $identity_number, ?int $guest_id = null): bool
+    public function findGuestByIdentityNumber(string $type, string $number)
+    {
+        $stmt = $this->connect->prepare("SELECT * FROM guests WHERE identity_type = ? and identity_number = ?;");
+        $stmt->bind_param("ss", $type, $number);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        return $result->fetch_assoc() ?: null;
+    }
+
+    public function checkDuplicateGuestByIdentity(string $identity_type, string $identity_number, ?int $guest_id = null): bool
     {
         if ($guest_id !== null) {
 

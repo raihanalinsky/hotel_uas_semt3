@@ -58,6 +58,16 @@ switch ($page) {
 
     // reservasi
 
+    //seluruh reservasi yang ada
+
+    case 'reservation':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $ReservationController->index();
+        break;
+
     //add reservasi
     case 'add-reservation':
         if (!isset($_SESSION["full_name"])) {
@@ -66,7 +76,7 @@ switch ($page) {
         }
         switch ($method) {
             case 'POST':
-                // $ReservationController->create();
+                $ReservationController->create();
                 break;
             case 'GET':
                 $ReservationController->addViewReservation();

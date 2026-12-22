@@ -17,6 +17,20 @@ class GuestService
         return ["status" => "success", "message" => "ID Tamu Berhasil Ditemukan", "data" => $data];
     }
 
+    public function getGuestByIdentityNumber(string $type, string $num)
+    {
+        if (empty($type) || empty($num)) {
+            return ["status" => "error", "message" => "Tipe dan Nomor identitas tidak boleh kosong!", "data" => ""];
+        }
+
+        $cek = $this->guestModel->findGuestByIdentityNumber($type, $num);
+
+        if ($cek != null) {
+            return ["status" => "success", "message" => "Berhasil Menemukan data!", "data" => $cek];
+        }
+        return ["status" => "error", "message" => "Gagal Menemukan data!", "data" => $cek];
+    }
+
     public function getAllGuests()
     {
         return $this->guestModel->allGuests() ?? [];

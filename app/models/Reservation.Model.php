@@ -51,7 +51,44 @@ class ReservationModel
         return $data;
     }
 
-    public function addReservation(){
-        $stmt = $this->connect->prepare("");
+    public function addReservation(int $guest_id, int $user_id, int $room_id, int $guest_count, int $price_per_night, string $checkin, string $checkout, string $reservation_status)
+    {
+        $stmt = $this->connect->prepare("INSERT INTO reservations(guest_id, user_id, room_id, guest_count, price_per_night, check_in, check_out, reservation_status) VALUES (?,?,?,?,?,?,?,?)");
+        $stmt->bind_param("iiiiisss", $guest_id, $user_id, $room_id, $guest_count, $price_per_night, $checkin, $checkout, $reservation_status);
+
+        $stmt->execute();
+        return $this->connect->insert_id;
+    }
+
+    public function getAllReservation()
+    {
+        // $stmt = $this->connect->query("SELECT r.*, g.*, u.full_name as nama_admin, rm.* FROM reservations r JOIN guests g on g.guest_id = r.guest_id JOIN users u on u.user_id = r.user_id JOIN rooms rm on rm.room_id = r.room_id");
+        $stmt = $this->connect->query("SELECT 
+        r.reservation_id,
+        r.room_id,
+        g.full_name,
+        g.email,
+        g.phone,
+        g.address,
+        u.full_name AS nama_admin,
+        rm.room_number,
+        r.guest_count,
+        r.price_per_night,
+        r.booking_date,
+        r.check_in,
+        r.check_out,
+        r.reservation_status,
+        (DATEDIFF(r.check_out, r.check_in) * r.price_per_night) AS total_bill,
+        COALESCE(SUM(p.amount), 0) AS total_paid
+
+    FROM reservations r
+    JOIN guests g ON r.guest_id = g.guest_id
+    JOIN users u ON r.user_id = u.user_id
+    JOIN rooms rm ON r.room_id = rm.room_id
+    LEFT JOIN payments p ON r.reservation_id = p.reservation_id
+    GROUP BY r.reservation_id
+    ORDER BY r.booking_date DESC");
+
+        return $stmt ? $stmt->fetch_all(MYSQLI_ASSOC) : [];
     }
 }

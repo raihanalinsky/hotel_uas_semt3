@@ -13,6 +13,7 @@ require_once "models/Reservation.Model.php";
 require_once "models/Room.Model.php";
 require_once "models/Type_Room.Model.php";
 require_once "models/Guest.Model.php";
+require_once "models/Payment.Model.php";
 
 // Load ALL Services
 require_once "services/Auth.Service.php";
@@ -54,8 +55,10 @@ $RoomController = new RoomController($RoomService, $TypeRoomService);
 $UserService = new UserService($UsersModel);
 $UserController = new UserController($UserService);
 
+$paymentModel = new PaymentModel($connect);
+
 $ReservationModel = new ReservationModel($connect);
-$ReservationService = new ReservationService($connect, $ReservationModel);
+$ReservationService = new ReservationService($connect, $paymentModel, $RoomModel, $GuestModel, $ReservationModel);
 $ReservationController = new ReservationController($ReservationService, $GuestService, $RoomService, $UserService);
 
 $DashboardService = new DashboardService($ReservationModel, $RoomModel);
