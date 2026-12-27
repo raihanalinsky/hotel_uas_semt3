@@ -190,22 +190,6 @@
                             </a>
                         </li>
 
-                        <li class="sidebar-item">
-                            <a class="sidebar-link"
-                                href="index.php?page=">
-                                <i class="mdi mdi-login-variant"></i>
-                                <span class="hide-menu">Check In</span>
-                            </a>
-                        </li>
-
-                        <li class="sidebar-item">
-                            <a class="sidebar-link"
-                                href="index.php?page=">
-                                <i class="mdi mdi-logout-variant"></i>
-                                <span class="hide-menu">Check Out</span>
-                            </a>
-                        </li>
-
                     </ul>
                 </li>
 

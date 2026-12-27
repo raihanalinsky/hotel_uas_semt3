@@ -26,4 +26,31 @@ class PaymentService
         }
         return ["status" => "error", "message" => "Gagal Menambahkan Pembayaran"];
     }
+
+    public function deletePaymentById(int $id)
+    {
+        if (empty($id)) {
+            return ["status" => "error", "message" => "ID harus diisi!"];
+        }
+
+        $result = $this->paymentModel->deletePaymentById($id);
+        if ($result) {
+            return ["status" => "success", "message" => "Berhasil menghapus pembayaran!"];
+        }
+        return ["status" => "error", "message" => "Gagal menghapus pembayaran!"];
+    }
+
+    public function findPaymentById(int $id)
+    {
+        if (empty($id)) {
+            return ["status" => "error", "message" => "ID harus diisi!", "data" => null];
+        }
+
+        $result = $this->paymentModel->findPaymentById($id);
+        if ($result) {
+            $remaining_payment = $result["total_bill"] - $result["total_paid"];
+            return ["status" => "success", "message" => "Berhasil Menemukan data payment", "data" => $result, "remaining_payment" => $remaining_payment];
+        }
+        return ["status" => "error", "message" => "Gagal Menemukan data payment", "data" => null];
+    }
 }

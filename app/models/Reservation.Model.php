@@ -156,4 +156,15 @@ class ReservationModel
 
         return $result;
     }
+
+    public function updateReservationStatusById(int $id, string $status)
+    {
+        $stmt = $this->connect->prepare("UPDATE reservations SET reservation_status = ? WHERE reservation_id = ?");
+        $stmt->bind_param("si", $status, $id);
+        $result = $stmt->execute();
+
+        $stmt->close();
+
+        return $result;
+    }
 }

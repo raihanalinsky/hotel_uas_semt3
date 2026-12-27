@@ -830,7 +830,7 @@ $data_check = $data_check ?? [];
                                     </label>
 
                                     <div class="col-sm-5">
-                                        <select name="payment_method" id="payment_method" class="form-select" autocomplete="off" required>
+                                        <select name="payment_method" id="payment_method" class="form-select" autocomplete="off">
                                             <option value="" selected disabled>Pilih Tipe Pembayaran</option>
                                             <option value="transfer">Transfer</option>
                                             <option value="card">Kartu</option>
@@ -852,7 +852,7 @@ $data_check = $data_check ?? [];
 
                                     <div class="col-sm-5">
 
-                                        <input type="number" id="amount" name="amount" class="form-control" placeholder="Masukkan Jumlah Uang Pembayaran" required autocomplete="off" min="0" max="">
+                                        <input type="number" id="amount" name="amount" class="form-control" placeholder="Masukkan Jumlah Uang Pembayaran" autocomplete="off" min="0" max="">
 
                                     </div>
 

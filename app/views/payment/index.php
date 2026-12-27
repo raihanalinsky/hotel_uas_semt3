@@ -75,6 +75,15 @@
                             <i class="fas fa-plus"></i> Pembayaran Baru
                         </a>
                     </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <input
+                                type="text"
+                                id="search_reservation"
+                                class="form-control"
+                                placeholder="Cari nomor identitas, nama, kamar...">
+                        </div>
+                    </div>
                     <div class="table-responsive">
                         <table id="zero_config" class="table table-striped table-bordered">
                             <thead>
@@ -95,7 +104,7 @@
                                 foreach ($data_payment as $row) { ?>
                                     <tr>
                                         <td><?= $n++ ?></td>
-                                        <td><?= $row["reservation_id"] ?></td>
+                                        <td>RES-<?= $row["reservation_id"] ?></td>
                                         <td><?= $row["guest_name"] ?></td>
                                         <td><?= $row["room_number"] ?></td>
                                         <td><?= $row["cashier_name"] ?></td>
@@ -108,7 +117,7 @@
                                                     Edit
                                                 </a>
 
-                                                <form action="index.php?page=delete-room" method="POST" class="m-0">
+                                                <form action="index.php?page=delete-payment" method="POST" class="m-0">
                                                     <input type="hidden" name="payment_id" value="<?= $row['payment_id'] ?>">
                                                     <button type="submit" class="btn btn-warning w-100">Delete</button>
                                                 </form>
@@ -126,3 +135,27 @@
     </div>
     <?php include "../app/layouts/footer.php"; ?>
 </div>
+<script>
+    const searchInput = document.getElementById("search_reservation");
+    const table = document.getElementById("zero_config");
+
+    searchInput.addEventListener("input", function() {
+
+        const keyword = this.value.toLowerCase();
+
+        const rows = table.querySelectorAll("tbody tr");
+
+        rows.forEach(row => {
+
+            const data = row.textContent.toLowerCase();
+
+            if (data.includes(keyword)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+</script>

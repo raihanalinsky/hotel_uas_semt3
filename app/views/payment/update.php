@@ -1,7 +1,7 @@
 <?php
 
-$remaining_payment = $remaining_payment ?? [];
-$reservation_data = $reservation_data ?? [];
+$data_payment = $data_payment ?? [];
+$remaining_payment = $remaining_payment ?? 0;
 ?>
 
 <head>
@@ -55,11 +55,11 @@ include "../app/layouts/navbar.php"; ?>
 
                         <div>
                             <h4 class="page-title mb-0">
-                                Tambah Pembayaran
+                                Edit Pembayaran
                             </h4>
 
                             <small class="text-muted">
-                                Menambah Pembayaran secara Real Time
+                                Edit Pembayaran secara Real Time
                             </small>
                         </div>
 
@@ -77,12 +77,12 @@ include "../app/layouts/navbar.php"; ?>
 
                                     <li class="breadcrumb-item">
                                         <a href="index.php?page=payment">
-                                            Pembayran
+                                            Pembayaran
                                         </a>
                                     </li>
 
                                     <li class="breadcrumb-item active">
-                                        Tambah Pembayaran
+                                        Edit Pembayaran
                                     </li>
 
                                 </ol>
@@ -107,112 +107,31 @@ include "../app/layouts/navbar.php"; ?>
                         <div class="card-body">
 
                             <form method="POST"
-                                action="index.php?page=add-payment">
+                                action="index.php?page=edit-payment">
                                 <div class="form-group">
                                     <label for="reservation_id">Reservasi</label>
 
-                                    <select name="reservation_id" id="reservation_id"
-                                        class="form-select select2" required>
-
-                                        <option value="">Pilih Nomor Reservasi</option>
-
-                                        <?php foreach ($reservation_data as $row): ?>
-                                            <?php if($row["total_paid"] < $row["total_bill"]){ ?>
-                                            <?php $remaining = max(0, $row["total_bill"] - $row["total_paid"]); ?>
-                                            <option value="<?= $row['reservation_id'] ?>" 
-                                            data-remaining="<?= $remaining ?>"
-                                            data-identity_number="<?= $row["identity_number"] ?>"
-                                            data-full_name="<?= $row["full_name"] ?>"
-                                            data-room_number="<?= $row["room_number"] ?>"
-                                            data-check_in="<?= $row["check_in"] ?>"
-                                            data-check_out="<?= $row["check_out"] ?>"
-                                            >
-                                                Nomor Reservasi :
-                                                <?= htmlspecialchars($row['reservation_id']) ?> | Nomor Kamar :
-                                                <?= htmlspecialchars($row['room_number']) ?>
-                                            </option>
-                                        <?php } endforeach; ?>
-
-                                    </select>
+                                    <input type="text" class="form-control" readonly value="RES-<?= $data_payment["reservation_id"] ?>">
+                                    <input type="hidden" name="reservation_id" readonly value="<?= $data_payment["reservation_id"] ?>">
                                 </div>
 
+
+
                                 <div class="form-group">
-                                    <label for="identity_number">
-                                        Nomor Identitas
+                                    <label for="remaining_payment">
+                                        Total Bill
                                     </label>
 
                                     <input
                                         required
                                         type="text"
                                         class="form-control"
-                                        id="identity_number"
-                                        name="identity_number"
-                                        placeholder="Nomor Identitas"
+                                        id="remaining_payment"
+                                        name="remaining_payment"
+                                        placeholder="Total Bill"
+                                        value="Rp.<?= number_format($data_payment["total_bill"]) ?>"
                                         readonly>
                                 </div>
-
-                                <div class="form-group">
-                                    <label for="full_name">
-                                        Nama Tamu
-                                    </label>
-
-                                    <input
-                                        required
-                                        type="text"
-                                        class="form-control"
-                                        id="full_name"
-                                        name="full_name"
-                                        placeholder="Nama Lengkap Tamu"
-                                        readonly>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="room_number">
-                                        Nomor Kamar
-                                    </label>
-
-                                    <input
-                                        required
-                                        type="text"
-                                        class="form-control"
-                                        id="room_number"
-                                        name="room_number"
-                                        placeholder="Nomor Kamar"
-                                        readonly>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="check_in">
-                                        Check In
-                                    </label>
-
-                                    <input
-                                        required
-                                        type="text"
-                                        class="form-control"
-                                        id="check_in"
-                                        name="check_in"
-                                        placeholder="Tanggal Check In"
-                                        readonly>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="check_out">
-                                        Check Out
-                                    </label>
-
-                                    <input
-                                        required
-                                        type="text"
-                                        class="form-control"
-                                        id="check_out"
-                                        name="check_out"
-                                        placeholder="Tanggal Check Out"
-                                        readonly>
-                                </div>
-
-
-
                                 <div class="form-group">
                                     <label for="remaining_payment">
                                         Sisa Pembayaran
@@ -225,6 +144,7 @@ include "../app/layouts/navbar.php"; ?>
                                         id="remaining_payment"
                                         name="remaining_payment"
                                         placeholder="Sisa Pembayaran"
+                                        value="Rp.<?= number_format($remaining_payment) ?>"
                                         readonly>
                                 </div>
 
@@ -235,9 +155,9 @@ include "../app/layouts/navbar.php"; ?>
 
                                     <select name="payment_method" id="payment_method" class="form-select" autocomplete="off" required>
                                         <option value="" selected disabled>Pilih Tipe Pembayaran</option>
-                                        <option value="transfer">Transfer</option>
-                                        <option value="card">Kartu</option>
-                                        <option value="cash">Uang Tunai</option>
+                                        <option value="transfer" <?= $data_payment["payment_method"] == "transfer" ? "selected" : "" ?>>Transfer</option>
+                                        <option value="card" <?= $data_payment["payment_method"] == "card" ? "selected" : "" ?>>Kartu</option>
+                                        <option value="cash" <?= $data_payment["payment_method"] == "cash" ? "selected" : "" ?>>Uang Tunai</option>
                                     </select>
                                 </div>
 
@@ -253,6 +173,7 @@ include "../app/layouts/navbar.php"; ?>
                                         min="100000"
                                         id="amount"
                                         name="amount"
+                                        value="<?= $data_payment["amount"] ?>"
                                         placeholder="Masukkan Jumlah Pembayaran">
                                 </div>
                                 <button type="submit"
@@ -260,10 +181,10 @@ include "../app/layouts/navbar.php"; ?>
                                     Bayar
                                 </button>
 
-                                <button type="reset"
+                                <a href="index.php?page=payment"
                                     class="btn btn-warning">
                                     Batal
-                                </button>
+                                </a>
 
                             </form>
 
@@ -301,12 +222,12 @@ include "../app/layouts/navbar.php"; ?>
 
                 const option = $(this).find(':selected');
 
-                
+
                 if (!$(this).val()) {
                     $('#remaining_payment, #identity_number, #full_name, #room_number, #check_in, #check_out').val('');
                     return;
                 }
-                
+
                 const remaining = Number(option.attr('data-remaining'));
                 const idNum = option.attr('data-identity_number');
                 const fullName = option.attr('data-full_name');

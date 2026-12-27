@@ -219,4 +219,30 @@ class ReservationController
         }
         header("Location: index.php?page=reservation");
     }
+    public function checkIn()
+    {
+        if ($_SERVER["REQUEST_METHOD"] != "POST") {
+            header("Location: index.php?page=405");
+        }
+        $reservation_id = (int)($_POST["reservation_id"]) ?? 0;
+        $status = $_POST["status"] ?? "";
+        $result = $this->reservationService->updateReservaationStatusById($reservation_id, $status);
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message"] = $result["message"];
+        header("Location: index.php?page=reservation");
+        exit;
+    }
+    public function checkOut()
+    {
+        if ($_SERVER["REQUEST_METHOD"] != "POST") {
+            header("Location: index.php?page=405");
+        }
+        $reservation_id = (int)($_POST["reservation_id"]) ?? 0;
+        $status = $_POST["status"] ?? "";
+        $result = $this->reservationService->updateReservaationStatusById($reservation_id, $status);
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message"] = $result["message"];
+        header("Location: index.php?page=reservation");
+        exit;
+    }
 }

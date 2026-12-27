@@ -52,10 +52,21 @@ $all_reservation = $all_reservation ?? [];
             <div class="card">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="card-title mb-0">Basic Datatable</h5>
+                        <h5 class="card-title mb-0">Daftar Reservasi</h5>
+
                         <a href="index.php?page=add-reservation" class="btn btn-info rounded-pill">
                             <i class="fas fa-plus"></i> Reservasi Baru
                         </a>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <input
+                                type="text"
+                                id="search_reservation"
+                                class="form-control"
+                                placeholder="Cari nomor identitas, nama, kamar...">
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table id="zero_config" class="table table-striped table-bordered">
@@ -64,7 +75,7 @@ $all_reservation = $all_reservation ?? [];
                             ?>
                                 <thead>
                                     <tr>
-                                        <th>No</th>
+                                        <th>No Reservasi</th>
                                         <th>Nomor Identitas</th>
                                         <th>Nama</th>
                                         <th>No Hp</th>
@@ -78,15 +89,15 @@ $all_reservation = $all_reservation ?? [];
                                         <th>Tanggal Cek In</th>
                                         <th>Tanggal Cek Out</th>
                                         <th>Status Reservasi</th>
+                                        <th>Ubah Status</th>
                                         <th>Opsi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php
-                                    $n = 1;
                                     foreach ($all_reservation as $row) { ?>
                                         <tr>
-                                            <td><?= $n++ ?></td>
+                                            <td>RES-<?= htmlspecialchars($row["reservation_id"]) ?></td>
                                             <td><?= htmlspecialchars($row["identity_number"]) ?></td>
                                             <td><?= htmlspecialchars($row["full_name"]) ?></td>
                                             <td><?= htmlspecialchars($row["phone"]) ?></td>
@@ -97,12 +108,43 @@ $all_reservation = $all_reservation ?? [];
                                             <td>Rp.<?= number_format($row["total_bill"], 0, ',', '.') ?></td>
                                             <td>
                                                 <span class="badge bg-<?= $row["badge"] ?>"><?= $row["payment_status"] ?></span>
+                                                <?= $row["payment_status"] != "Lunas" ? "<a class='badge bg-primary' href='index.php?page=add-payment'>Bayar Di Sini!</a>" : "" ?>
                                             </td>
                                             <td><?= date("Y-m-d", strtotime($row["booking_date"])) ?></td>
                                             <td><?= $row["check_in"] ?></td>
                                             <td><?= $row["check_out"] ?></td>
                                             <td>
-                                                <span class="badge bg-primary"><?= htmlspecialchars($row["reservation_status"]) ?></span>
+                                                <span class="badge bg-<?= $row["badge_status"] ?>"><?= htmlspecialchars($row["reservation_status"]) ?></span>
+                                            </td>
+                                            <td>
+                                                <?php
+                                                if ($row["reservation_status"] == "booked") {
+                                                ?>
+                                                    <form action="index.php?page=check-in" method="POST" class="m-0">
+                                                        <input type="hidden" name="reservation_id" value="<?= $row['reservation_id'] ?>">
+                                                        <input type="hidden" name="status" value="checked_in">
+                                                        <button type="submit" class="btn btn-secondary btn-sm w-100">Check In</button>
+                                                    </form>
+                                                    <form action="index.php?page=cancelled" method="POST" class="m-0">
+                                                        <input type="hidden" name="reservation_id" value="<?= $row['reservation_id'] ?>">
+                                                        <input type="hidden" name="status" value="cancelled">
+                                                        <button type="submit" class="btn btn-danger btn-sm w-100 mt-2">Cancel</button>
+                                                    </form>
+                                                <?php
+                                                } elseif ($row["reservation_status"] == "checked_in") {
+                                                ?>
+                                                    <form action="index.php?page=check-out" method="POST" class="m-0">
+                                                        <input type="hidden" name="reservation_id" value="<?= $row['reservation_id'] ?>">
+                                                        <input type="hidden" name="status" value="checked_out">
+                                                        <button type="submit" class="btn btn-dark btn-sm w-100">Check Out</button>
+                                                    </form>
+                                                <?php
+                                                } else {
+                                                ?>
+                                                    <span class="badge bg-success">Reservasi Selesai</span>
+                                                <?php
+                                                }
+                                                ?>
                                             </td>
                                             <td>
                                                 <div class="d-grid gap-2" style="width: fit-content;">
@@ -116,6 +158,7 @@ $all_reservation = $all_reservation ?? [];
                                                     </form>
                                                 </div>
                                             </td>
+
                                         </tr>
                                     <?php }
                                 } else {
@@ -134,3 +177,27 @@ $all_reservation = $all_reservation ?? [];
     </div>
     <?php include "../app/layouts/footer.php"; ?>
 </div>
+<script>
+    const searchInput = document.getElementById("search_reservation");
+    const table = document.getElementById("zero_config");
+
+    searchInput.addEventListener("input", function() {
+
+        const keyword = this.value.toLowerCase();
+
+        const rows = table.querySelectorAll("tbody tr");
+
+        rows.forEach(row => {
+
+            const data = row.textContent.toLowerCase();
+
+            if (data.includes(keyword)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+</script>

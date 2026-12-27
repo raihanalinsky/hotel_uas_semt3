@@ -297,9 +297,37 @@ switch ($page) {
         }
         break;
 
+    case 'edit-payment':
+        switch ($method) {
+            case 'POST':
+                break;
+            case 'GET':
+                $PaymentController->updatePayment();
+                break;
+        }
+        break;
+
+    case 'delete-payment':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $PaymentController->delete();
+        break;
+
     case 'check-in':
+        switch ($method) {
+            case 'POST':
+                $ReservationController->checkIn();
+                break;
+        }
         break;
     case 'check-out';
+        switch ($method) {
+            case 'POST':
+                $ReservationController->checkOut();
+                break;
+        }
         break;
 
     case 'invoice':

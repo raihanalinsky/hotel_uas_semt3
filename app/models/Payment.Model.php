@@ -26,4 +26,40 @@ class PaymentModel
         JOIN users u on u.user_id = p.user_id JOIN guests g on g.guest_id = r.guest_id JOIN rooms rm on rm.room_id = r.room_id");
         return $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
     }
+
+    public function deletePaymentById(int $id)
+    {
+        $stmt = $this->connect->prepare("DELETE FROM payments WHERE payment_id = ?");
+        $stmt->bind_param("i", $id);
+        $result = $stmt->execute();
+
+        $stmt->close();
+        return $result;
+    }
+
+    public function findPaymentById(int $id)
+    {
+        $stmt = $this->connect->prepare("
+    SELECT
+        p.*,
+        r.*,
+        (DATEDIFF(r.check_out, r.check_in) * r.price_per_night) AS total_bill,
+        (
+            SELECT COALESCE(SUM(p2.amount), 0)
+            FROM payments p2
+            WHERE p2.reservation_id = r.reservation_id
+        ) AS total_paid
+    FROM payments p
+    JOIN reservations r
+        ON p.reservation_id = r.reservation_id
+    WHERE p.payment_id = ?
+");
+
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        return $result->fetch_assoc() ?: null;
+    }
 }

@@ -28,9 +28,7 @@ class ReservationService
         if (empty($data_reservation["guest_count"]) || empty($data_reservation["price_per_night"]) || empty($data_reservation["check_in"]) || empty($data_reservation["check_out"])) {
             return ["status" => "error", "message" => "Semua kolom data Informasi Booking wajib diisi!"];
         }
-        if (empty($data_payment["payment_method"]) || empty($data_payment["amount"])) {
-            return ["status" => "error", "message" => "Semua kolom data Pembayaran wajib diisi!"];
-        }
+
         if (empty($data_user["user_id"]) || empty($data_user["full_name"])) {
             return ["status" => "error", "message" => "error"];
         }
@@ -72,20 +70,21 @@ class ReservationService
                 throw new Exception("Gagal menambahkan data reservasi");
             }
 
-            if ($total_cost <= $data_payment["amount"]) {
-                $amount = $total_cost;
-            } else {
-                $amount = $data_payment["amount"];
-            }
+            if ($data_payment["amount"] >= 1) {
+                if ($total_cost <= $data_payment["amount"]) {
+                    $amount = $total_cost;
+                } else {
+                    $amount = $data_payment["amount"];
+                }
 
-            $insert_payment = $this->paymentModel->addPayment($insert_reservation, $data_user["user_id"], $amount, $data_payment["payment_method"]);
-            if (!$insert_payment) {
-                throw new Exception("Gagal menyimpan pembayaran");
+                $insert_payment = $this->paymentModel->addPayment($insert_reservation, $data_user["user_id"], $amount, $data_payment["payment_method"]);
+                if (!$insert_payment) {
+                    throw new Exception("Gagal menyimpan pembayaran");
+                }
             }
 
             $this->connect->commit();
             $transactionStarted = false;
-
             return ["status" => "success", "message" => "Berhasil menambahkan data reservasi!", "reservation_id" => $insert_reservation, "paid" => $data_payment["amount"]];
         } catch (Throwable $e) {
             if ($transactionStarted) {
@@ -117,6 +116,16 @@ class ReservationService
                 $badge = "danger";
             endif;
 
+            if ($row['reservation_status'] == "checked_in"):
+                $badge_status = "primary";
+            elseif ($row['reservation_status'] == "checked_out"):
+                $badge_status = "success";
+            elseif ($row['reservation_status'] == "booked"):
+                $badge_status = "info";
+            else:
+                $badge_status = "danger";
+            endif;
+
             $data[] = [
                 "reservation_id" => $row["reservation_id"],
                 "room_id" => $row["room_id"],
@@ -136,7 +145,8 @@ class ReservationService
                 "total_bill" => $row["total_bill"],
                 "total_paid" => $row["total_paid"],
                 "payment_status" => $payment_status,
-                "badge" => $badge
+                "badge" => $badge,
+                "badge_status" => $badge_status
             ];
         }
 
@@ -186,5 +196,27 @@ class ReservationService
         } catch (Throwable $e) {
             return ["status" => "error", "message" => "Gagal menghapus data reservasi karena sedang digunakan oleh data lain!"];
         }
+    }
+
+    public function updateReservaationStatusById(int $id, string $status)
+    {
+        if (!isset($id) || empty($status)) {
+            return ["status" => "error", "message" => "ID dan status harus diisi!"];
+        }
+
+        $allowed_values = ["booked", "checked_in", "checked_out", "cancelled"];
+
+        if (!in_array($status, $allowed_values, true)) {
+            return [
+                "status" => "error",
+                "message" => "Status tidak valid!"
+            ];
+        }
+
+        $result = $this->reservationModel->updateReservationStatusById($id, $status);
+        if ($result) {
+            return ["status" => "success", "message" => "Berhasil mengubah status"];
+        }
+        return ["status" => "error", "message" => "Gagal mengubah status"];
     }
 }
