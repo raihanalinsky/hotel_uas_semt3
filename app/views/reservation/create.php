@@ -3,7 +3,7 @@
 include "../app/layouts/navbar.php";
 
 $data_guest = $data_guest ?? [];
-$data_room = $data_room ?? [];
+$data_type_room = $data_type_room ?? [];
 $data_room_by_search = $data_room_by_search ?? [];
 $data_check = $data_check ?? [];
 ?>
@@ -15,7 +15,7 @@ $data_check = $data_check ?? [];
             Swal.fire({
                 icon: <?= json_encode($_SESSION["status"]) ?>,
                 title: <?= json_encode($_SESSION["status"] === "success" ? "Berhasil" : "Gagal") ?>,
-                text: <?= json_encode($_SESSION["message_reservation"] ?? "") ?>,
+                text: <?= json_encode($_SESSION["message"] ?? "") ?>,
                 confirmButtonText: "Oke"
             });
         </script>
@@ -23,7 +23,7 @@ $data_check = $data_check ?? [];
         <?php
         unset(
             $_SESSION["status"],
-            $_SESSION["message_reservation"]
+            $_SESSION["message"]
         );
         ?>
     <?php } ?>
@@ -225,7 +225,7 @@ $data_check = $data_check ?? [];
                                             value="<?= htmlspecialchars(
                                                         $data_guest["identity_number"] ?? ""
                                                     ) ?>"
-                                            <?= !empty($data_guest) ? "readonly" : "" ?>
+                                            <?= !empty($data_guest["identity_number"]) ? "readonly" : "" ?>
                                             required>
 
                                     </div>
@@ -235,7 +235,8 @@ $data_check = $data_check ?? [];
                                         <button
                                             type="button"
                                             class="btn btn-info"
-                                            onclick="searchGuest()">
+                                            onclick="searchGuest()"
+                                            <?= !empty($data_guest) ? "hidden" : "" ?>>
 
                                             <i class="fa-solid fa-magnifying-glass me-1"></i>
                                             Search
@@ -256,130 +257,146 @@ $data_check = $data_check ?? [];
 
                                 </div>
 
+                                <?php if (!empty($data_guest)) { ?>
 
-                                <!-- Full Name -->
+                                    <!-- Full Name -->
 
-                                <div class="form-group row mb-3">
+                                    <div class="form-group row mb-3">
 
-                                    <label
-                                        for="full_name"
-                                        class="col-sm-2 col-form-label">
+                                        <label
+                                            for="full_name"
+                                            class="col-sm-2 col-form-label">
 
-                                        Nama Lengkap
+                                            Nama Lengkap
 
-                                    </label>
+                                        </label>
 
-                                    <div class="col-sm-5">
+                                        <div class="col-sm-5">
 
-                                        <input
-                                            type="text"
-                                            class="form-control"
-                                            id="full_name"
-                                            name="full_name"
-                                            autocomplete="name"
-                                            placeholder="Masukkan Nama Lengkap"
-                                            value="<?= htmlspecialchars(
-                                                        $data_guest["full_name"] ?? ""
-                                                    ) ?>"
-                                            <?= !empty($data_guest) ? "readonly" : "" ?>
-                                            required>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="full_name"
+                                                name="full_name"
+                                                autocomplete="name"
+                                                placeholder="Masukkan Nama Lengkap"
+                                                value="<?= htmlspecialchars(
+                                                            $data_guest["full_name"] ?? ""
+                                                        ) ?>"
+                                                <?= !empty($data_guest["full_name"]) ? "readonly" : "" ?>
+                                                required>
 
-                                    </div>
+                                        </div>
+                                        <div class="col-sm-5 mt-2 mt-sm-0">
 
-                                </div>
+                                            <button
+                                                type="button"
+                                                class="btn btn-info"
+                                                onclick="saveGuest()"
+                                                <?= !empty($data_guest["full_name"]) ? "hidden" : "" ?>>
 
+                                                <i class="fas fa-save"></i>
+                                                Simpan Data
 
-                                <!-- Email -->
+                                            </button>
 
-                                <div class="form-group row mb-3">
-
-                                    <label
-                                        for="email"
-                                        class="col-sm-2 col-form-label">
-
-                                        Email
-
-                                    </label>
-
-                                    <div class="col-sm-5">
-
-                                        <input
-                                            type="email"
-                                            class="form-control"
-                                            id="email"
-                                            name="email"
-                                            required
-                                            autocomplete="email"
-                                            placeholder="Masukkan email address"
-                                            value="<?= htmlspecialchars(
-                                                        $data_guest["email"] ?? ""
-                                                    ) ?>"
-                                            <?= !empty($data_guest) ? "readonly" : "" ?>>
+                                        </div>
 
                                     </div>
 
-                                </div>
 
+                                    <!-- Email -->
 
-                                <!-- Phone -->
+                                    <div class="form-group row mb-3">
 
-                                <div class="form-group row mb-3">
+                                        <label
+                                            for="email"
+                                            class="col-sm-2 col-form-label">
 
-                                    <label
-                                        for="phone"
-                                        class="col-sm-2 col-form-label">
+                                            Email
 
-                                        No HP
+                                        </label>
 
-                                    </label>
+                                        <div class="col-sm-5">
 
-                                    <div class="col-sm-5">
+                                            <input
+                                                type="email"
+                                                class="form-control"
+                                                id="email"
+                                                name="email"
+                                                required
+                                                autocomplete="email"
+                                                placeholder="Masukkan email address"
+                                                value="<?= htmlspecialchars(
+                                                            $data_guest["email"] ?? ""
+                                                        ) ?>"
+                                                <?= !empty($data_guest["email"]) ? "readonly" : "" ?>>
 
-                                        <input
-                                            type="text"
-                                            class="form-control"
-                                            id="phone"
-                                            name="phone"
-                                            autocomplete="tel"
-                                            placeholder="Masukkan No HP"
-                                            value="<?= htmlspecialchars(
-                                                        $data_guest["phone"] ?? ""
-                                                    ) ?>"
-                                            <?= !empty($data_guest) ? "readonly" : "" ?>
-                                            required>
-
-                                    </div>
-
-                                </div>
-
-
-                                <!-- Address -->
-
-                                <div class="form-group row mb-3">
-
-                                    <label
-                                        for="address"
-                                        class="col-sm-2 col-form-label">
-
-                                        Alamat
-
-                                    </label>
-
-                                    <div class="col-sm-5">
-
-                                        <textarea
-                                            class="form-control"
-                                            id="address"
-                                            name="address"
-                                            autocomplete="street-address"
-                                            rows="3"
-                                            required
-                                            placeholder="Masukkan Alamat"
-                                            <?= !empty($data_guest) ? "readonly" : "" ?>><?= htmlspecialchars($data_guest["address"] ?? "") ?></textarea>
+                                        </div>
 
                                     </div>
 
-                                </div>
+
+                                    <!-- Phone -->
+
+                                    <div class="form-group row mb-3">
+
+                                        <label
+                                            for="phone"
+                                            class="col-sm-2 col-form-label">
+
+                                            No HP
+
+                                        </label>
+
+                                        <div class="col-sm-5">
+
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="phone"
+                                                name="phone"
+                                                autocomplete="tel"
+                                                placeholder="Masukkan No HP"
+                                                value="<?= htmlspecialchars(
+                                                            $data_guest["phone"] ?? ""
+                                                        ) ?>"
+                                                <?= !empty($data_guest["phone"]) ? "readonly" : "" ?>
+                                                required>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Address -->
+
+                                    <div class="form-group row mb-3">
+
+                                        <label
+                                            for="address"
+                                            class="col-sm-2 col-form-label">
+
+                                            Alamat
+
+                                        </label>
+
+                                        <div class="col-sm-5">
+
+                                            <textarea
+                                                class="form-control"
+                                                id="address"
+                                                name="address"
+                                                autocomplete="street-address"
+                                                rows="3"
+                                                required
+                                                placeholder="Masukkan Alamat"
+                                                <?= !empty($data_guest["address"]) ? "readonly" : "" ?>><?= htmlspecialchars($data_guest["address"] ?? "") ?></textarea>
+
+                                        </div>
+                                    </div>
+
+                                <?php } ?>
 
                                 <hr class="my-4">
 
@@ -566,26 +583,30 @@ $data_check = $data_check ?? [];
 
                                                 </option>
 
-                                                <?php foreach ($data_room as $row) { ?>
+                                                <?php if (!empty($data_type_room)) {
+                                                    foreach ($data_type_room as $row) { ?>
 
+                                                        <option
+                                                            value="<?= $row["room_type_id"] ?>">
+
+                                                            <?= htmlspecialchars($row["type_name"]) ?>
+
+                                                        </option>
+                                                    <?php }
+                                                } else {
+
+                                                    ?>
                                                     <option
-                                                        value="<?= $row["room_type_id"] ?>">
+                                                        value=""
+                                                        disabled>
 
-                                                        <?= htmlspecialchars($row["type_name"]) ?>
+                                                        Tipe Kamar Kosong
 
                                                     </option>
-                                                <?php }
-                                                ?>
+                                                <?php } ?>
                                             </select>
-                                        <?php }
-                                        ?>
-
-
-
+                                        <?php } ?>
                                         <!--  -->
-
-
-
                                     </div>
 
                                     <div class="col-sm-5 mt-2 mt-sm-0">
@@ -812,8 +833,8 @@ $data_check = $data_check ?? [];
                                         <select name="payment_method" id="payment_method" class="form-select" autocomplete="off" required>
                                             <option value="" selected disabled>Pilih Tipe Pembayaran</option>
                                             <option value="transfer">Transfer</option>
-                                            <option value="QRIS">QRIS</option>
-                                            <option value="Cash">Cash</option>
+                                            <option value="card">Kartu</option>
+                                            <option value="cash">Uang Tunai</option>
                                         </select>
                                     </div>
 
@@ -831,7 +852,7 @@ $data_check = $data_check ?? [];
 
                                     <div class="col-sm-5">
 
-                                        <input type="number" id="amount" name="amount" class="form-control" placeholder="Masukkan Jumlah Uang Pembayaran" autocomplete="off" min="0">
+                                        <input type="number" id="amount" name="amount" class="form-control" placeholder="Masukkan Jumlah Uang Pembayaran" required autocomplete="off" min="0" max="">
 
                                     </div>
 
@@ -887,9 +908,28 @@ $data_check = $data_check ?? [];
     <!-- ================= JAVASCRIPT ================= -->
 
     <script>
-        // =====================================
-        // SEARCH GUEST
-        // =====================================
+        function saveGuest() {
+            const idType = document.getElementById("identity_type").value;
+            const idNumber = document.getElementById("identity_number").value;
+            const fullName = document.getElementById("full_name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const address = document.getElementById("address").value;
+
+            if (!idType || !idNumber || !fullName || !email || !phone || !address) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Gagal",
+                    text: "Isi seluruh kolom informasi tamu yang tersedia!",
+                    confirmButtonText: "Oke"
+                });
+                return;
+            }
+
+            window.location.href =
+                `index.php?page=add-reservation&identity_type=${encodeURIComponent(idType)}&identity_number=${encodeURIComponent(idNumber)}&full_name=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&address=${encodeURIComponent(address)}`;
+
+        }
 
         function searchGuest() {
 

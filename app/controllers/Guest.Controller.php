@@ -28,7 +28,7 @@ class GuestController
         $result = $this->guestService->addNewGuest($full_name, $identity_type, $identity_number, $email, $phone, $address);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_guest"] = $result["message"];
+        $_SESSION["message"] = $result["message"];
 
         header("Location: index.php?page=add-guest");
         exit;
@@ -51,7 +51,7 @@ class GuestController
         $result = $this->guestService->updateGuestByGuestId($full_name, $identity_type, $identity_number, $phone, $email, $address, $guest_id);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_guest"] = $result["message"];
+        $_SESSION["message"] = $result["message"];
 
 
         header("Location: index.php?page=guest");
@@ -68,12 +68,12 @@ class GuestController
         $result = $this->guestService->deleteGuestById($id);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_guest"] = $result["message"];
+        $_SESSION["message"] = $result["message"];
 
         header("Location: index.php?page=guest");
         exit;
     }
-    public function createGuest()
+    public function addGuest()
     {
         require_once "../app/views/guests/create.php";
     }
@@ -87,7 +87,7 @@ class GuestController
             $cek = $this->guestService->getGuestById($identity);
             if ($cek["status"] != "success") {
                 $_SESSION["status"] = $cek["status"];
-                $_SESSION["message_guest"] = $cek["message"];
+                $_SESSION["message"] = $cek["message"];
                 header("Location: index.php?page=guest");
                 exit;
             }

@@ -8,14 +8,14 @@
 
                 icon: '<?= $_SESSION["status"] ?>',
                 title: '<?= $_SESSION["status"] === "success" ? "Berhasil menambah data" : "Gagal menambah data" ?>',
-                text: '<?= $_SESSION["message_category"] ?>',
+                text: '<?= $_SESSION["message"] ?>',
                 confirmButtonText: 'Woke boss!'
             });
         </script>
 
         <?php
         // Hapus session setelah ditampilkan
-        unset($_SESSION["message_category"]);
+        unset($_SESSION["message"]);
         unset($_SESSION["status"]);
         ?>
     <?php } ?>

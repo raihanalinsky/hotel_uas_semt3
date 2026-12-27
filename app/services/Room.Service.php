@@ -50,7 +50,18 @@ class RoomService
 
     public function deleteRoomById(int $id)
     {
-        return $this->roomModel->deleteTypeRoomById($id);
+        if (empty($id)) {
+            return ["status" => "error", "message" => "ID Kamar Tidak boleh kosong"];
+        }
+        try {
+            $result = $this->roomModel->deleteRoomById($id);
+            if ($result) {
+                return ["status" => "success", "message" => "Berhasil Menghapus kamar"];
+            }
+            return ["status" => "error", "message" => "Gagal Menghapus kamar"];
+        } catch (Throwable $e) {
+            return ["status" => "error", "message" => "Gagal Menghapus kamar karena sedang digunakan oleh data lain"];
+        }
     }
 
     public function getRoomById(int $id)

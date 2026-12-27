@@ -74,7 +74,7 @@ class TypeRoomService
             }
             return ["status" => "error", "message" => "Gagal Menghapus tipe kamar"];
         } catch (Throwable $e) {
-            return ["status" => "error", "message" => "Gagal Menghapus tipe kamar"];
+            return ["status" => "error", "message" => "Gagal Menghapus tipe kamar karena sedang digunakan oleh data lain"];
         }
     }
 }

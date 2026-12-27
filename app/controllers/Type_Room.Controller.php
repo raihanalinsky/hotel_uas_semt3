@@ -35,9 +35,9 @@ class TypeRoomController
         $result = $this->type_room_Service->addCategory($type_name, $description, $cost_per_night, $capacity);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_category"] = $result['message'];
+        $_SESSION["message"] = $result['message'];
 
-        header("Location: index.php?page=add-category-room");
+        header("Location: index.php?page=category-room");
         exit;
     }
 
@@ -50,7 +50,7 @@ class TypeRoomController
             $cek = $this->type_room_Service->findTypeById($id);
             if ($cek["status"] != "success") {
                 $_SESSION["status"] = $cek["status"];
-                $_SESSION["message_category"] = $cek["message"];
+                $_SESSION["message"] = $cek["message"];
                 header("Location: index.php?page=category-room");
                 exit;
             }
@@ -78,7 +78,7 @@ class TypeRoomController
         $result = $this->type_room_Service->updateTypeRoom($type_name, $description, $cost_per_night, $capacity, $id);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_category"] = $result["message"];
+        $_SESSION["message"] = $result["message"];
 
         header("Location: index.php?page=category-room");
     }
@@ -93,7 +93,7 @@ class TypeRoomController
         $result = $this->type_room_Service->deleteTypeRoom($id);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_category"] = $result["message"];
+        $_SESSION["message"] = $result["message"];
 
         header("Location: index.php?page=category-room");
     }

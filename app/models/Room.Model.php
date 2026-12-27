@@ -28,7 +28,7 @@ class RoomModel
 
     public function getAvailableRooms(int $roomTypeId, string $checkIn, string $checkOut, int $guest_count)
     {
-        $stmt = $this->connect->prepare("SELECT r.room_id, r.room_number, r.floor, rt.room_type_id, rt.type_name, rt.price_per_night
+        $stmt = $this->connect->prepare("SELECT r.room_id, r.room_number, r.floor, rt.room_type_id, rt.type_name, rt.price_per_night, rt.capacity
               FROM rooms r
               JOIN room_types rt on r.room_type_id = rt.room_type_id
               WHERE r.room_type_id = ? AND r.room_status = 'AVAILABLE' AND rt.capacity >= ?
@@ -101,7 +101,7 @@ class RoomModel
         return $result;
     }
 
-    public function deleteTypeRoomById(int $id)
+    public function deleteRoomById(int $id)
     {
         $stmt = $this->connect->prepare("DELETE FROM rooms WHERE room_id = ?;");
         $stmt->bind_param("i", $id);

@@ -56,35 +56,6 @@ switch ($page) {
         break;
 
 
-    // reservasi
-
-    //seluruh reservasi yang ada
-
-    case 'reservation':
-        if (!isset($_SESSION["full_name"])) {
-            header("Location: index.php?page=login");
-            exit;
-        }
-        $ReservationController->index();
-        break;
-
-    //add reservasi
-    case 'add-reservation':
-        if (!isset($_SESSION["full_name"])) {
-            header("Location: index.php?page=login");
-            exit;
-        }
-        switch ($method) {
-            case 'POST':
-                $ReservationController->create();
-                break;
-            case 'GET':
-                $ReservationController->addViewReservation();
-                break;
-        }
-        break;
-
-
 
     // room
 
@@ -110,7 +81,7 @@ switch ($page) {
                 $RoomController->create();
                 break;
             case 'GET':
-                $RoomController->addViewRoom();
+                $RoomController->addRoom();
                 break;
         }
         break;
@@ -126,7 +97,7 @@ switch ($page) {
                 $RoomController->update();
                 break;
             case 'GET':
-                $RoomController->updateView();
+                $RoomController->updateRoom();
                 break;
         }
         break;
@@ -176,6 +147,10 @@ switch ($page) {
     //edit kategori room
 
     case 'edit-room-category':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         switch ($method) {
             case 'POST':
                 $TypeRoomController->update();
@@ -189,6 +164,10 @@ switch ($page) {
     //delete kategori
 
     case 'delete-room-category':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $TypeRoomController->delete();
         break;
 
@@ -196,22 +175,33 @@ switch ($page) {
     // Guest
     // tampilan guest / tamu
     case 'guest':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $GuestController->index();
         break;
 
     case 'add-guest':
-
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         switch ($method) {
             case 'POST':
                 $GuestController->create();
                 break;
             case 'GET':
-                $GuestController->createGuest();
+                $GuestController->addGuest();
                 break;
         }
         break;
 
     case 'edit-guest':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         switch ($method) {
             case 'POST':
                 $GuestController->update();
@@ -224,7 +214,100 @@ switch ($page) {
         break;
 
     case 'delete-guest':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $GuestController->delete();
+        break;
+
+    // reservasi
+
+    //seluruh reservasi yang ada
+
+    case 'reservation':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $ReservationController->index();
+        break;
+
+    //add reservasi
+    case 'add-reservation':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        switch ($method) {
+            case 'POST':
+                $ReservationController->create();
+                break;
+            case 'GET':
+                $ReservationController->addReservation();
+                break;
+        }
+        break;
+
+    case 'edit-reservation':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        switch ($method) {
+            case 'POST':
+                $ReservationController->update();
+                break;
+            case 'GET':
+                $ReservationController->updateReservation();
+                break;
+        }
+        break;
+
+    case 'delete-reservation':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $ReservationController->delete();
+        break;
+
+    //semua pembayaran
+    case 'payment':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $PaymentController->index();
+        break;
+
+    case 'add-payment':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        switch ($method) {
+            case 'POST':
+                $PaymentController->create();
+                break;
+            case 'GET':
+                $PaymentController->addPayment();
+                break;
+        }
+        break;
+
+    case 'check-in':
+        break;
+    case 'check-out';
+        break;
+
+    case 'invoice':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $invoiceController->index();
         break;
 
 

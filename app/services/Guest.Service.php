@@ -50,7 +50,7 @@ class GuestService
             return ["status" => "error", "message" => "Nomor telepon harus berupa angka!"];
         }
 
-        $guest = $this->guestModel->findDuplicateGuestByIdentityNumber($identity_type, $identity_number);
+        $guest = $this->guestModel->checkDuplicateGuestByIdentity($identity_type, $identity_number);
 
         if (!empty($guest)) {
             return ["status" => "error", "message" => "Nomor Identitas Sudah ada!"];
@@ -82,7 +82,7 @@ class GuestService
             return ["status" => "error", "message" => "Semua data wajib diisi!"];
         }
 
-        $cek = $this->guestModel->findDuplicateGuestByIdentityNumber($identity_type, $identity_number_new, $guest_id);
+        $cek = $this->guestModel->checkDuplicateGuestByIdentity($identity_type, $identity_number_new, $guest_id);
 
         if ($cek) {
             return ["status" => "error", "message" => "Nomor Identitas Sudah ada!"];

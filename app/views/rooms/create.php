@@ -13,14 +13,14 @@ include "../app/layouts/navbar.php"; ?>
             Swal.fire({
                 icon: '<?= $_SESSION["status"] ?>',
                 title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
-                text: '<?= $_SESSION["message_room"] ?>',
+                text: '<?= $_SESSION["message"] ?>',
                 confirmButtonText: 'Woke boss!'
             });
         </script>
 
         <?php
         // Hapus session setelah ditampilkan
-        unset($_SESSION["message_room"]);
+        unset($_SESSION["message"]);
         unset($_SESSION["status"]);
         ?>
     <?php } ?>

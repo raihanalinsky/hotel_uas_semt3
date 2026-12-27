@@ -1,4 +1,3 @@
-```php
 <head>
     <style>
         /* SUBMENU LEVEL 1 */
@@ -16,8 +15,8 @@
         }
 
         /* LINK SUBMENU */
-        .sidebar-nav .submenu-level-1 > .sidebar-item > .sidebar-link,
-        .sidebar-nav .submenu-level-2 > .sidebar-item > .sidebar-link {
+        .sidebar-nav .submenu-level-1>.sidebar-item>.sidebar-link,
+        .sidebar-nav .submenu-level-2>.sidebar-item>.sidebar-link {
             padding-left: 15px;
         }
 
@@ -175,38 +174,36 @@
                     </a>
 
                     <ul id="menuTransaksi" class="collapse first-level submenu-level-1">
-
-                        <!-- DATA RESERVASI -->
                         <li class="sidebar-item">
-                            <a class="sidebar-link has-arrow"
-                                data-bs-toggle="collapse"
-                                href="#menuReservasi"
-                                aria-expanded="false"
-                                aria-controls="menuReservasi">
-
-                                <i class="mdi mdi-calendar-check"></i>
-                                <span class="hide-menu">Data Reservasi</span>
+                            <a class="sidebar-link"
+                                href="index.php?page=reservation">
+                                <i class="mdi mdi-view-list"></i>
+                                <span class="hide-menu">Reservasi</span>
                             </a>
+                        </li>
 
-                            <ul id="menuReservasi" class="collapse second-level submenu-level-2">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link"
+                                href="index.php?page=payment">
+                                <i class="mdi mdi-cash-multiple"></i>
+                                <span class="hide-menu">Pembayaran</span>
+                            </a>
+                        </li>
 
-                                <li class="sidebar-item">
-                                    <a class="sidebar-link"
-                                        href="index.php?page=reservation">
-                                        <i class="mdi mdi-view-list"></i>
-                                        <span class="hide-menu">List Reservasi</span>
-                                    </a>
-                                </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link"
+                                href="index.php?page=">
+                                <i class="mdi mdi-login-variant"></i>
+                                <span class="hide-menu">Check In</span>
+                            </a>
+                        </li>
 
-                                <li class="sidebar-item">
-                                    <a class="sidebar-link"
-                                        href="index.php?page=add-reservation">
-                                        <i class="mdi mdi-plus-circle"></i>
-                                        <span class="hide-menu">Tambah Reservasi</span>
-                                    </a>
-                                </li>
-
-                            </ul>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link"
+                                href="index.php?page=">
+                                <i class="mdi mdi-logout-variant"></i>
+                                <span class="hide-menu">Check Out</span>
+                            </a>
                         </li>
 
                     </ul>
@@ -262,4 +259,3 @@
         </nav>
     </div>
 </aside>
-```

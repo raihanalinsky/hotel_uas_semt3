@@ -11,14 +11,14 @@ class RoomController
         require_once "../app/views/rooms/index.php";
     }
 
-    public function addViewRoom()
+    public function addRoom()
     {
         $data = $this->typeRoomService->getAllCategory() ?? [];
 
         require_once "../app/views/rooms/create.php";
     }
 
-    public function updateView()
+    public function updateRoom()
     {
         if (!empty($_GET["room_id"])) {
             unset($_SESSION["data_update"]);
@@ -27,7 +27,7 @@ class RoomController
             $cek = $this->roomService->getRoomById($id);
             if ($cek["status"] != "success") {
                 $_SESSION["status"] = $cek["status"];
-                $_SESSION["message_room"] = $cek["message"];
+                $_SESSION["message"] = $cek["message"];
                 header("Location: index.php?page=rooms");
                 exit;
             }
@@ -54,9 +54,9 @@ class RoomController
         $result = $this->roomService->addRoom($type_id, $room_number, $floor_number, $room_status);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_room"] = $result["message"];
+        $_SESSION["message"] = $result["message"];
 
-        header("Location: index.php?page=add-room");
+        header("Location: index.php?page=rooms");
         exit;
     }
 
@@ -74,7 +74,7 @@ class RoomController
         $result = $this->roomService->updateRoom($room_id, $type_id, $room_number, $floor_number, $room_status);
 
         $_SESSION["status"] = $result["status"];
-        $_SESSION["message_room"] = $result['message'];
+        $_SESSION["message"] = $result['message'];
 
         header("Location: index.php?page=rooms");
         exit;
@@ -90,18 +90,10 @@ class RoomController
 
         $result = $this->roomService->deleteRoomById($id);
 
-        if ($result === true) {
-            $_SESSION["status"] = "success";
-            $_SESSION["message_room"] = "Kamar berhasil dihapus!";
+        $_SESSION["status"] = $result["status"];
+        $_SESSION["message"] = $result["message"];
 
-            header("Location: index.php?page=rooms");
-            exit;
-        } else {
-            $_SESSION["status"] = "error";
-            $_SESSION["message_room"] = "Gagal menghapus kamar.";
-
-            header("Location: index.php?page=rooms");
-            exit;
-        }
+        header("Location: index.php?page=rooms");
+        exit;
     }
 }

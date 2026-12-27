@@ -59,13 +59,26 @@ class ReservationService
 
             $reservation_status = "BOOKED";
 
+            $date_in = new DateTime($data_reservation["check_in"]);
+            $date_out = new DateTime($data_reservation["check_out"]);
+            $total_nights = $date_in->diff($date_out)->days;
+
+            $total_cost = $total_nights * $data_reservation["price_per_night"];
+
+
             $insert_reservation = $this->reservationModel->addReservation($guest["guest_id"], $data_user["user_id"], $data_room["room_id"], $data_reservation["guest_count"], $data_reservation["price_per_night"], $data_reservation["check_in"], $data_reservation["check_out"], $reservation_status);
 
             if (!$insert_reservation) {
                 throw new Exception("Gagal menambahkan data reservasi");
             }
 
-            $insert_payment = $this->paymentModel->addPayment($insert_reservation, $data_user["user_id"], $data_payment["amount"], $data_payment["payment_method"]);
+            if ($total_cost <= $data_payment["amount"]) {
+                $amount = $total_cost;
+            } else {
+                $amount = $data_payment["amount"];
+            }
+
+            $insert_payment = $this->paymentModel->addPayment($insert_reservation, $data_user["user_id"], $amount, $data_payment["payment_method"]);
             if (!$insert_payment) {
                 throw new Exception("Gagal menyimpan pembayaran");
             }
@@ -73,7 +86,7 @@ class ReservationService
             $this->connect->commit();
             $transactionStarted = false;
 
-            return ["status" => "success", "message" => "Berhasil menambahkan data reservasi!"];
+            return ["status" => "success", "message" => "Berhasil menambahkan data reservasi!", "reservation_id" => $insert_reservation, "paid" => $data_payment["amount"]];
         } catch (Throwable $e) {
             if ($transactionStarted) {
                 $this->connect->rollback();
@@ -83,7 +96,95 @@ class ReservationService
         }
     }
 
-    public function getAllReservation(){
-        return $this->reservationModel->getAllReservation() ?? [];
+    public function getAllReservation()
+    {
+
+        $reservation_data = $this->reservationModel->getAllReservation() ?? [];
+        $payment_status = "";
+        $badge = "";
+        $data = [];
+
+
+        foreach ($reservation_data as $row) {
+            if ($row['total_paid'] >= $row['total_bill'] && $row['total_bill'] > 0):
+                $payment_status = "Lunas";
+                $badge = "success";
+            elseif ($row['total_paid'] > 0):
+                $payment_status = "DP Kurang Rp" . $row['total_bill'] - $row['total_paid'];
+                $badge = "warning";
+            else:
+                $payment_status = "Belum Bayar";
+                $badge = "danger";
+            endif;
+
+            $data[] = [
+                "reservation_id" => $row["reservation_id"],
+                "room_id" => $row["room_id"],
+                "identity_number" => $row["identity_number"],
+                "full_name" => $row["full_name"],
+                "email" => $row["email"],
+                "phone" => $row["phone"],
+                "address" => $row["address"],
+                "nama_admin" => $row["nama_admin"],
+                "room_number" => $row["room_number"],
+                "guest_count" => $row["guest_count"],
+                "price_per_night" => $row["price_per_night"],
+                "booking_date" => $row["booking_date"],
+                "check_in" => $row["check_in"],
+                "check_out" => $row["check_out"],
+                "reservation_status" => $row["reservation_status"],
+                "total_bill" => $row["total_bill"],
+                "total_paid" => $row["total_paid"],
+                "payment_status" => $payment_status,
+                "badge" => $badge
+            ];
+        }
+
+        return $data;
+    }
+
+    public function findReservationById(int $id)
+    {
+        if ($id < 0 || !isset($id) || empty($id)) {
+            return ["status" => "error", "message" => "ID harus ada!"];
+        }
+
+        $cek = $this->reservationModel->findReservationById($id);
+
+        if (!$cek) {
+            return ["status" => "error", "message" => "Reservasi tidak ditemukan!", "data" => []];
+        }
+
+        return ["status" => "success", "message" => "Berhasil menemukan reservasi", "data" => $cek];
+    }
+
+    public function updateReservation(int $reservation_id, int $room_id, int $guest_count, int $price_per_night, string $check_in, string $check_out)
+    {
+        if (empty($reservation_id) || empty($room_id) || empty($guest_count) || empty($price_per_night) || empty($check_in) || empty($check_out)) {
+            return ["status" => "error", "message" => "Semua Kolom wajib diisi!"];
+        }
+        $result = $this->reservationModel->updateReservation($reservation_id, $room_id, $guest_count, $price_per_night, $check_in, $check_out);
+
+        if ($result) {
+            return ["status" => "success", "message" => "Berhasil update reservasi"];
+        }
+        return ["status" => "error", "message" => "Gagal update reservasi"];
+    }
+
+    public function deleteReservationById(int $id)
+    {
+        if (empty($id)) {
+            return ["status" => "error", "message" => "ID harus diisi!"];
+        }
+        try {
+
+            $cek = $this->reservationModel->deleteReservationById($id);
+            if ($cek) {
+                return ["status" => "success", "message" => "Berhasil menghapus data reservasi!"];
+            }
+            return ["status" => "error", "message" => "Gagal menghapus data reservasi!"];
+        } catch (Throwable $e) {
+            return ["status" => "error", "message" => "Gagal menghapus data reservasi karena sedang digunakan oleh data lain!"];
+        }
     }
 }
