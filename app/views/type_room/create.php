@@ -9,7 +9,7 @@
                 icon: '<?= $_SESSION["status"] ?>',
                 title: '<?= $_SESSION["status"] === "success" ? "Berhasil menambah data" : "Gagal menambah data" ?>',
                 text: '<?= $_SESSION["message"] ?>',
-                confirmButtonText: 'Woke boss!'
+                confirmButtonText: 'oke'
             });
         </script>
 
@@ -90,25 +90,6 @@
                 <div class="col-md-12 p-4">
 
                     <div class="card">
-
-                        <!-- Header Card -->
-                        <div class="card-body">
-                            <a href="index.php?page=category-room" class="btn btn-info">
-                                Daftar Kategori Kamar
-                            </a>
-                            <a href="index.php?page=add-category-room" class="btn btn-secondary">
-                                Tambah Kategori Kamar
-                            </a>
-                            <a href="index.php?page=rooms" class="btn btn-info">
-                                Daftar Kamar
-                            </a>
-                            <a href="index.php?page=add-room" class="btn btn-info">
-                                Tambah Kamar
-                            </a>
-                        </div>
-
-                        <div class="border"></div>
-
                         <!-- Form -->
                         <div class="card-body">
 
@@ -179,7 +160,8 @@
                                 </button>
 
                                 <button type="reset"
-                                    class="btn btn-warning">
+                                    class="btn btn-warning"
+                                    onclick="cancel()">
                                     Batal
                                 </button>
 
@@ -194,7 +176,6 @@
             </div>
 
             <!-- Footer -->
-            <?php include "../app/layouts/footer.php"; ?>
 
         </div>
         <!-- End Container Fluid -->
@@ -203,7 +184,13 @@
     <!-- End Page Wrapper -->
 
     <!-- End Main Wrapper -->
+    <?php include "../app/layouts/footer.php"; ?>
     </div>
+    <script>
+        function cancel() {
+            window.location.href = "index.php?page=category-room";
+        }
+    </script>
 </body>
 
 </html>

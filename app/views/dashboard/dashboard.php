@@ -1,41 +1,93 @@
+
 <?php
 
 /**
- * @var mixed $checkin_today
- * @var mixed $checkout_today
- * @var mixed $revenue_today
- * @var mixed $data_booking
- * @var mixed $data_room
- * @var mixed $period
- * @var mixed $checkinData
- * @var mixed $checkoutData
+ * Data dari DashboardController:
+ *
+ * $checkin_today
+ * $checkout_today
+ * $revenue_today
+ * $data_booking
+ * $data_room
+ * $period
+ * $cashFlowData = [
+ *     ["date" => "2026-12-01", "revenue" => 1500000],
+ *     ["date" => "2026-12-02", "revenue" => 2000000]
+ * ];
  */
+
+$checkin_today = $checkin_today ?? 0;
+$checkout_today = $checkout_today ?? 0;
+$revenue_today = $revenue_today ?? 0;
+
+$data_booking = $data_booking ?? [];
+$data_room = $data_room ?? [];
+
+$period = $period ?? "month";
+$cashFlowData = $cashFlowData ?? [];
+
+// Default data agar tidak muncul undefined index
+$booking = [
+    "total_booking" => $data_booking["total_booking"] ?? 0,
+    "booked" => $data_booking["booked"] ?? 0,
+    "booking_checked_in" => $data_booking["booking_checked_in"] ?? 0,
+    "booking_cancelled" => $data_booking["booking_cancelled"] ?? 0
+];
+
+$room = [
+    "all_room" => $data_room["all_room"] ?? 0,
+    "available" => $data_room["available"] ?? 0,
+    "occupied" => $data_room["occupied"] ?? 0,
+    "not_ready" => ($data_room["maintenance"] ?? 0) +
+                   ($data_room["inactive"] ?? 0)
+];
+
+// Siapkan data grafik Flot dalam timestamp milidetik
+$chartData = [];
+
+foreach ($cashFlowData as $item) {
+    $timestamp = strtotime($item["date"] ?? "");
+
+    if ($timestamp !== false) {
+        $chartData[] = [
+            $timestamp * 1000,
+            (float) ($item["revenue"] ?? 0)
+        ];
+    }
+}
+
 ?>
 
 <?php include "../app/layouts/navbar.php"; ?>
 
-
 <body>
-    <?php if (isset($_SESSION["message"])) { ?>
 
-        <!-- Panggil CDN SweetAlert2 terlebih dahulu jika belum ada di <head> -->
+    <?php if (isset($_SESSION["message"])): ?>
+
         <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Hai, <?= $_SESSION["full_name"] ?>',
-                text: '<?= $_SESSION["message"]; ?>', // Diapit tanda kutip PHP
-                confirmButtonText: 'OK'
+            document.addEventListener("DOMContentLoaded", function () {
+                Swal.fire({
+                    icon: <?= json_encode($_SESSION["status"] ?? "success") ?>,
+                    title: <?= json_encode(
+                        "Hai, " . ($_SESSION["full_name"] ?? "Pengguna"),
+                        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+                    ) ?>,
+                    text: <?= json_encode(
+                        $_SESSION["message"],
+                        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+                    ) ?>,
+                    confirmButtonText: "OK"
+                });
             });
         </script>
 
         <?php
-        // Hapus session setelah ditampilkan
-        unset($_SESSION["message"]);
+        unset($_SESSION["message"], $_SESSION["status"]);
         ?>
-    <?php } ?>
-    <!-- ============================================================== -->
-    <!-- Preloader - style you can find in spinners.css -->
-    <!-- ============================================================== -->
+
+    <?php endif; ?>
+
+    <!-- Preloader -->
     <div class="preloader">
         <div class="lds-ripple">
             <div class="lds-pos"></div>
@@ -43,235 +95,389 @@
         </div>
     </div>
 
-    <!-- ============================================================== -->
-    <!-- End Topbar header -->
-    <!-- ============================================================== -->
-    <!-- ============================================================== -->
-    <!-- Left Sidebar - style you can find in sidebar.scss  -->
-    <!-- ============================================================== -->
+    <!-- Sidebar -->
     <?php include "../app/layouts/sidebar.php"; ?>
-    <!-- ============================================================== -->
-    <!-- Page wrapper  -->
-    <!-- ============================================================== -->
+
     <div class="page-wrapper">
-        <!-- ============================================================== -->
-        <!-- Bread crumb and right sidebar toggle -->
-        <!-- ============================================================== -->
+
+        <!-- Page Breadcrumb -->
         <div class="page-breadcrumb">
-            <div class="row">
-                <div class="col-12 d-flex no-block align-items-center">
-                    <div>
-                        <h4 class="page-title mb-0">Dashboard Hotel</h4>
-                        <small class="text-muted">Overview operasional &amp; performa hotel secara real-time</small>
-                    </div>
-                    <div class="ms-auto text-end">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb mb-0">
-                                <li class="breadcrumb-item"><a href="#">Home</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Dashboard Hotel</li>
-                            </ol>
-                        </nav>
-                    </div>
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4 class="page-title mb-1">Dashboard Hotel</h4>
+                    <small class="text-muted">
+                        Ringkasan operasional dan performa Mercure Hotel
+                    </small>
+                </div>
+
+                <div class="col-md-4 text-md-end">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-md-end mb-0">
+                            <li class="breadcrumb-item">
+                                <a href="#">Home</a>
+                            </li>
+                            <li class="breadcrumb-item active">
+                                Dashboard
+                            </li>
+                        </ol>
+                    </nav>
                 </div>
             </div>
         </div>
-        <!-- ============================================================== -->
-        <!-- End Bread crumb and right sidebar toggle -->
-        <!-- ============================================================== -->
-        <!-- ============================================================== -->
-        <!-- Container fluid  -->
-        <!-- ============================================================== -->
+
         <div class="container-fluid">
 
-            <!-- ============================================================== -->
-            <!-- Bagian 1: AKTIVITAS HARI INI (4 Kartu Utama Sejajar) -->
-            <!-- ============================================================== -->
-            <div class="row">
+            <!-- ========================= -->
+            <!-- AKTIVITAS HARI INI -->
+            <!-- ========================= -->
+
+            <div class="row mb-3">
                 <div class="col-12 mb-2">
-                    <small class="text-uppercase text-muted fw-bold">Aktivitas Hari Ini</small>
+                    <h5 class="text-uppercase text-muted fw-bold">
+                        Aktivitas Hari Ini
+                    </h5>
                 </div>
-                <!-- Column -->
-                <div class="col-md-6 col-lg-3">
+
+                <!-- Check In -->
+                <div class="col-md-6 col-lg-4">
                     <div class="card card-hover">
-                        <div class="box bg-cyan text-center">
-                            <h1 class="font-light text-white"><i class="fa-solid fa-door-open"></i> <?php echo $checkin_today; ?></h1>
-                            <h6 class="text-white mb-0">Check-in Hari Ini</h6>
+                        <div class="box bg-cyan text-center py-4">
+                            <i class="fa-solid fa-door-open text-white fa-2x mb-2"></i>
+
+                            <h2 class="text-white mb-1">
+                                <?= number_format($checkin_today) ?>
+                            </h2>
+
+                            <h6 class="text-white mb-0">
+                                Check-in Hari Ini
+                            </h6>
                         </div>
                     </div>
                 </div>
-                <!-- Column -->
-                <div class="col-md-6 col-lg-3">
+
+                <!-- Check Out -->
+                <div class="col-md-6 col-lg-4">
                     <div class="card card-hover">
-                        <div class="box bg-success text-center">
-                            <h1 class="font-light text-white"><i class="fa-solid fa-right-from-bracket"></i> <?php echo $checkout_today; ?></h1>
-                            <h6 class="text-white mb-0">Check-Out Hari ini</h6>
+                        <div class="box bg-success text-center py-4">
+                            <i class="fa-solid fa-right-from-bracket text-white fa-2x mb-2"></i>
+
+                            <h2 class="text-white mb-1">
+                                <?= number_format($checkout_today) ?>
+                            </h2>
+
+                            <h6 class="text-white mb-0">
+                                Check-out Hari Ini
+                            </h6>
                         </div>
                     </div>
                 </div>
-                <!-- Column -->
-                <!-- <div class="col-md-6 col-lg-3">
+
+                <!-- Revenue -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-hover">
+                        <div class="box bg-danger text-center py-4">
+                            <i class="fa-solid fa-money-bill-wave text-white fa-2x mb-2"></i>
+
+                            <h2 class="text-white mb-1">
+                                Rp <?= number_format($revenue_today, 0, ',', '.') ?>
+                            </h2>
+
+                            <h6 class="text-white mb-0">
+                                Pendapatan Hari Ini
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- RINGKASAN BOOKING -->
+            <!-- ========================= -->
+
+            <div class="row mb-3">
+
+                <div class="col-12 mb-2">
+                    <h5 class="text-uppercase text-muted fw-bold">
+                        Ringkasan Booking
+                    </h5>
+                </div>
+
+                <?php
+                $bookingCards = [
+                    [
+                        "label" => "Total Booking",
+                        "value" => $booking["total_booking"],
+                        "icon" => "fa-calendar-check",
+                        "color" => "bg-dark"
+                    ],
+                    [
+                        "label" => "Menunggu Check-in",
+                        "value" => $booking["booked"],
+                        "icon" => "fa-clock",
+                        "color" => "bg-warning"
+                    ],
+                    [
+                        "label" => "Sedang Menginap",
+                        "value" => $booking["booking_checked_in"],
+                        "icon" => "fa-bed",
+                        "color" => "bg-info"
+                    ],
+                    [
+                        "label" => "Booking Dibatalkan",
+                        "value" => $booking["booking_cancelled"],
+                        "icon" => "fa-circle-xmark",
+                        "color" => "bg-danger"
+                    ]
+                ];
+                ?>
+
+                <?php foreach ($bookingCards as $card): ?>
+                    <div class="col-md-6 col-lg-3">
                         <div class="card card-hover">
-                            <div class="box bg-warning text-center">
-                                <h1 class="font-light text-white"><i class="fa-solid fa-house"></i></h1>
-                                <h6 class="text-white mb-0">Tingkat Hunian</h6>
+                            <div class="<?= $card["color"] ?> p-3 text-white text-center">
+                                <i class="fa-solid <?= $card["icon"] ?> fa-lg mb-2"></i>
+
+                                <h3 class="mb-1">
+                                    <?= number_format($card["value"]) ?>
+                                </h3>
+
+                                <small>
+                                    <?= htmlspecialchars($card["label"]) ?>
+                                </small>
                             </div>
                         </div>
-                    </div> -->
-                <!-- Column -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="card card-hover">
-                        <div class="box bg-danger text-center">
-                            <h1 class="font-light text-white"><i class="fa-solid fa-money-bill-1-wave"></i> Rp.<?php echo number_format($revenue_today); ?></h1>
-                            <h6 class="text-white mb-0">Revenue</h6>
-                        </div>
                     </div>
-                </div>
+                <?php endforeach; ?>
+
             </div>
 
-            <!-- ============================================================== -->
-            <!-- Bagian 2: RINGKASAN BOOKING & STATUS KAMAR (4 Kolom Sejajar) -->
-            <!-- ============================================================== -->
-            <div class="row">
-                <div class="col-12 mb-2">
-                    <small class="text-uppercase text-muted fw-bold">Ringkasan Booking &amp; Status Kamar</small>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa fa-user mb-1 font-16"></i>
-                            <h5 class="mb-0 mt-1" id="stat-new-users"><?php echo $data_booking["total_booking"] ?></h5>
-                            <small class="font-light">Total Booking</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa fa-tag mb-1 font-16"></i>
-                            <h5 class="mb-0 mt-1" id="stat-total-orders"><?php echo $data_booking["booked"] ?></h5>
-                            <small class="font-light">Tamu Yang Sedang Booking</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa fa-plus mb-1 font-16"></i>
-                            <h5 class="mb-0 mt-1" id="stat-total-users"><?php echo $data_booking["booking_checked_in"] ?></h5>
-                            <small class="font-light">Total Tamu yang sedang Check-In</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa-regular fa-circle-xmark"></i>
-                            <h5 class="mb-0 mt-1" id="stat-total-shop"><?php echo $data_booking["booking_cancelled"] ?></h5>
-                            <small class="font-light">Booking Cancelled</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa fa-table mb-1 font-16"></i>
-                            <h5 class="mb-0 mt-1" id="stat-pending-orders"><?php echo $data_room["all_room"] ?></h5>
-                            <small class="font-light">Total Kamar</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa fa-globe mb-1 font-16"></i>
-                            <h5 class="mb-0 mt-1" id="stat-online-orders"><?php echo $data_room["available"] ?></h5>
-                            <small class="font-light">Kamar Tersedia</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa fa-minus mb-1 font-16"></i>
-                            <h5 class="mb-0 mt-1" id="stat-online-orders"><?php echo $data_room["occupied"] ?></h5>
-                            <small class="font-light">Kamar Sedang Dipakai</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card">
-                        <div class="bg-dark p-10 text-white text-center">
-                            <i class="fa fa-globe mb-1 font-16"></i>
-                            <h5 class="mb-0 mt-1" id="stat-online-orders"><?php echo $data_room["maintenance"] + $data_room["inactive"]; ?></h5>
-                            <small class="font-light">Kamar Tidak Siap</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- ========================= -->
+            <!-- STATUS KAMAR -->
+            <!-- ========================= -->
 
-            <!-- ============================================================== -->
-            <!-- Bagian 3: GRAFIK CHECK-IN VS CHECK-OUT & PANEL SAMPING -->
-            <!-- ============================================================== -->
             <div class="row mb-3">
-                <div class="col-12">
-                    <div class="card mb-0">
-                        <div class="card-body py-2">
-                            <form method="GET" class="filter-bar">
-                                <label for="period"><strong>Rentang Waktu:</strong></label>
-                                <select name="period" id="period" onchange="this.form.submit()">
-                                    <option value="today" <?php echo (($period ?? '') === 'today') ? 'selected' : ''; ?>>Hari Ini</option>
-                                    <option value="week" <?php echo (($period ?? '') === 'week') ? 'selected' : ''; ?>>Minggu Ini</option>
-                                    <option value="month" <?php echo (($period ?? '') === 'month') ? 'selected' : ''; ?>>Bulan Ini</option>
-                                    <option value="year" <?php echo (($period ?? '') === 'year') ? 'selected' : ''; ?>>Tahun Ini</option>
-                                    <option value="5years" <?php echo (($period ?? '') === '5years') ? 'selected' : ''; ?>>5 Tahun Terakhir</option>
-                                    <option value="10years" <?php echo (($period ?? '') === '10years') ? 'selected' : ''; ?>>10 Tahun Terakhir</option>
-                                </select>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="card-title">Check-In VS Check-Out</h4>
-                            <div id="reservation-flot-chart" style="width:100%; height:400px;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- ============================================================== -->
-            <!-- End Container fluid  -->
-            <!-- ============================================================== -->
-            <!-- ============================================================== -->
-            <!-- footer -->
-            <!-- ============================================================== -->
-            <?php include "../app/layouts/footer.php"; ?>
-            <!-- ============================================================== -->
-            <!-- End footer -->
-            <!-- ============================================================== -->
-        </div>
-        <!-- ============================================================== -->
-        <!-- End Page wrapper  -->
-        <!-- ============================================================== -->
-    </div>
-    <!-- ============================================================== -->
-    <!-- End Wrapper -->
-    <!-- ============================================================== -->
-    <!-- ============================================================== -->
-    <!-- All Jquery -->
-    <!-- ============================================================== -->
 
-    <!-- Charts js Files -->
+                <div class="col-12 mb-2">
+                    <h5 class="text-uppercase text-muted fw-bold">
+                        Status Kamar
+                    </h5>
+                </div>
+
+                <?php
+                $roomCards = [
+                    [
+                        "label" => "Total Kamar",
+                        "value" => $room["all_room"],
+                        "icon" => "fa-hotel",
+                        "color" => "bg-dark"
+                    ],
+                    [
+                        "label" => "Kamar Tersedia",
+                        "value" => $room["available"],
+                        "icon" => "fa-door-open",
+                        "color" => "bg-success"
+                    ],
+                    [
+                        "label" => "Kamar Terisi",
+                        "value" => $room["occupied"],
+                        "icon" => "fa-bed",
+                        "color" => "bg-info"
+                    ],
+                    [
+                        "label" => "Kamar Tidak Siap",
+                        "value" => $room["not_ready"],
+                        "icon" => "fa-screwdriver-wrench",
+                        "color" => "bg-danger"
+                    ]
+                ];
+                ?>
+
+                <?php foreach ($roomCards as $card): ?>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card card-hover">
+                            <div class="<?= $card["color"] ?> p-3 text-white text-center">
+                                <i class="fa-solid <?= $card["icon"] ?> fa-lg mb-2"></i>
+
+                                <h3 class="mb-1">
+                                    <?= number_format($card["value"]) ?>
+                                </h3>
+
+                                <small>
+                                    <?= htmlspecialchars($card["label"]) ?>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+
+            </div>
+
+            <!-- ========================= -->
+            <!-- CASH FLOW -->
+            <!-- ========================= -->
+
+            <div class="row">
+
+                <div class="col-12">
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+
+                                <div>
+                                    <h4 class="card-title mb-1">
+                                        Cash Flow
+                                    </h4>
+
+                                    <small class="text-muted">
+                                        Ringkasan pendapatan pembayaran hotel
+                                    </small>
+                                </div>
+
+                                <form method="GET" class="d-flex align-items-center gap-2">
+
+                                    <input
+                                        type="hidden"
+                                        name="page"
+                                        value="<?= htmlspecialchars($_GET["page"] ?? "dashboard") ?>"
+                                    >
+
+                                    <label for="period" class="fw-bold text-muted">
+                                        Periode:
+                                    </label>
+
+                                    <select
+                                        name="period"
+                                        id="period"
+                                        class="form-select form-select-sm"
+                                        onchange="this.form.submit()"
+                                    >
+                                        <option value="today" <?= $period === "today" ? "selected" : "" ?>>
+                                            Hari Ini
+                                        </option>
+
+                                        <option value="week" <?= $period === "week" ? "selected" : "" ?>>
+                                            Minggu Ini
+                                        </option>
+
+                                        <option value="month" <?= $period === "month" ? "selected" : "" ?>>
+                                            Bulan Ini
+                                        </option>
+
+                                        <option value="year" <?= $period === "year" ? "selected" : "" ?>>
+                                            Tahun Ini
+                                        </option>
+
+                                        <option value="5years" <?= $period === "5years" ? "selected" : "" ?>>
+                                            5 Tahun Terakhir
+                                        </option>
+
+                                        <option value="10years" <?= $period === "10years" ? "selected" : "" ?>>
+                                            10 Tahun Terakhir
+                                        </option>
+                                    </select>
+
+                                </form>
+
+                            </div>
+
+                            <div id="cash-flow-chart" style="height: 350px; width: 100%;"></div>
+
+                            <?php if (empty($chartData)): ?>
+                                <p class="text-center text-muted mt-2 mb-0">
+                                    Belum ada data pendapatan pada periode ini.
+                                </p>
+                            <?php endif; ?>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <?php include "../app/layouts/footer.php"; ?>
+
+        </div>
+    </div>
+
+    <!-- Flot Chart Libraries -->
     <script src="assets/libs/flot/excanvas.js"></script>
     <script src="assets/libs/flot/jquery.flot.js"></script>
-    <script src="assets/libs/flot/jquery.flot.pie.js"></script>
     <script src="assets/libs/flot/jquery.flot.time.js"></script>
-    <script src="assets/libs/flot/jquery.flot.stack.js"></script>
-    <script src="assets/libs/flot/jquery.flot.crosshair.js"></script>
     <script src="assets/libs/flot.tooltip/js/jquery.flot.tooltip.min.js"></script>
-    <script src="dist/js/pages/chart/chart-page-init.js"></script>
-</body>
 
-</php>
+    <!-- Cash Flow Chart -->
+    <script>
+        $(document).ready(function () {
+
+            const cashFlowData = <?= json_encode(
+                $chartData,
+                JSON_NUMERIC_CHECK
+            ) ?>;
+
+            if (!cashFlowData.length) {
+                return;
+            }
+
+            $.plot("#cash-flow-chart", [
+                {
+                    label: "Pendapatan",
+                    data: cashFlowData,
+                    color: "#26c6da",
+                    lines: {
+                        show: true,
+                        fill: true,
+                        lineWidth: 2
+                    },
+                    points: {
+                        show: true,
+                        radius: 4
+                    }
+                }
+            ], {
+                grid: {
+                    hoverable: true,
+                    clickable: true,
+                    borderWidth: 1,
+                    borderColor: "#e5e5e5"
+                },
+
+                xaxis: {
+                    mode: "time",
+                    timeformat: "%d %b",
+                    tickSize: [1, "day"],
+                    timezone: "browser"
+                },
+
+                yaxis: {
+                    min: 0,
+                    tickFormatter: function (value) {
+                        return "Rp " + value.toLocaleString("id-ID");
+                    }
+                },
+
+                tooltip: true,
+                tooltipOpts: {
+                    content: function (label, x, y) {
+                        const date = new Date(x);
+
+                        return date.toLocaleDateString("id-ID", {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric"
+                        }) + " : Rp " + y.toLocaleString("id-ID");
+                    },
+                    shifts: {
+                        x: 10,
+                        y: 20
+                    }
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

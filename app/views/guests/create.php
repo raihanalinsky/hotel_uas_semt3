@@ -210,7 +210,8 @@ include "../app/layouts/navbar.php"; ?>
                                 </button>
 
                                 <button type="reset"
-                                    class="btn btn-warning">
+                                    class="btn btn-warning"
+                                    onclick="cancel()">
                                     Batal
                                 </button>
 
@@ -235,6 +236,11 @@ include "../app/layouts/navbar.php"; ?>
 
     <!-- End Main Wrapper -->
     </div>
+    <script>
+        function cancel(){
+            window.location.href=`index.php?page=guest`;
+        }
+    </script>
 </body>
 
 </html>

@@ -101,6 +101,15 @@ class RoomModel
         return $result;
     }
 
+    public function updateStatusRoomByReservationId(int $reservation_id, string $status)
+    {
+        $stmt = $this->connect->prepare("UPDATE rooms AS r INNER JOIN reservations AS rs ON rs.room_id = r.room_id SET r.room_status = ? WHERE rs.reservation_id = ?;");
+        $stmt->bind_param("si", $status, $reservation_id);
+        $result = $stmt->execute();
+        $stmt->close();
+        return $result;
+    }
+
     public function deleteRoomById(int $id)
     {
         $stmt = $this->connect->prepare("DELETE FROM rooms WHERE room_id = ?;");

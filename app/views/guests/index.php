@@ -16,7 +16,7 @@
             icon: '<?= $_SESSION["status"] ?>',
             title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
             text: '<?= $_SESSION["message"] ?>',
-            confirmButtonText: 'Woke boss!'
+            confirmButtonText: 'oke'
         });
     </script>
 
@@ -78,22 +78,23 @@
         </div>
         <div class="col-md-12 p-2">
             <div class="card">
-                <!-- <div class="card-body">
-                    <a href="index.php?page=category-room" class="btn btn-info">
-                        Daftar Kategori Kamar
-                    </a>
-                    <a href="index.php?page=add-category-room" class="btn btn-info">
-                        Tambah Kategori Kamar
-                    </a>
-                    <a href="index.php?page=rooms" class="btn btn-secondary">
-                        Daftar Kamar
-                    </a>
-                    <a href="index.php?page=add-room" class="btn btn-info">
-                        Tambah Kamar
-                    </a>
-                </div> -->
                 <div class="card-body">
-                    <h5 class="card-title">Tabel Tamu</h5>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title mb-0">Daftar Tamu</h5>
+
+                        <a href="index.php?page=add-guest" class="btn btn-info rounded-pill">
+                            <i class="fas fa-plus"></i> Tamu Baru
+                        </a>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <input
+                                type="text"
+                                id="search_guest"
+                                class="form-control"
+                                placeholder="Cari nama, tipe identitas, nomor identitas...">
+                        </div>
+                    </div>
                     <div class="table-responsive">
                         <table id="zero_config" class="table table-striped table-bordered">
                             <thead>
@@ -143,3 +144,27 @@
     </div>
     <?php include "../app/layouts/footer.php"; ?>
 </div>
+<script>
+    const searchInput = document.getElementById("search_guest");
+    const table = document.getElementById("zero_config");
+
+    searchInput.addEventListener("input", function() {
+
+        const keyword = this.value.toLowerCase();
+
+        const rows = table.querySelectorAll("tbody tr");
+
+        rows.forEach(row => {
+
+            const data = row.textContent.toLowerCase();
+
+            if (data.includes(keyword)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+</script>

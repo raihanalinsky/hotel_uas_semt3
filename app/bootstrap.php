@@ -69,4 +69,4 @@ $ReservationController = new ReservationController($ReservationService, $GuestSe
 $invoiceController = new InvoiceController($ReservationService);
 
 $DashboardService = new DashboardService($ReservationModel, $RoomModel);
-$DashboardController = new DashboardController($DashboardService);
+$DashboardController = new DashboardController($DashboardService, $PaymentService);

@@ -53,4 +53,17 @@ class PaymentService
         }
         return ["status" => "error", "message" => "Gagal Menemukan data payment", "data" => null];
     }
+
+    public function getRevenueByPeriod(string $period)
+    {
+        if (empty($period)) {
+            return ["status" => "error", "message", "Periode harus diisi!", "data" => null];
+        }
+
+        $result = $this->paymentModel->getRevenueByPeriod($period);
+        if ($result) {
+            return ["status" => "success", "message" => "Berhasil menemukan data!", "data" => $result];
+        }
+        return ["status" => "error", "message" => "Gagal menemukan data!", "data" => null];
+    }
 }

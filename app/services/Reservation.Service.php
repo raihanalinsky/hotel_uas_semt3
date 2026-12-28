@@ -200,7 +200,7 @@ class ReservationService
 
     public function updateReservaationStatusById(int $id, string $status)
     {
-        if (!isset($id) || empty($status)) {
+        if ($id <= 0 || empty($status)) {
             return ["status" => "error", "message" => "ID dan status harus diisi!"];
         }
 
@@ -211,6 +211,37 @@ class ReservationService
                 "status" => "error",
                 "message" => "Status tidak valid!"
             ];
+        }
+
+        if ($status === "checked_in") {
+
+            $check_payment = $this->paymentModel->findPaymentByReservationId($id);
+
+            if (!$check_payment) {
+                return [
+                    "status" => "error",
+                    "message" => "ID tidak ditemukan!"
+                ];
+            }
+
+            if ($check_payment["total_paid"] < $check_payment["total_bill"]) {
+                return ["status" => "error_payment", "message" => "Pemabayaran belum lunas"];
+            }
+        }
+
+        if ($status == "booked") {
+            $room_status = "booked";
+        } elseif ($status == "checked_in") {
+            $room_status = "occupied";
+        } elseif ($status == "checked_out") {
+            $room_status = "dirty";
+        } else {
+            $room_status = "maintenance";
+        }
+
+        $change_room_status = $this->roomModel->updateStatusRoomByReservationId($id, $room_status);
+        if (!$change_room_status){
+            return ["status" => "error", "message" => "Gagal mengubah status kamar"];
         }
 
         $result = $this->reservationModel->updateReservationStatusById($id, $status);

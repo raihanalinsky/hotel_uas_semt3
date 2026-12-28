@@ -227,6 +227,12 @@ class ReservationController
         $reservation_id = (int)($_POST["reservation_id"]) ?? 0;
         $status = $_POST["status"] ?? "";
         $result = $this->reservationService->updateReservaationStatusById($reservation_id, $status);
+        if ($result["status"] === "error_payment") {
+            $_SESSION["status"] = "error";
+            $_SESSION["message"] = $result["message"];
+            header("Location: index.php?page=add-payment");
+            exit;
+        }
         $_SESSION["status"] = $result["status"];
         $_SESSION["message"] = $result["message"];
         header("Location: index.php?page=reservation");

@@ -60,31 +60,31 @@ include "../app/layouts/navbar.php"; ?>
 
                         <div class="ms-auto text-start">
 
-                        <nav aria-label="breadcrumb">
+                            <nav aria-label="breadcrumb">
 
-                            <ol class="breadcrumb mb-0">
+                                <ol class="breadcrumb mb-0">
 
-                                <li class="breadcrumb-item">
-                                    <a href="index.php?page=dashboard">
-                                        Home
-                                    </a>
-                                </li>
+                                    <li class="breadcrumb-item">
+                                        <a href="index.php?page=dashboard">
+                                            Home
+                                        </a>
+                                    </li>
 
-                                <li class="breadcrumb-item">
-                                    <a href="index.php?page=guest">
-                                        Daftar Tamu
-                                    </a>
-                                </li>
+                                    <li class="breadcrumb-item">
+                                        <a href="index.php?page=guest">
+                                            Daftar Tamu
+                                        </a>
+                                    </li>
 
-                                <li class="breadcrumb-item active">
-                                    Edit Tamu
-                                </li>
+                                    <li class="breadcrumb-item active">
+                                        Edit Tamu
+                                    </li>
 
-                            </ol>
+                                </ol>
 
-                        </nav>
+                            </nav>
 
-                    </div>
+                        </div>
 
                     </div>
                 </div>
@@ -215,10 +215,11 @@ include "../app/layouts/navbar.php"; ?>
                                     Submit
                                 </button>
 
-                                <a href="index.php?page=guest"
-                                    class="btn btn-warning">
-                                    Kembali
-                                </a>
+                                <button type="reset"
+                                    class="btn btn-warning"
+                                    onclick="cancel()">
+                                    Batal
+                                </button>
 
                             </form>
 
@@ -241,6 +242,11 @@ include "../app/layouts/navbar.php"; ?>
 
     <!-- End Main Wrapper -->
     </div>
+    <script>
+        function cancel() {
+            window.location.href = "index.php?page=guest";
+        }
+    </script>
 </body>
 
 </html>

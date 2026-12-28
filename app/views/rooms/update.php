@@ -66,24 +66,6 @@ include "../app/layouts/navbar.php"; ?>
 
                     <div class="card">
 
-                        <!-- Header Card -->
-                        <div class="card-body">
-                            <a href="index.php?page=category-room" class="btn btn-info">
-                                Daftar Kategori Kamar
-                            </a>
-                            <a href="index.php?page=add-category-room" class="btn btn-info">
-                                Tambah Kategori Kamar
-                            </a>
-                            <a href="index.php?page=rooms" class="btn btn-info">
-                                Daftar Kamar
-                            </a>
-                            <a href="index.php?page=add-room" class="btn btn-info">
-                                Tambah Kamar
-                            </a>
-                        </div>
-
-                        <div class="border"></div>
-
                         <!-- Form -->
                         <div class="card-body">
 
@@ -162,7 +144,8 @@ include "../app/layouts/navbar.php"; ?>
                                 </button>
 
                                 <button type="reset"
-                                    class="btn btn-warning">
+                                    class="btn btn-warning"
+                                    onclick="cancel()">
                                     Batal
                                 </button>
 
@@ -187,6 +170,11 @@ include "../app/layouts/navbar.php"; ?>
 
     <!-- End Main Wrapper -->
     </div>
+    <script>
+        function cancel() {
+            window.location.href = "index.php?page=rooms";
+        }
+    </script>
 </body>
 
 </html>

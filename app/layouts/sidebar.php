@@ -83,15 +83,22 @@
                                     </a>
                                 </li>
 
-                                <li class="sidebar-item">
+                                <!-- <li class="sidebar-item">
                                     <a class="sidebar-link" href="index.php?page=add-room">
                                         <i class="mdi mdi-plus-circle"></i>
                                         <span class="hide-menu">Tambah Kamar</span>
                                     </a>
+                                </li> -->
+                                <li class="sidebar-item">
+                                    <a class="sidebar-link"
+                                        href="index.php?page=category-room">
+                                        <i class="mdi mdi-view-list"></i>
+                                        <span class="hide-menu">List Kategori Kamar</span>
+                                    </a>
                                 </li>
 
                                 <!-- KATEGORI KAMAR -->
-                                <li class="sidebar-item">
+                                <!-- <li class="sidebar-item">
                                     <a class="sidebar-link has-arrow"
                                         data-bs-toggle="collapse"
                                         href="#menuKategori"
@@ -121,7 +128,7 @@
                                         </li>
 
                                     </ul>
-                                </li>
+                                </li> -->
 
                             </ul>
                         </li>
@@ -147,12 +154,12 @@
                                     </a>
                                 </li>
 
-                                <li class="sidebar-item">
+                                <!-- <li class="sidebar-item">
                                     <a class="sidebar-link" href="index.php?page=add-guest">
                                         <i class="mdi mdi-account-plus"></i>
                                         <span class="hide-menu">Tambah Tamu</span>
                                     </a>
-                                </li>
+                                </li> -->
 
                             </ul>
                         </li>
@@ -187,6 +194,38 @@
                                 href="index.php?page=payment">
                                 <i class="mdi mdi-cash-multiple"></i>
                                 <span class="hide-menu">Pembayaran</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+
+                <li class="sidebar-item">
+
+                    <a class="sidebar-link has-arrow waves-effect waves-dark"
+                        data-bs-toggle="collapse"
+                        href="#menuLaporan"
+                        aria-expanded="false"
+                        aria-controls="menuLaporan">
+
+                        <i class="mdi mdi-swap-horizontal"></i>
+                        <span class="hide-menu">Laporan</span>
+                    </a>
+
+                    <ul id="menuLaporan" class="collapse first-level submenu-level-1">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link"
+                                href="index.php?page=reservation">
+                                <i class="mdi mdi-view-list"></i>
+                                <span class="hide-menu">Laporan Reservasi</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link"
+                                href="index.php?page=payment">
+                                <i class="mdi mdi-cash-multiple"></i>
+                                <span class="hide-menu">Laporan Pembayaran</span>
                             </a>
                         </li>
 

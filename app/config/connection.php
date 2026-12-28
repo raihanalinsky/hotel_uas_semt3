@@ -7,3 +7,5 @@ if ($connect->connect_error){
     die("Gagal Terhubung Ke Database");
 }
 $connect->set_charset("utf8mb4");
+
+
