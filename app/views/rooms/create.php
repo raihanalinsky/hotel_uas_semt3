@@ -143,9 +143,11 @@ include "../app/layouts/navbar.php"; ?>
 
                                     <select name="room_status" id="room_status" class="form-control" required>
                                         <option value="" disabled selected>Pilih Status</option>
-                                        <option value="AVAILABLE">Tersedia</option>
-                                        <option value="OCCUPIED">Terisi</option>
-                                        <option value="MAINTENANCE">Perbaikan</option>
+                                        <option value="available">Tersedia</option>
+                                        <option value="occupied">Terisi</option>
+                                        <option value="maintenance">Perbaikan</option>
+                                        <option value="dirty">Kotor</option>
+                                        <option value="booked">Di Booking</option>
                                     </select>
                                 </div>
 

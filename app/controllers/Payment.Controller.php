@@ -7,7 +7,7 @@ class PaymentController
 
     public function index()
     {
-        $data_payment = $this->paymentService->getAllPayment();
+        $data_payment = $this->paymentService->getAllPayment() ?? [];
         require_once "../app/views/payment/index.php";
     }
 
@@ -72,5 +72,10 @@ class PaymentController
         exit;
     }
 
-    
+    public function report()
+    {
+        $data_payment = $this->paymentService->getAllPayment() ?? [];
+
+        require_once "../app/views/payment/report.php";
+    }
 }

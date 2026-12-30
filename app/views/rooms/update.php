@@ -132,9 +132,11 @@ include "../app/layouts/navbar.php"; ?>
 
                                     <select name="room_status" id="room_status" class="form-control">
                                         <option value="" disabled selected>Pilih Status</option>
-                                        <option value="AVAILABLE" <?= $data_rooms["room_status"] == "available" ? "selected" : "" ?>>Tersedia</option>
-                                        <option value="OCCUPIED" <?= $data_rooms["room_status"] == "occupied" ? "selected" : "" ?>>Terisi</option>
-                                        <option value="MAINTENANCE" <?= $data_rooms["room_status"] == "maintenance" ? "selected" : "" ?>>Perbaikan</option>
+                                        <option value="available" <?= $data_rooms["room_status"] == "available" ? "selected" : "" ?>>Tersedia</option>
+                                        <option value="occupied" <?= $data_rooms["room_status"] == "occupied" ? "selected" : "" ?>>Terisi</option>
+                                        <option value="maintenance" <?= $data_rooms["room_status"] == "maintenance" ? "selected" : "" ?>>Perbaikan</option>
+                                        <option value="dirty" <?= $data_rooms["room_status"] == "dirty" ? "selected" : "" ?>>Kotor</option>
+                                        <option value="booked" <?= $data_rooms["room_status"] == "booked" ? "selected" : "" ?>>Di Booking</option>
                                     </select>
                                 </div>
 

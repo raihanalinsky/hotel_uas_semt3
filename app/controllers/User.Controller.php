@@ -7,7 +7,7 @@ class UserController
 
     public function index()
     {
-        $data = $this->userService->getUserByUsername($_SESSION["username"]);
+        $data_users = $this->userService->getAllUsers() ?? [];
         require_once "../app/views/users/index.php";
     }
 
@@ -15,6 +15,11 @@ class UserController
     {
         $data = $this->userService->getUserByUsername($_SESSION["username"]);
 
-        require_once "../app/views/users/update.php";
+        require_once "../app/views/profile/update.php";
+    }
+    public function myProfile()
+    {
+        $data = $this->userService->getUserByUsername($_SESSION["username"]);
+        require_once "../app/views/profile/index.php";
     }
 }

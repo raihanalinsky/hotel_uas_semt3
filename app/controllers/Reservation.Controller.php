@@ -7,7 +7,7 @@ class ReservationController
 
     public function index()
     {
-        $all_reservation = $this->reservationService->getAllReservation();
+        $all_reservation = $this->reservationService->getAllReservation() ?? [];
         require_once "../app/views/reservation/index.php";
     }
     public function addReservation()
@@ -250,5 +250,12 @@ class ReservationController
         $_SESSION["message"] = $result["message"];
         header("Location: index.php?page=reservation");
         exit;
+    }
+
+    public function report()
+    {
+        $all_reservation = $this->reservationService->getAllReservation() ?? [];
+
+        require_once "../app/views/reservation/report.php";
     }
 }

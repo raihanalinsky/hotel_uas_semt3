@@ -99,4 +99,10 @@ class GuestController
         $data = $_SESSION["data"] ?? [];
         require_once "../app/views/guests/update.php";
     }
+    public function report()
+    {
+
+        $data_guests = $this->guestService->getAllGuests() ?? [];
+        require_once "../app/views/guests/report.php";
+    }
 }

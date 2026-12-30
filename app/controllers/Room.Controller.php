@@ -96,4 +96,12 @@ class RoomController
         header("Location: index.php?page=rooms");
         exit;
     }
+
+    public function report()
+    {
+        $all_rooms = $this->roomService->getAllRooms() ?? [];
+
+        require_once "../app/views/rooms/report.php";
+        exit;
+    }
 }

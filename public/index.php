@@ -40,9 +40,13 @@ switch ($page) {
                 $UserController->updateProfile();
                 break;
             case 'GET':
-                $UserController->index();
+                $UserController->myProfile();
                 break;
         }
+        break;
+
+    case 'users':
+        $UserController->index();
         break;
 
     // Side Bar
@@ -111,6 +115,13 @@ switch ($page) {
         }
 
         $RoomController->delete();
+        break;
+
+    case 'report-room':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         break;
 
 
@@ -338,6 +349,22 @@ switch ($page) {
         $invoiceController->index();
         break;
 
+    // laporan 
+    case 'report-rooms':
+        $RoomController->report();
+        break;
+    case 'report-payment':
+        $PaymentController->report();
+        break;
+    case 'report-guest':
+        $GuestController->report();
+        break;
+    case 'report-reservation':
+        $ReservationController->report();
+        break;
+    case 'report-users':
+        $RoomController->report();
+        break;
 
     // Default
 
