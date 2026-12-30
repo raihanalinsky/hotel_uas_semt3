@@ -267,15 +267,17 @@ $is_user_active = in_array($current_page, [
                 </li>
 
                 <!-- HOUSEKEEPING -->
-                <li class="sidebar-item">
-                    <a class="sidebar-link waves-effect waves-dark sidebar-link
+                <?php if ($user_role === "admin" || $user_role === "housekeeper") { ?>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link waves-effect waves-dark sidebar-link
                         <?= $current_page === 'housekeeping' ? 'active' : '' ?>"
-                        href="index.php?page=housekeeping">
+                            href="index.php?page=housekeeping">
 
-                        <i class="mdi mdi-broom"></i>
-                        <span class="hide-menu">Housekeeping</span>
-                    </a>
-                </li>
+                            <i class="mdi mdi-broom"></i>
+                            <span class="hide-menu">Housekeeping</span>
+                        </a>
+                    </li>
+                <?php } ?>
 
                 <!-- USERS SETTING -->
                 <?php if ($user_role === "admin") { ?>

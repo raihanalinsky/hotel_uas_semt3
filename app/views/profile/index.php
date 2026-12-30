@@ -1,8 +1,7 @@
 <?php
 
-/**
- * @var mixed $data
- */
+$data = $data ?? [];
+
 ?>
 
 <!DOCTYPE html>

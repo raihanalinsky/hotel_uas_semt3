@@ -70,7 +70,7 @@ $data_users = $data_users ?? [];
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="card-title mb-0">Daftar Users</h5>
 
-                        <a href="index.php?page=add-room" class="btn btn-info rounded-pill">
+                        <a href="index.php?page=register" class="btn btn-info rounded-pill">
                             <i class="fas fa-plus"></i> User Baru
                         </a>
                     </div>

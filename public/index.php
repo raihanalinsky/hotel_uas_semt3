@@ -46,7 +46,50 @@ switch ($page) {
         break;
 
     case 'users':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $UserController->index();
+        break;
+
+    case 'register':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        switch ($method) {
+            case 'POST':
+                $UserController->create();
+                break;
+            case 'GET':
+                $UserController->addUser();
+                break;
+        }
+        break;
+
+    case 'edit-user':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+
+        switch ($method) {
+            case 'POST':
+                $UserController->updateUser();
+                break;
+            case 'GET':
+                $UserController->updateUserView();
+                break;
+        }
+        break;
+
+    case 'delete-user':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        $UserController->deleteUser();
         break;
 
     // Side Bar

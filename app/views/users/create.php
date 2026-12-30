@@ -1,30 +1,10 @@
 <?php
 
-/**
- * @var mixed $data
- */
+$data_users = $data_users ?? [];
 
 include "../app/layouts/navbar.php"; ?>
 
 <body>
-    <?php if (isset($_SESSION["status"])) { ?>
-
-        <script>
-            Swal.fire({
-                icon: '<?= $_SESSION["status"] ?>',
-                title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
-                text: '<?= $_SESSION["message"] ?>',
-                confirmButtonText: 'oke'
-            });
-        </script>
-
-        <?php
-        // Hapus session setelah ditampilkan
-        unset($_SESSION["message"]);
-        unset($_SESSION["status"]);
-        ?>
-    <?php } ?>
-
     <!-- Preloader -->
     <div class="preloader">
         <div class="lds-ripple">
@@ -49,11 +29,11 @@ include "../app/layouts/navbar.php"; ?>
 
                         <div>
                             <h4 class="page-title mb-0">
-                                Tambah Kamar
+                                Tambah User
                             </h4>
 
                             <small class="text-muted">
-                                Membuat Kamar secara Real Time
+                                Membuat User secara Real Time
                             </small>
                         </div>
 
@@ -63,10 +43,15 @@ include "../app/layouts/navbar.php"; ?>
                                     <li class="breadcrumb-item">
                                         <a href="#">Home</a>
                                     </li>
-
+                                    <li class="breadcrumb-item"
+                                        aria-current="page">
+                                        <a href="index.php?page=users">
+                                            Daftar Users
+                                        </a>
+                                    </li>
                                     <li class="breadcrumb-item active"
                                         aria-current="page">
-                                        Tambah Kamar
+                                        Tambah User
                                     </li>
                                 </ol>
                             </nav>
@@ -76,7 +61,7 @@ include "../app/layouts/navbar.php"; ?>
                 </div>
             </div>
 
-            <!-- Form Kategori Kamar -->
+            <!-- Form Kategori User -->
             <div class="row">
 
                 <div class="col-md-12 p-4">
@@ -86,68 +71,59 @@ include "../app/layouts/navbar.php"; ?>
                         <div class="card-body">
 
                             <form method="POST"
-                                action="index.php?page=add-room">
+                                action="index.php?page=register">
 
                                 <div class="form-group">
-                                    <label for="type_name">
-                                        Tipe Kamar
+                                    <label for="name">
+                                        Nama Lengkap User
                                     </label>
 
-                                    <select name="room_type_id" id="room_type_id" class="form-control">
-                                        <option disabled selected>Pilih tipe kamar</option>
-                                        <?php
-                                        if (!empty($data)) { ?>
-                                            <?php foreach ($data as $row) { ?>
-                                                <option value="<?= $row["room_type_id"] ?>"><?= $row["type_name"] ?></option>
-                                            <?php } ?>
-                                        <?php } else {
-                                        ?>
-                                            <option value="" disabled>Tidak ada Data
-                                            </option>
-                                        <?php } ?>
-                                    </select>
+                                    <input type="text" id="name" name="full_name" class="form-control" placeholder="Masukkan nama lengkap user">
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="room_number">
-                                        Nomor Kamar
+                                    <label for="username">
+                                        Username
                                     </label>
 
                                     <input
                                         required
                                         type="text"
                                         class="form-control"
-                                        id="room_number"
-                                        name="room_number"
-                                        placeholder="Masukkan Nomor Kamar">
+                                        id="username"
+                                        name="username"
+                                        placeholder="Masukkan Username">
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="floor">
-                                        Lantai
+                                    <label for="password">
+                                        Password
                                     </label>
 
-                                    <input
-                                        required
-                                        type="text"
-                                        class="form-control"
-                                        id="floor"
-                                        name="floor"
-                                        placeholder="Masukkan Lantai Kamar">
+                                    <div class="input-group">
+
+                                        <input
+                                            required
+                                            type="password"
+                                            class="form-control"
+                                            id="password"
+                                            name="password"
+                                            placeholder="Masukkan Password">
+
+                                        <button type="button" onclick="togglePassword()" class="btn btn-outline-secondary"><i class="fa-solid fa-eye" id="iconPass"></i></button>
+                                    </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="room_status">
-                                        Room Status
+                                    <label for="role">
+                                        Role
                                     </label>
 
-                                    <select name="room_status" id="room_status" class="form-control" required>
-                                        <option value="" disabled selected>Pilih Status</option>
-                                        <option value="available">Tersedia</option>
-                                        <option value="occupied">Terisi</option>
-                                        <option value="maintenance">Perbaikan</option>
-                                        <option value="dirty">Kotor</option>
-                                        <option value="booked">Di Booking</option>
+                                    <select name="role" id="role" class="form-control" required>
+                                        <option value="" disabled selected>Pilih Role</option>
+                                        <option value="admin">Admin</option>
+                                        <option value="receptionist">Resepsionis</option>
+                                        <option value="housekeeper">Housekeeper</option>
                                     </select>
                                 </div>
 
@@ -185,7 +161,21 @@ include "../app/layouts/navbar.php"; ?>
     </div>
     <script>
         function cancel() {
-            window.location.href = `index.php?page=rooms`;
+            window.location.href = `index.php?page=users`;
+        }
+
+        function togglePassword() {
+            const input = document.getElementById("password");
+            const icon = document.getElementById("iconPass");
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
         }
     </script>
 </body>
