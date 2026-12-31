@@ -36,6 +36,7 @@ require_once "controllers/Guest.Controller.php";
 require_once "controllers/User.Controller.php";
 require_once "controllers/Payment.Controller.php";
 require_once "controllers/Invoice.Controller.php";
+require_once "controllers/Housekeeper.Controller.php";
 
 
 // Inisialisasi
@@ -70,3 +71,4 @@ $invoiceController = new InvoiceController($ReservationService);
 
 $DashboardService = new DashboardService($ReservationModel, $RoomModel);
 $DashboardController = new DashboardController($DashboardService, $PaymentService);
+$HousekeeperController = new HousekeeperController($RoomService);

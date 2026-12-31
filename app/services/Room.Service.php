@@ -9,6 +9,11 @@ class RoomService
         return $this->roomModel->allRooms() ?? [];
     }
 
+    public function getAllRoomsByStatus(string $status)
+    {
+        return $this->roomModel->getAllRoomsByStatus($status) ?? [];
+    }
+
     public function addRoom(int $room_type_id, string $room_number, string $floor_number, string $room_status)
     {
         if (empty($room_type_id) || empty($room_number) || empty($floor_number) || empty($room_status)) {

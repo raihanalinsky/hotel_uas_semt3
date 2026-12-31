@@ -92,6 +92,7 @@ switch ($page) {
         $UserController->deleteUser();
         break;
 
+
     // Side Bar
 
     case 'dashboard':
@@ -352,6 +353,10 @@ switch ($page) {
         break;
 
     case 'edit-payment':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         switch ($method) {
             case 'POST':
                 break;
@@ -370,13 +375,21 @@ switch ($page) {
         break;
 
     case 'check-in':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         switch ($method) {
             case 'POST':
                 $ReservationController->checkIn();
                 break;
         }
         break;
-    case 'check-out';
+    case 'check-out':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         switch ($method) {
             case 'POST':
                 $ReservationController->checkOut();
@@ -394,20 +407,60 @@ switch ($page) {
 
     // laporan 
     case 'report-rooms':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $RoomController->report();
         break;
     case 'report-payment':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $PaymentController->report();
         break;
     case 'report-guest':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $GuestController->report();
         break;
     case 'report-reservation':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $ReservationController->report();
         break;
     case 'report-users':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
         $RoomController->report();
         break;
+
+
+    // housekeeping
+    case 'housekeeping':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        switch ($method) {
+            case 'POST':
+                $HousekeeperController->update();
+                break;
+            case 'GET':
+                $HousekeeperController->index();
+                break;
+        }
+        break;
+
+
+
 
     // Default
 

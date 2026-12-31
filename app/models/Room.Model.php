@@ -25,6 +25,14 @@ class RoomModel
         $stmt = $this->connect->query("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id ORDER BY room_number asc;");
         return $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
     }
+    public function getAllRoomsByStatus(string $status)
+    {
+        $stmt = $this->connect->prepare("SELECT r.*, rt.* FROM rooms r JOIN room_types rt on rt.room_type_id = r.room_type_id 
+        WHERE room_status = ? ORDER BY room_number asc;");
+        $stmt->bind_param("s", $status);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_all(MYSQLI_ASSOC) ?? [];
+    }
 
     public function getAvailableRooms(int $roomTypeId, string $checkIn, string $checkOut, int $guest_count)
     {
