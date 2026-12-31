@@ -16,7 +16,7 @@
             icon: '<?= $_SESSION["status"] ?>',
             title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
             text: '<?= $_SESSION["message"] ?>',
-            confirmButtonText: 'Woke boss!'
+            confirmButtonText: 'oke'
         });
     </script>
 

@@ -1,16 +1,17 @@
 <?php
 class AuthController
 {
-    public function __construct(private AuthService $authServices)
-    {}
-    
-    public function index(){
+    public function __construct(private AuthService $authServices) {}
+
+    public function index()
+    {
         require_once "../app/views/auth/login.php";
         exit;
     }
 
-    public function login(){
-        if ($_SERVER["REQUEST_METHOD"] !== "POST"){
+    public function login()
+    {
+        if ($_SERVER["REQUEST_METHOD"] !== "POST") {
             header("Location: index.php?page=login");
             exit;
         }
@@ -20,7 +21,7 @@ class AuthController
         $password = $_POST["password"];
 
         $user = $this->authServices->login($username, $password);
-        if (!$user){
+        if (!$user) {
             $_SESSION["error_login"] = "Username atau Password salah!";
             header("Location: index.php?page=login");
             exit;
@@ -29,13 +30,15 @@ class AuthController
         $_SESSION["full_name"] = $user["full_name"];
         $_SESSION["username"] = $user["username"];
         $_SESSION["role"] = $user["role"];
+        $_SESSION["status"] = "success";
         $_SESSION["message"] = "Selamat datang di Sistem Reservasi Hotel Mercure Tangerang";
 
         header("Location: index.php?page=dashboard");
         exit;
     }
 
-    public function logout(){
+    public function logout()
+    {
         $_SESSION = [];
         session_destroy();
         header("Location: index.php?page=login");

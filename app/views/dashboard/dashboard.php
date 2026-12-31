@@ -1,91 +1,115 @@
-
 <?php
 
-/**
- * Data dari DashboardController:
- *
- * $checkin_today
- * $checkout_today
- * $revenue_today
- * $data_booking
- * $data_room
- * $period
- * $cashFlowData = [
- *     ["date" => "2026-12-01", "revenue" => 1500000],
- *     ["date" => "2026-12-02", "revenue" => 2000000]
- * ];
- */
+// ========================================
+// DEFAULT DATA
+// ========================================
 
 $checkin_today = $checkin_today ?? 0;
 $checkout_today = $checkout_today ?? 0;
 $revenue_today = $revenue_today ?? 0;
 
-$data_booking = $data_booking ?? [];
-$data_room = $data_room ?? [];
+$data_reservation = $data_reservation ?? [];
+$data_rooms = $data_rooms ?? [];
 
 $period = $period ?? "month";
-$cashFlowData = $cashFlowData ?? [];
+$chartData = $chartData ?? [];
 
-// Default data agar tidak muncul undefined index
-$booking = [
-    "total_booking" => $data_booking["total_booking"] ?? 0,
-    "booked" => $data_booking["booked"] ?? 0,
-    "booking_checked_in" => $data_booking["booking_checked_in"] ?? 0,
-    "booking_cancelled" => $data_booking["booking_cancelled"] ?? 0
+// ========================================
+// DATA BOOKING
+// ========================================
+
+$bookingCards = [
+    [
+        "label" => "Total Booking",
+        "value" => $data_reservation["total_booking"] ?? 0,
+        "icon" => "fa-calendar-check",
+        "color" => "bg-dark"
+    ],
+    [
+        "label" => "Menunggu Check-in",
+        "value" => $data_reservation["booked"] ?? 0,
+        "icon" => "fa-clock",
+        "color" => "bg-warning"
+    ],
+    [
+        "label" => "Sedang Menginap",
+        "value" => $data_reservation["booking_checked_in"] ?? 0,
+        "icon" => "fa-bed",
+        "color" => "bg-info"
+    ],
+    [
+        "label" => "Booking Dibatalkan",
+        "value" => $data_reservation["booking_cancelled"] ?? 0,
+        "icon" => "fa-circle-xmark",
+        "color" => "bg-danger"
+    ]
 ];
 
-$room = [
-    "all_room" => $data_room["all_room"] ?? 0,
-    "available" => $data_room["available"] ?? 0,
-    "occupied" => $data_room["occupied"] ?? 0,
-    "not_ready" => ($data_room["maintenance"] ?? 0) +
-                   ($data_room["inactive"] ?? 0)
+// ========================================
+// DATA KAMAR
+// ========================================
+
+$roomCards = [
+    [
+        "label" => "Total Kamar",
+        "value" => $data_rooms["all_room"] ?? 0,
+        "icon" => "fa-hotel",
+        "color" => "bg-dark"
+    ],
+    [
+        "label" => "Kamar Tersedia",
+        "value" => $data_rooms["available"] ?? 0,
+        "icon" => "fa-door-open",
+        "color" => "bg-success"
+    ],
+    [
+        "label" => "Kamar Terisi",
+        "value" => $data_rooms["occupied"] ?? 0,
+        "icon" => "fa-bed",
+        "color" => "bg-info"
+    ],
+    [
+        "label" => "Kamar Tidak Siap",
+        "value" => ($data_rooms["maintenance"] ?? 0) +
+            ($data_rooms["dirty"] ?? 0),
+        "icon" => "fa-screwdriver-wrench",
+        "color" => "bg-danger"
+    ]
 ];
-
-// Siapkan data grafik Flot dalam timestamp milidetik
-$chartData = [];
-
-foreach ($cashFlowData as $item) {
-    $timestamp = strtotime($item["date"] ?? "");
-
-    if ($timestamp !== false) {
-        $chartData[] = [
-            $timestamp * 1000,
-            (float) ($item["revenue"] ?? 0)
-        ];
-    }
-}
 
 ?>
+<?php if (isset($_SESSION["message"])): ?>
 
-<?php include "../app/layouts/navbar.php"; ?>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            Swal.fire({
+                icon: <?= json_encode($_SESSION["status"] ?? "success") ?>,
+                title: <?= json_encode(
+                            "Hai, " . ($_SESSION["full_name"] ?? "Pengguna"),
+                            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+                        ) ?>,
+                text: <?= json_encode(
+                            $_SESSION["message"],
+                            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+                        ) ?>,
+                confirmButtonText: "OK"
+            });
+        });
+    </script>
+
+    <?php
+    unset($_SESSION["message"], $_SESSION["status"]);
+    ?>
+
+<?php endif; ?>
+
+<head>
+    <title>Dashboard | Mercure Centre</title>
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="4x4" href="assets/images/mercure.png">
+</head>
 
 <body>
-
-    <?php if (isset($_SESSION["message"])): ?>
-
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                Swal.fire({
-                    icon: <?= json_encode($_SESSION["status"] ?? "success") ?>,
-                    title: <?= json_encode(
-                        "Hai, " . ($_SESSION["full_name"] ?? "Pengguna"),
-                        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
-                    ) ?>,
-                    text: <?= json_encode(
-                        $_SESSION["message"],
-                        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
-                    ) ?>,
-                    confirmButtonText: "OK"
-                });
-            });
-        </script>
-
-        <?php
-        unset($_SESSION["message"], $_SESSION["status"]);
-        ?>
-
-    <?php endif; ?>
 
     <!-- Preloader -->
     <div class="preloader">
@@ -95,53 +119,78 @@ foreach ($cashFlowData as $item) {
         </div>
     </div>
 
+    <!-- Navbar -->
+    <?php include "../app/layouts/navbar.php"; ?>
+
     <!-- Sidebar -->
     <?php include "../app/layouts/sidebar.php"; ?>
 
     <div class="page-wrapper">
 
-        <!-- Page Breadcrumb -->
+        <!-- BREADCRUMB -->
         <div class="page-breadcrumb">
+
             <div class="row align-items-center">
+
                 <div class="col-md-8">
-                    <h4 class="page-title mb-1">Dashboard Hotel</h4>
+
+                    <h4 class="page-title mb-1">
+                        Dashboard Hotel
+                    </h4>
+
                     <small class="text-muted">
                         Ringkasan operasional dan performa Mercure Hotel
                     </small>
+
                 </div>
 
                 <div class="col-md-4 text-md-end">
+
                     <nav aria-label="breadcrumb">
+
                         <ol class="breadcrumb justify-content-md-end mb-0">
+
                             <li class="breadcrumb-item">
                                 <a href="#">Home</a>
                             </li>
+
                             <li class="breadcrumb-item active">
                                 Dashboard
                             </li>
+
                         </ol>
+
                     </nav>
+
                 </div>
+
             </div>
+
         </div>
 
         <div class="container-fluid">
 
-            <!-- ========================= -->
+            <!-- ================================= -->
             <!-- AKTIVITAS HARI INI -->
-            <!-- ========================= -->
+            <!-- ================================= -->
 
             <div class="row mb-3">
+
                 <div class="col-12 mb-2">
+
                     <h5 class="text-uppercase text-muted fw-bold">
                         Aktivitas Hari Ini
                     </h5>
+
                 </div>
 
-                <!-- Check In -->
+                <!-- CHECK IN -->
                 <div class="col-md-6 col-lg-4">
+
                     <div class="card card-hover">
+
                         <div class="box bg-cyan text-center py-4">
+
                             <i class="fa-solid fa-door-open text-white fa-2x mb-2"></i>
 
                             <h2 class="text-white mb-1">
@@ -151,14 +200,20 @@ foreach ($cashFlowData as $item) {
                             <h6 class="text-white mb-0">
                                 Check-in Hari Ini
                             </h6>
+
                         </div>
+
                     </div>
+
                 </div>
 
-                <!-- Check Out -->
+                <!-- CHECK OUT -->
                 <div class="col-md-6 col-lg-4">
+
                     <div class="card card-hover">
+
                         <div class="box bg-success text-center py-4">
+
                             <i class="fa-solid fa-right-from-bracket text-white fa-2x mb-2"></i>
 
                             <h2 class="text-white mb-1">
@@ -168,14 +223,20 @@ foreach ($cashFlowData as $item) {
                             <h6 class="text-white mb-0">
                                 Check-out Hari Ini
                             </h6>
+
                         </div>
+
                     </div>
+
                 </div>
 
-                <!-- Revenue -->
+                <!-- REVENUE -->
                 <div class="col-md-6 col-lg-4">
+
                     <div class="card card-hover">
+
                         <div class="box bg-danger text-center py-4">
+
                             <i class="fa-solid fa-money-bill-wave text-white fa-2x mb-2"></i>
 
                             <h2 class="text-white mb-1">
@@ -185,57 +246,38 @@ foreach ($cashFlowData as $item) {
                             <h6 class="text-white mb-0">
                                 Pendapatan Hari Ini
                             </h6>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
 
-            <!-- ========================= -->
+            <!-- ================================= -->
             <!-- RINGKASAN BOOKING -->
-            <!-- ========================= -->
+            <!-- ================================= -->
 
             <div class="row mb-3">
 
                 <div class="col-12 mb-2">
+
                     <h5 class="text-uppercase text-muted fw-bold">
                         Ringkasan Booking
                     </h5>
+
                 </div>
 
-                <?php
-                $bookingCards = [
-                    [
-                        "label" => "Total Booking",
-                        "value" => $booking["total_booking"],
-                        "icon" => "fa-calendar-check",
-                        "color" => "bg-dark"
-                    ],
-                    [
-                        "label" => "Menunggu Check-in",
-                        "value" => $booking["booked"],
-                        "icon" => "fa-clock",
-                        "color" => "bg-warning"
-                    ],
-                    [
-                        "label" => "Sedang Menginap",
-                        "value" => $booking["booking_checked_in"],
-                        "icon" => "fa-bed",
-                        "color" => "bg-info"
-                    ],
-                    [
-                        "label" => "Booking Dibatalkan",
-                        "value" => $booking["booking_cancelled"],
-                        "icon" => "fa-circle-xmark",
-                        "color" => "bg-danger"
-                    ]
-                ];
-                ?>
-
                 <?php foreach ($bookingCards as $card): ?>
+
                     <div class="col-md-6 col-lg-3">
+
                         <div class="card card-hover">
-                            <div class="<?= $card["color"] ?> p-3 text-white text-center">
-                                <i class="fa-solid <?= $card["icon"] ?> fa-lg mb-2"></i>
+
+                            <div class="<?= htmlspecialchars($card["color"]) ?> p-3 text-white text-center">
+
+                                <i class="fa-solid <?= htmlspecialchars($card["icon"]) ?> fa-lg mb-2"></i>
 
                                 <h3 class="mb-1">
                                     <?= number_format($card["value"]) ?>
@@ -244,59 +286,40 @@ foreach ($cashFlowData as $item) {
                                 <small>
                                     <?= htmlspecialchars($card["label"]) ?>
                                 </small>
+
                             </div>
+
                         </div>
+
                     </div>
+
                 <?php endforeach; ?>
 
             </div>
 
-            <!-- ========================= -->
+            <!-- ================================= -->
             <!-- STATUS KAMAR -->
-            <!-- ========================= -->
+            <!-- ================================= -->
 
             <div class="row mb-3">
 
                 <div class="col-12 mb-2">
+
                     <h5 class="text-uppercase text-muted fw-bold">
                         Status Kamar
                     </h5>
+
                 </div>
 
-                <?php
-                $roomCards = [
-                    [
-                        "label" => "Total Kamar",
-                        "value" => $room["all_room"],
-                        "icon" => "fa-hotel",
-                        "color" => "bg-dark"
-                    ],
-                    [
-                        "label" => "Kamar Tersedia",
-                        "value" => $room["available"],
-                        "icon" => "fa-door-open",
-                        "color" => "bg-success"
-                    ],
-                    [
-                        "label" => "Kamar Terisi",
-                        "value" => $room["occupied"],
-                        "icon" => "fa-bed",
-                        "color" => "bg-info"
-                    ],
-                    [
-                        "label" => "Kamar Tidak Siap",
-                        "value" => $room["not_ready"],
-                        "icon" => "fa-screwdriver-wrench",
-                        "color" => "bg-danger"
-                    ]
-                ];
-                ?>
-
                 <?php foreach ($roomCards as $card): ?>
+
                     <div class="col-md-6 col-lg-3">
+
                         <div class="card card-hover">
-                            <div class="<?= $card["color"] ?> p-3 text-white text-center">
-                                <i class="fa-solid <?= $card["icon"] ?> fa-lg mb-2"></i>
+
+                            <div class="<?= htmlspecialchars($card["color"]) ?> p-3 text-white text-center">
+
+                                <i class="fa-solid <?= htmlspecialchars($card["icon"]) ?> fa-lg mb-2"></i>
 
                                 <h3 class="mb-1">
                                     <?= number_format($card["value"]) ?>
@@ -305,20 +328,25 @@ foreach ($cashFlowData as $item) {
                                 <small>
                                     <?= htmlspecialchars($card["label"]) ?>
                                 </small>
+
                             </div>
+
                         </div>
+
                     </div>
+
                 <?php endforeach; ?>
 
             </div>
 
-            <!-- ========================= -->
+            <!-- ================================= -->
             <!-- CASH FLOW -->
-            <!-- ========================= -->
+            <!-- ================================= -->
 
             <div class="row">
 
                 <div class="col-12">
+
                     <div class="card">
 
                         <div class="card-body">
@@ -326,6 +354,7 @@ foreach ($cashFlowData as $item) {
                             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
 
                                 <div>
+
                                     <h4 class="card-title mb-1">
                                         Cash Flow
                                     </h4>
@@ -333,15 +362,16 @@ foreach ($cashFlowData as $item) {
                                     <small class="text-muted">
                                         Ringkasan pendapatan pembayaran hotel
                                     </small>
+
                                 </div>
 
+                                <!-- FILTER PERIODE -->
                                 <form method="GET" class="d-flex align-items-center gap-2">
 
                                     <input
                                         type="hidden"
                                         name="page"
-                                        value="<?= htmlspecialchars($_GET["page"] ?? "dashboard") ?>"
-                                    >
+                                        value="dashboard">
 
                                     <label for="period" class="fw-bold text-muted">
                                         Periode:
@@ -351,124 +381,252 @@ foreach ($cashFlowData as $item) {
                                         name="period"
                                         id="period"
                                         class="form-select form-select-sm"
-                                        onchange="this.form.submit()"
-                                    >
-                                        <option value="today" <?= $period === "today" ? "selected" : "" ?>>
+                                        onchange="this.form.submit()">
+
+                                        <option value="today"
+                                            <?= $period === "today" ? "selected" : "" ?>>
                                             Hari Ini
                                         </option>
 
-                                        <option value="week" <?= $period === "week" ? "selected" : "" ?>>
+                                        <option value="week"
+                                            <?= $period === "week" ? "selected" : "" ?>>
                                             Minggu Ini
                                         </option>
 
-                                        <option value="month" <?= $period === "month" ? "selected" : "" ?>>
+                                        <option value="month"
+                                            <?= $period === "month" ? "selected" : "" ?>>
                                             Bulan Ini
                                         </option>
 
-                                        <option value="year" <?= $period === "year" ? "selected" : "" ?>>
+                                        <option value="year"
+                                            <?= $period === "year" ? "selected" : "" ?>>
                                             Tahun Ini
                                         </option>
 
-                                        <option value="5years" <?= $period === "5years" ? "selected" : "" ?>>
+                                        <option value="5years"
+                                            <?= $period === "5years" ? "selected" : "" ?>>
                                             5 Tahun Terakhir
                                         </option>
 
-                                        <option value="10years" <?= $period === "10years" ? "selected" : "" ?>>
+                                        <option value="10years"
+                                            <?= $period === "10years" ? "selected" : "" ?>>
                                             10 Tahun Terakhir
                                         </option>
+
                                     </select>
 
                                 </form>
 
                             </div>
 
-                            <div id="cash-flow-chart" style="height: 350px; width: 100%;"></div>
+                            <!-- CHART -->
+                            <div
+                                id="cash-flow-chart"
+                                style="height: 350px; width: 100%;">
+                            </div>
 
-                            <?php if (empty($chartData)): ?>
-                                <p class="text-center text-muted mt-2 mb-0">
-                                    Belum ada data pendapatan pada periode ini.
-                                </p>
-                            <?php endif; ?>
+                            <p
+                                id="chart-empty-message"
+                                class="text-center text-muted mt-2 mb-0"
+                                style="display: none;">
+
+                                Belum ada data pendapatan pada periode ini.
+
+                            </p>
 
                         </div>
+
                     </div>
+
                 </div>
 
             </div>
 
-            <!-- Footer -->
+            <!-- FOOTER -->
             <?php include "../app/layouts/footer.php"; ?>
 
         </div>
+
     </div>
 
-    <!-- Flot Chart Libraries -->
+    <!-- ================================= -->
+    <!-- FLOT CHART LIBRARIES -->
+    <!-- ================================= -->
+
     <script src="assets/libs/flot/excanvas.js"></script>
     <script src="assets/libs/flot/jquery.flot.js"></script>
     <script src="assets/libs/flot/jquery.flot.time.js"></script>
     <script src="assets/libs/flot.tooltip/js/jquery.flot.tooltip.min.js"></script>
 
-    <!-- Cash Flow Chart -->
+    <!-- ================================= -->
+    <!-- CASH FLOW CHART -->
+    <!-- ================================= -->
+
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
 
+            // Data dari DashboardController
             const cashFlowData = <?= json_encode(
-                $chartData,
-                JSON_NUMERIC_CHECK
-            ) ?>;
+                                        $chartData,
+                                        JSON_HEX_TAG |
+                                            JSON_HEX_APOS |
+                                            JSON_HEX_QUOT |
+                                            JSON_HEX_AMP |
+                                            JSON_NUMERIC_CHECK
+                                    ) ?>;
 
-            if (!cashFlowData.length) {
+            const period = <?= json_encode($period) ?>;
+
+            const chartElement = $("#cash-flow-chart");
+
+            const emptyMessage = $("#chart-empty-message");
+
+            // Periksa data grafik
+            if (!Array.isArray(cashFlowData) || cashFlowData.length === 0) {
+
+                chartElement.hide();
+                emptyMessage.show();
+
                 return;
             }
 
-            $.plot("#cash-flow-chart", [
-                {
-                    label: "Pendapatan",
-                    data: cashFlowData,
-                    color: "#26c6da",
-                    lines: {
-                        show: true,
-                        fill: true,
-                        lineWidth: 2
+            chartElement.show();
+            emptyMessage.hide();
+
+            // Konfigurasi interval sumbu X
+            let tickSize = [1, "day"];
+            let timeFormat = "%d %b";
+
+            switch (period) {
+
+                case "today":
+
+                    tickSize = [1, "hour"];
+                    timeFormat = "%H:%M";
+
+                    break;
+
+                case "week":
+
+                    tickSize = [1, "day"];
+                    timeFormat = "%d %b";
+
+                    break;
+
+                case "month":
+
+                    tickSize = [1, "day"];
+                    timeFormat = "%d %b";
+
+                    break;
+
+                case "year":
+
+                    tickSize = [1, "month"];
+                    timeFormat = "%b %Y";
+
+                    break;
+
+                case "5years":
+
+                    tickSize = [6, "month"];
+                    timeFormat = "%b %Y";
+
+                    break;
+
+                case "10years":
+
+                    tickSize = [1, "year"];
+                    timeFormat = "%Y";
+
+                    break;
+
+            }
+
+            // Render Flot Chart
+
+            $.plot(chartElement, [{
+                label: "Pendapatan",
+                data: cashFlowData,
+                color: "#26c6da",
+
+                lines: {
+                    show: true,
+                    fill: true,
+                    fillColor: {
+                        colors: [{
+                                opacity: 0.15
+                            },
+                            {
+                                opacity: 0.02
+                            }
+                        ]
                     },
-                    points: {
-                        show: true,
-                        radius: 4
-                    }
+                    lineWidth: 2
+                },
+
+                points: {
+                    show: true,
+                    radius: 3,
+                    fill: true
                 }
-            ], {
+            }], {
+
                 grid: {
                     hoverable: true,
                     clickable: true,
                     borderWidth: 1,
-                    borderColor: "#e5e5e5"
+                    borderColor: "#e5e5e5",
+                    backgroundColor: "#ffffff"
                 },
 
                 xaxis: {
                     mode: "time",
-                    timeformat: "%d %b",
-                    tickSize: [1, "day"],
-                    timezone: "browser"
+                    timezone: "browser",
+                    timeformat: timeFormat,
+                    tickSize: tickSize,
+                    min: cashFlowData[0][0],
+                    max: cashFlowData[cashFlowData.length - 1][0]
                 },
 
                 yaxis: {
                     min: 0,
-                    tickFormatter: function (value) {
+                    tickFormatter: function(value) {
                         return "Rp " + value.toLocaleString("id-ID");
                     }
                 },
 
                 tooltip: true,
+
                 tooltipOpts: {
-                    content: function (label, x, y) {
+                    content: function(label, x, y) {
+
                         const date = new Date(x);
 
-                        return date.toLocaleDateString("id-ID", {
-                            day: "2-digit",
-                            month: "long",
-                            year: "numeric"
-                        }) + " : Rp " + y.toLocaleString("id-ID");
+                        let formattedDate;
+
+                        if (period === "today") {
+                            formattedDate = date.toLocaleString("id-ID", {
+                                day: "2-digit",
+                                month: "long",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit"
+                            });
+                        } else {
+                            formattedDate = date.toLocaleDateString("id-ID", {
+                                day: "2-digit",
+                                month: "long",
+                                year: "numeric"
+                            });
+                        }
+
+                        return formattedDate +
+                            "<br>Pendapatan: <strong>Rp " +
+                            y.toLocaleString("id-ID") +
+                            "</strong>";
                     },
+
                     shifts: {
                         x: 10,
                         y: 20
@@ -476,8 +634,10 @@ foreach ($cashFlowData as $item) {
                 }
             });
 
+
         });
     </script>
 
 </body>
+
 </html>

@@ -4,20 +4,53 @@ class RoomModel
 {
     public function __construct(private mysqli $connect) {}
 
-    public function countAllRoomsByRoomStatus(?string $roomstatus = null)
+    public function getRoomSummary(): array
     {
+        $query = "
+        SELECT
+            COUNT(*) AS all_room,
 
-        if ($roomstatus !== null) {
-            $stmt = $this->connect->prepare("SELECT count(*) total FROM rooms WHERE room_status = ?;");
-            $stmt->bind_param("s", $roomstatus);
-        } else {
-            $stmt = $this->connect->prepare("SELECT count(*) total FROM rooms");
-        }
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $total = $result->fetch_assoc();
-        $data = $total["total"] ?? 0;
-        return $data;
+            SUM(
+                CASE
+                    WHEN room_status = 'available'
+                    THEN 1 ELSE 0
+                END
+            ) AS available,
+
+            SUM(
+                CASE
+                    WHEN room_status = 'booked'
+                    THEN 1 ELSE 0
+                END
+            ) AS booked,
+
+            SUM(
+                CASE
+                    WHEN room_status = 'occupied'
+                    THEN 1 ELSE 0
+                END
+            ) AS occupied,
+
+            SUM(
+                CASE
+                    WHEN room_status = 'maintenance'
+                    THEN 1 ELSE 0
+                END
+            ) AS maintenance,
+
+            SUM(
+                CASE
+                    WHEN room_status = 'dirty'
+                    THEN 1 ELSE 0
+                END
+            ) AS dirty
+
+        FROM rooms
+    ";
+
+        $result = $this->connect->query($query);
+
+        return $result->fetch_assoc();
     }
 
     public function allRooms()

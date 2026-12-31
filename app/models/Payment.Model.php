@@ -149,4 +149,211 @@ class PaymentModel
 
         return $result->fetch_all(MYSQLI_ASSOC) ?? [];
     }
+
+    public function getRevenueToday(): float
+    {
+        $query = "
+        SELECT COALESCE(SUM(amount), 0) AS revenue
+        FROM payments
+        WHERE DATE(payment_date) = CURDATE()
+    ";
+
+        $result = $this->connect->query($query);
+
+        return (float) $result->fetch_assoc()["revenue"];
+    }
+
+    public function getCashFlowData(string $period): array
+    {
+        $timezone = new DateTimeZone("Asia/Jakarta");
+        $now = new DateTimeImmutable("now", $timezone);
+
+        $start = null;
+        $end = null;
+        $interval = "";
+        $dateFormat = "";
+
+        /*
+     * Menentukan rentang dan interval grafik.
+     */
+        switch ($period) {
+
+            case "today":
+                // 00.00 sampai 23.00 hari ini
+                $start = $now->setTime(0, 0, 0);
+                $end = $start->modify("+1 day");
+
+                $interval = "hour";
+                $dateFormat = "%Y-%m-%d %H:00:00";
+                break;
+
+            case "week":
+                // Senin sampai Minggu
+                $start = $now
+                    ->modify("monday this week")
+                    ->setTime(0, 0, 0);
+
+                $end = $start->modify("+7 days");
+
+                $interval = "day";
+                $dateFormat = "%Y-%m-%d";
+                break;
+
+            case "month":
+                // Tanggal 1 sampai akhir bulan
+                $start = $now
+                    ->modify("first day of this month")
+                    ->setTime(0, 0, 0);
+
+                $end = $start->modify("+1 month");
+
+                $interval = "day";
+                $dateFormat = "%Y-%m-%d";
+                break;
+
+            case "year":
+                // Januari sampai Desember tahun ini
+                $start = $now
+                    ->setDate((int) $now->format("Y"), 1, 1)
+                    ->setTime(0, 0, 0);
+
+                $end = $start->modify("+1 year");
+
+                $interval = "month";
+                $dateFormat = "%Y-%m-01";
+                break;
+
+            case "5years":
+                // 60 bulan terakhir, termasuk bulan ini
+                $start = $now
+                    ->modify("first day of this month")
+                    ->setTime(0, 0, 0)
+                    ->modify("-59 months");
+
+                $end = $now
+                    ->modify("first day of next month")
+                    ->setTime(0, 0, 0);
+
+                $interval = "month";
+                $dateFormat = "%Y-%m-01";
+                break;
+
+            case "10years":
+                // 10 tahun kalender, termasuk tahun ini
+                $start = $now
+                    ->setDate((int) $now->format("Y") - 9, 1, 1)
+                    ->setTime(0, 0, 0);
+
+                $end = $now
+                    ->setDate((int) $now->format("Y") + 1, 1, 1)
+                    ->setTime(0, 0, 0);
+
+                $interval = "year";
+                $dateFormat = "%Y-01-01";
+                break;
+
+            default:
+                return [];
+        }
+
+        /*
+     * Query pendapatan berdasarkan interval.
+     */
+        $query = "
+        SELECT
+            DATE_FORMAT(payment_date, ?) AS date,
+            COALESCE(SUM(amount), 0) AS revenue
+        FROM payments
+        WHERE payment_date >= ?
+          AND payment_date < ?
+        GROUP BY DATE_FORMAT(payment_date, ?)
+        ORDER BY date ASC
+    ";
+
+        $stmt = $this->connect->prepare($query);
+
+        if (!$stmt) {
+            throw new RuntimeException(
+                "Gagal menyiapkan query cash flow: " .
+                    $this->connect->error
+            );
+        }
+
+        $startDate = $start->format("Y-m-d H:i:s");
+        $endDate = $end->format("Y-m-d H:i:s");
+
+        $stmt->bind_param(
+            "ssss",
+            $dateFormat,
+            $startDate,
+            $endDate,
+            $dateFormat
+        );
+
+        if (!$stmt->execute()) {
+            throw new RuntimeException(
+                "Gagal mengambil data cash flow: " .
+                    $stmt->error
+            );
+        }
+
+        $result = $stmt->get_result();
+
+        /*
+     * Simpan hasil query berdasarkan tanggal.
+     */
+        $revenueData = [];
+
+        while ($row = $result->fetch_assoc()) {
+            $revenueData[$row["date"]] = (float) $row["revenue"];
+        }
+
+        $stmt->close();
+
+        /*
+     * Lengkapi interval yang tidak memiliki transaksi
+     * dengan nilai pendapatan 0.
+     */
+        $cashFlowData = [];
+
+        $current = $start;
+
+        while ($current < $end) {
+
+            switch ($interval) {
+
+                case "hour":
+                    $key = $current->format("Y-m-d H:00:00");
+                    $next = $current->modify("+1 hour");
+                    break;
+
+                case "day":
+                    $key = $current->format("Y-m-d");
+                    $next = $current->modify("+1 day");
+                    break;
+
+                case "month":
+                    $key = $current->format("Y-m-01");
+                    $next = $current->modify("+1 month");
+                    break;
+
+                case "year":
+                    $key = $current->format("Y-01-01");
+                    $next = $current->modify("+1 year");
+                    break;
+
+                default:
+                    return [];
+            }
+
+            $cashFlowData[] = [
+                "date" => $key,
+                "revenue" => $revenueData[$key] ?? 0
+            ];
+
+            $current = $next;
+        }
+
+        return $cashFlowData;
+    }
 }

@@ -50,6 +50,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         $UserController->index();
         break;
 
@@ -58,6 +64,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         switch ($method) {
             case 'POST':
                 $UserController->create();
@@ -71,6 +83,11 @@ switch ($page) {
     case 'edit-user':
         if (!isset($_SESSION["full_name"])) {
             header("Location: index.php?page=login");
+            exit;
+        }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
             exit;
         }
 
@@ -89,6 +106,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         $UserController->deleteUser();
         break;
 
@@ -124,6 +147,11 @@ switch ($page) {
             exit;
         }
 
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         switch ($method) {
             case 'POST':
                 $RoomController->create();
@@ -137,6 +165,11 @@ switch ($page) {
     case 'edit-room':
         if (!isset($_SESSION["full_name"])) {
             header("Location: index.php?page=login");
+            exit;
+        }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
             exit;
         }
 
@@ -158,14 +191,12 @@ switch ($page) {
             exit;
         }
 
-        $RoomController->delete();
-        break;
-
-    case 'report-room':
-        if (!isset($_SESSION["full_name"])) {
-            header("Location: index.php?page=login");
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
             exit;
         }
+
+        $RoomController->delete();
         break;
 
 
@@ -189,6 +220,11 @@ switch ($page) {
             exit;
         }
 
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         switch ($method) {
             case 'POST':
                 $TypeRoomController->create();
@@ -206,6 +242,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         switch ($method) {
             case 'POST':
                 $TypeRoomController->update();
@@ -221,6 +263,11 @@ switch ($page) {
     case 'delete-room-category':
         if (!isset($_SESSION["full_name"])) {
             header("Location: index.php?page=login");
+            exit;
+        }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
             exit;
         }
         $TypeRoomController->delete();
@@ -242,6 +289,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         switch ($method) {
             case 'POST':
                 $GuestController->create();
@@ -257,6 +310,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         switch ($method) {
             case 'POST':
                 $GuestController->update();
@@ -273,6 +332,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         $GuestController->delete();
         break;
 
@@ -324,6 +389,11 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
         $ReservationController->delete();
         break;
 
@@ -371,6 +441,12 @@ switch ($page) {
             header("Location: index.php?page=login");
             exit;
         }
+
+        if ($_SESSION["role"] != "admin") {
+            header("Location: index.php?page=403");
+            exit;
+        }
+
         $PaymentController->delete();
         break;
 

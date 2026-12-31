@@ -91,9 +91,9 @@ class UserService
 
         $result = $this->userModel->updateUser($full_name, $username, $password_hash, $role, $user_id);
         if ($result) {
-            return ["status" => "success", "message" => "Berhasil menambahkan akun user!"];
+            return ["status" => "success", "message" => "Berhasil edit akun user!"];
         }
-        return ["status" => "error", "message" => "Gagal menambahkan akun user!"];
+        return ["status" => "error", "message" => "Gagal edit akun user!"];
     }
 
     public function deleteUserById(int $user_id)

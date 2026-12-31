@@ -9,29 +9,67 @@ class ReservationModel
         $this->connect = $connect;
     }
 
-    public function countAllGuestsToday($type = 'check_in')
+    public function getCheckinToday(): int
     {
-        $allowed = ['check_in', 'check_out'];
+        $query = "
+        SELECT COUNT(*) AS total
+        FROM reservations
+        WHERE check_in = CURDATE()
+        AND reservation_status != 'cancelled'
+    ";
 
-        $coloumn = in_array($type, $allowed) ? $type : 'check_in';
+        $result = $this->connect->query($query);
 
-        $stmt = $this->connect->prepare("SELECT count(*) as Guests_today from reservations where $coloumn = curdate()");
-        $stmt->execute();
-
-        $result = $stmt->get_result();
-        $data = $result->fetch_assoc();
-
-        return $data["Guests_today"] ?? 0;
+        return (int) $result->fetch_assoc()["total"];
     }
 
-    public function sumAllPaymentsToday()
+    public function getCheckoutToday(): int
     {
-        $stmt = $this->connect->query("SELECT SUM(amount) as amount FROM payments WHERE date(payment_date) = CURDATE();");
-        $reslut = $stmt->fetch_assoc();
+        $query = "
+        SELECT COUNT(*) AS total
+        FROM reservations
+        WHERE check_out = CURDATE()
+        AND reservation_status != 'cancelled'
+    ";
 
-        $total = $reslut["amount"] ?? 0;
+        $result = $this->connect->query($query);
 
-        return $total;
+        return (int) $result->fetch_assoc()["total"];
+    }
+
+    public function getReservationSummary(): array
+    {
+        $query = "
+        SELECT
+            COUNT(*) AS total_booking,
+
+            SUM(
+                CASE
+                    WHEN reservation_status = 'booked'
+                    THEN 1 ELSE 0
+                END
+            ) AS booked,
+
+            SUM(
+                CASE
+                    WHEN reservation_status = 'checked_in'
+                    THEN 1 ELSE 0
+                END
+            ) AS booking_checked_in,
+
+            SUM(
+                CASE
+                    WHEN reservation_status = 'cancelled'
+                    THEN 1 ELSE 0
+                END
+            ) AS booking_cancelled
+
+        FROM reservations
+    ";
+
+        $result = $this->connect->query($query);
+
+        return $result->fetch_assoc();
     }
 
     public function countAllReservationByStatus(?string $status = null)
