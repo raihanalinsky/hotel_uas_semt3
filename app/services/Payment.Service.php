@@ -16,11 +16,27 @@ class PaymentService
 
     public function addPayment(int $reservation_id, int $user_id, int $amount, string $payment_method)
     {
-        if (empty($reservation_id) || empty($user_id) || empty($amount) || empty($payment_method)) {
+        if ($reservation_id <= 0 || $user_id <= 0 || $amount <= 0 || empty($payment_method)) {
             return ["status" => "error", "message" => "Semua kolom pembayaran wajib diisi!"];
         }
 
-        $result = $this->paymentModel->addPayment($reservation_id, $user_id, $amount, $payment_method);
+        $reservation_data = $this->reservationModel->findReservationById($reservation_id);
+        if (!$reservation_data) {
+            return ["status" => "error", "message" => "Data Reservasi tidak ditemukan!"];
+        }
+
+        $total_bill = (int) ($reservation_data)["total_bill"];
+        $total_paid = (int) ($reservation_data)["total_paid"] ?? 0;
+
+        $remaining_payment = $total_bill - $total_paid;
+
+        if ($remaining_payment <= 0) {
+            return ["status" => "error", "message" => "Pembayaran Reservasi sudah lunas!"];
+        }
+
+        $new_amount = min($amount, $remaining_payment);
+
+        $result = $this->paymentModel->addPayment($reservation_id, $user_id, $new_amount, $payment_method);
         if ($result) {
             return ["status" => "success", "message" => "Berhasil Menambahkan Pembayaran"];
         }

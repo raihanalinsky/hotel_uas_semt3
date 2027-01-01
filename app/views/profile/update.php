@@ -1,8 +1,7 @@
 <?php
 
-/**
- * @var mixed $data
- */
+$data_user = $data_user ?? [];
+
 ?>
 
 <!DOCTYPE html>
@@ -219,8 +218,13 @@
                         </a>
                     </li>
 
+                    <li class="breadcrumb-item">
+                        <a href="index.php?page=my-profile">
+                            My Profile
+                        </a>
+                    </li>
                     <li class="breadcrumb-item active">
-                        My Profile
+                        Edit Profile
                     </li>
                 </ol>
 
@@ -229,7 +233,7 @@
 
 
         <!-- PROFILE CONTENT -->
-        <div class="row mt-4"> 
+        <div class="row mt-4">
 
             <!-- PERSONAL INFORMATION -->
             <div class="col-lg-12 col-md-7 mb-4">
@@ -246,56 +250,53 @@
                             Your personal account information.
                         </p>
 
-                        <div class="row">
+                        <form action="index.php?page=edit-profile" method="POST">
+                            <div class="row">
+                                <input type="hidden" value="<?= $data_user["user_id"] ?>" name="user_id" required>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Full Name</label>
+                                    <input type="text" class="form-control profile-field" value="<?= $data_user["full_name"] ?>" name="full_name" required>
+                                </div>
 
-                            <div class="col-md-6 mb-4">
-                                <label class="form-label text-muted">Full Name</label>
-                                <input type="text" class="form-control profile-field"
-                                    value="<?= $data["full_name"] ?>" >
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Username</label>
+                                    <input type="text" class="form-control profile-field"
+                                        value="<?= $data_user["username"] ?>" name="username" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Password Baru</label>
+                                    <div class="input-group">
+
+                                        <input type="password" class="form-control profile-field"
+                                            placeholder="Jika tidak ingin merubah password maka lewati" name="password" id="password">
+                                        <button type="button" onclick="togglePassword()" class="btn btn-outline-secondary">
+                                            <i class="fa-solid fa-eye" id="iconPass"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label text-muted">Role</label>
+                                    <?php if ($data_user["role"] !== "admin") {
+                                    ?>
+                                        <input type="text" name="role" id="role" class="form-control" readonly value="<?= $data_user["role"] ?>">
+                                    <?php
+                                    } else {
+                                    ?>
+                                        <select type="text" class="form-select profile-field" name="role" required>
+                                            <option value="" selected disabled>Pilih Role</option>
+                                            <option value="admin" <?= $data_user["role"] == "admin" ? "selected" : "" ?>>Admin</option>
+                                            <option value="receptionist" <?= $data_user["role"] == "receptionist" ? "selected" : "" ?>>Resepsionis</option>
+                                            <option value="housekeeper" <?= $data_user["role"] == "housekeeper" ? "selected" : "" ?>>HouseKeeper</option>
+                                        </select>
+                                    <?php
+                                    } ?>
+                                </div>
+
                             </div>
-
-                            <div class="col-md-6 mb-4">
-                                <label class="form-label text-muted">Username</label>
-                                <input type="text" class="form-control profile-field"
-                                    value="<?= $data["username"] ?>" >
-                            </div>
-                            <div class="col-md-6 mb-4">
-                                <label class="form-label text-muted">Password</label>
-                                <input type="text" class="form-control profile-field"
-                                    placeholder="Masukkan Password" >
-                            </div>
-
-                            <!-- <div class="col-md-6 mb-4">
-                                <label class="form-label text-muted">Email Address</label>
-                                <input type="email" class="form-control profile-field"
-                                    value="<?= $data["email"] ?>" >
-                            </div>
-
-                            <div class="col-md-6 mb-4">
-                                <label class="form-label text-muted">Phone Number</label>
-                                <input type="text" class="form-control profile-field"
-                                    value="<?= $data["phone"] ?>" >
-                            </div> -->
-
-                            <div class="col-md-6 mb-4">
-                                <label class="form-label text-muted">Role</label>
-                                <input type="text" class="form-control profile-field"
-                                    value="<?= $data["role"] ?>" <?= $data["role"] !== "admin" ? "readonly" : "" ?>>
-                            </div>
-
-                            <!-- <div class="col-md-6 mb-4">
-                                <label class="form-label text-muted">Created At</label>
-                                <input type="text" class="form-control profile-field"
-                                    value="<?= $data["created_at"] ?>" readonly>
-                            </div> -->
-
-                            <!-- <div class="col-12 mb-3">
-                                <label class="form-label text-muted">Address</label>
-                                <textarea class="form-control profile-field"
-                                    rows="3" readonly><?= $data["address"] ?></textarea>
-                            </div> -->
-
-                        </div>
+                            <button type="submit" class="btn btn-info">Submit</button>
+                            <a href="index.php?page=my-profile" class="btn btn-warning">Cancel</a>
+                        </form>
 
                         <hr class="my-4">
 
@@ -313,21 +314,9 @@
 
                                 <span>
                                     <i class="mdi mdi-calendar-blank-outline text-primary me-1"></i>
-                                    <?= $data["created_at"] ?>
+                                    <?= $data_user["created_at"] ?>
                                 </span>
                             </div>
-
-                            <!-- <div class="col-md-6 mb-3">
-                                <small class="text-muted d-block mb-1">
-                                    Last Login
-                                </small>
-
-                                <span>
-                                    <i class="mdi mdi-clock-outline text-primary me-1"></i>
-                                    09 December 2026
-                                </span>
-                            </div> -->
-
                         </div>
 
                     </div>
@@ -351,6 +340,21 @@
     <script src="assets/libs/jquery/dist/jquery.min.js"></script>
     <script src="assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="dist/js/custom.min.js"></script>
+    <script>
+        function togglePassword() {
+            const input = document.getElementById("password");
+            const icon = document.getElementById("iconPass");
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+    </script>
 
 </body>
 

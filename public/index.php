@@ -36,11 +36,23 @@ switch ($page) {
             exit;
         }
         switch ($method) {
-            case 'POST':
-                $UserController->updateProfile();
-                break;
             case 'GET':
                 $UserController->myProfile();
+                break;
+        }
+        break;
+
+    case 'edit-profile':
+        if (!isset($_SESSION["full_name"])) {
+            header("Location: index.php?page=login");
+            exit;
+        }
+        switch ($method) {
+            case 'POST':
+                $UserController->updateUser();
+                break;
+            case 'GET':
+                $UserController->updateProfileView();
                 break;
         }
         break;

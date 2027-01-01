@@ -44,18 +44,26 @@ class UsersModel
 
     public function addUser(string $full_name, string $username, string $password, string $role)
     {
-        $stmt = $this->connect->prepare("INSERT INTO users (full_name, username, password, role, created_at) VALUES (?,?,?,?, CURDATE());");
+        $stmt = $this->connect->prepare("INSERT INTO users (full_name, username, password, role) VALUES (?,?,?,?;");
 
         $stmt->bind_param("ssss", $full_name, $username, $password, $role);
         $result = $stmt->execute();
         $stmt->close();
         return $result;
     }
-    public function updateUser(string $full_name, string $username, string $password, string $role, int $user_id)
+    public function updateUser(string $full_name, string $username, ?string $password = null, string $role, int $user_id)
     {
-        $stmt = $this->connect->prepare("UPDATE users SET full_name = ?, username = ?, password = ?, role = ? WHERE user_id = ?;");
+        if ($password != null) {
 
-        $stmt->bind_param("ssssi", $full_name, $username, $password, $role, $user_id);
+            $stmt = $this->connect->prepare("UPDATE users SET full_name = ?, username = ?, password = ?, role = ? WHERE user_id = ?;");
+
+            $stmt->bind_param("ssssi", $full_name, $username, $password, $role, $user_id);
+        } else {
+
+            $stmt = $this->connect->prepare("UPDATE users SET full_name = ?, username = ?, role = ? WHERE user_id = ?;");
+
+            $stmt->bind_param("sssi", $full_name, $username, $role, $user_id);
+        }
         $result = $stmt->execute();
         $stmt->close();
         return $result;

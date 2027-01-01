@@ -88,7 +88,6 @@ $data_rooms = $data_rooms ?? [];
                                     <th>Nomor Ruangan</th>
                                     <th>Lantai Kamar</th>
                                     <th>Status Kamar</th>
-                                    <th>Deskripsi</th>
                                     <th>Opsi</th>
                                 </tr>
                             </thead>
@@ -101,7 +100,6 @@ $data_rooms = $data_rooms ?? [];
                                         <td><?= $row["room_number"] ?></td>
                                         <td><?= $row["floor"] ?></td>
                                         <td> <span class="badge bg-danger"><?= strtoupper($row["room_status"]) ?></span></td>
-                                        <td><?= $row["description"] ?></td>
                                         <td>
                                             <form id="form-bersihkan-<?= $row['room_id'] ?>" action="index.php?page=housekeeping" method="POST">
                                                 <input type="hidden" name="room_id" value="<?= $row['room_id'] ?>">

@@ -101,19 +101,17 @@ include "../app/layouts/navbar.php"; ?>
 
                                 <div class="form-group">
                                     <label for="password">
-                                        Password
+                                        Password Baru
                                     </label>
 
                                     <div class="input-group">
 
                                         <input
-                                            required
                                             type="password"
                                             class="form-control"
                                             id="password"
                                             name="password"
-                                            placeholder="Masukkan Password Baru"
-                                            value="<?= !empty($data_user) ? $data_user["password"] : "" ?>">
+                                            placeholder="Kosongkan jika tidak ingin mengganti password">
 
                                         <button type="button" onclick="togglePassword()" class="btn btn-outline-secondary"><i class="fa-solid fa-eye" id="iconPass"></i></button>
                                     </div>

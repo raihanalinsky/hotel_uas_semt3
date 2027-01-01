@@ -6,7 +6,7 @@ class PaymentModel
 
     public function addPayment(int $reservation_id, int $user_id, int $amount, string $payment_method)
     {
-        $stmt = $this->connect->prepare("INSERT INTO payments(reservation_id, user_id, payment_date, amount, payment_method) VALUES (?,?, curdate(),?,?);");
+        $stmt = $this->connect->prepare("INSERT INTO payments(reservation_id, user_id, amount, payment_method) VALUES (?,?,?,?);");
         $stmt->bind_param("iiis", $reservation_id, $user_id, $amount, $payment_method);
         $result = $stmt->execute();
         $stmt->close();
@@ -22,8 +22,27 @@ class PaymentModel
             p.payment_date,
             p.payment_method,
             p.amount,
-            u.full_name AS cashier_name FROM payments p JOIN reservations r on p.reservation_id = r.reservation_id
-        JOIN users u on u.user_id = p.user_id JOIN guests g on g.guest_id = r.guest_id JOIN rooms rm on rm.room_id = r.room_id");
+            u.full_name AS cashier_name,
+            FROM payments p 
+            JOIN reservations r on p.reservation_id = r.reservation_id
+            JOIN users u on u.user_id = p.user_id 
+            JOIN guests g on g.guest_id = r.guest_id 
+            JOIN rooms rm on rm.room_id = r.room_id
+            ORDER BY p.payment_date DESC");
+        return $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
+    }
+    public function getAllPaymentTop5()
+    {
+        $stmt = $this->connect->query("SELECT 
+            rm.room_number,
+            p.amount,
+            g.full_name
+            FROM payments p 
+            JOIN reservations r on p.reservation_id = r.reservation_id
+            JOIN users u on u.user_id = p.user_id 
+            JOIN guests g on g.guest_id = r.guest_id 
+            JOIN rooms rm on rm.room_id = r.room_id
+            ORDER BY p.payment_date DESC limit 5");
         return $stmt->fetch_all(MYSQLI_ASSOC) ?? [];
     }
 

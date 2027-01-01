@@ -10,9 +10,16 @@ $revenue_today = $revenue_today ?? 0;
 
 $data_reservation = $data_reservation ?? [];
 $data_rooms = $data_rooms ?? [];
+$data_last_booked = $data_last_booked ?? [];
+$data_last_check_in = $data_last_check_in ?? [];
+$data_last_check_out = $data_last_check_out ?? [];
+$data_dirty_room = $data_dirty_room ?? [];
+$data_maintenance_room = $data_maintenance_room ?? [];
+$data_last_payment = $data_last_payment ?? [];
 
 $period = $period ?? "month";
 $chartData = $chartData ?? [];
+
 
 // ========================================
 // DATA BOOKING
@@ -44,6 +51,7 @@ $bookingCards = [
         "color" => "bg-danger"
     ]
 ];
+
 
 // ========================================
 // DATA KAMAR
@@ -77,7 +85,67 @@ $roomCards = [
     ]
 ];
 
+
+// ========================================
+// DATA RESERVASI TERAKHIR
+// ========================================
+
+$roomColors = [
+    "Standar" => "bg-primary",
+    "Superior" => "bg-success",
+    "Deluxe"          => "bg-warning text-dark",
+    "Executive"       => "bg-dark",
+    "Junior Suite"         => "bg-danger",
+    "Family Room"          => "bg-info text-warning",
+    "Suite"           => "bg-danger",
+    "Presidential Suite"   => "bg-dark text-warning",
+];
+
+$bookedCards = [];
+
+if (!empty($data_last_booked)) {
+    foreach ($data_last_booked as $row) {
+        $typeName = $row["type_name"] ?? "";
+
+        $bookedCards[] = [
+            "name"      => $row["full_name"] ?? "-",
+            "type_room" => $typeName,
+            "color"     => $roomColors[$typeName] ?? "bg-primary"
+        ];
+    }
+}
+
+$checkInCards = [];
+
+if (!empty($data_last_check_in)) {
+    foreach ($data_last_check_in as $row) {
+        $typeName = $row["type_name"] ?? "";
+
+        $checkInCards[] = [
+            "name"      => $row["full_name"] ?? "-",
+            "type_room" => $typeName,
+            "room_number" => $row["room_number"],
+            "color"     => $roomColors[$typeName] ?? "bg-primary"
+        ];
+    }
+}
+
+$checkOutCards = [];
+
+if (!empty($data_last_check_out)) {
+    foreach ($data_last_check_out as $row) {
+        $typeName = $row["type_name"] ?? "";
+
+        $checkOutCards[] = [
+            "name"      => $row["full_name"] ?? "-",
+            "type_room" => $typeName,
+            "room_number" => $row["room_number"],
+            "color"     => $roomColors[$typeName] ?? "bg-primary"
+        ];
+    }
+}
 ?>
+
 <?php if (isset($_SESSION["message"])): ?>
 
     <script>
@@ -337,6 +405,209 @@ $roomCards = [
 
                 <?php endforeach; ?>
 
+            </div>
+
+            <!-- Ringkasan data -->
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-0">Booking Terbaru</h5>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">Tipe Kamar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($bookedCards as $card) {
+                                ?>
+                                    <tr>
+                                        <td>
+                                            <?= htmlspecialchars($card["name"]) ?>
+                                        </td>
+                                        <td>
+                                            <span class="badge <?= $card["color"] ?> bg-solid">
+                                                <?= htmlspecialchars($card["type_room"]) ?>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                <?php
+                                } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-0">Check In Terbaru</h5>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">Tipe Kamar</th>
+                                    <th scope="col">Nomor Kamar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($checkInCards as $row) {
+                                ?>
+                                    <tr>
+                                        <td><?= $row["name"] ?></td>
+                                        <td>
+                                            <span class="badge <?= $row['color'] ?>">
+                                                <?= $row['type_room'] ?>
+                                            </span>
+                                        </td>
+                                        <td><?= $row['room_number'] ?></td>
+                                    </tr>
+                                <?php
+                                } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-0">Check Out Terbaru</h5>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">Tipe Kamar</th>
+                                    <th scope="col">Nomor Kamar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($checkOutCards as $row) {
+                                ?>
+                                    <tr>
+                                        <td><?= $row["name"] ?></td>
+                                        <td>
+                                            <span class="badge <?= $row['color'] ?>">
+                                                <?= $row['type_room'] ?>
+                                            </span>
+                                        </td>
+                                        <td><?= $row['room_number'] ?></td>
+                                    </tr>
+                                <?php
+                                } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-0">Kamar Kotor</h5>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nomor Kamar</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Lantai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($data_dirty_room as $row) {
+                                ?>
+                                    <tr>
+                                        <td><?= $row["room_number"] ?></td>
+                                        <td>
+                                            <span class="badge bg-danger">
+                                                <?= $row['room_status'] ?>
+                                            </span>
+                                        </td>
+                                        <td><?= $row['floor'] ?></td>
+                                    </tr>
+                                <?php
+                                } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-0">Kamar Perbaikan</h5>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nomor Kamar</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Lantai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($data_maintenance_room as $row) {
+                                ?>
+                                    <tr>
+                                        <td><?= $row["room_number"] ?></td>
+                                        <td>
+                                            <span class="badge bg-warning">
+                                                <?= $row['room_status'] ?>
+                                            </span>
+                                        </td>
+                                        <td><?= $row['floor'] ?></td>
+                                    </tr>
+                                <?php
+                                } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-0">Pembayaran Hari Ini</h5>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">Nomor Kamar</th>
+                                    <th scope="col">Pembayaran</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                $color = ["info", "warning", "success", "danger", "primary"];
+                                foreach ($data_last_payment as $i => $row) {
+                                    $c = $color[$i % count($color)];
+                                ?>
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-<?= $c ?>">
+                                                <?= $row['full_name'] ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">
+                                                <?= $row['room_number'] ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-success">
+                                                Rp.<?= number_format($row['amount']) ?>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                <?php } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
             <!-- ================================= -->

@@ -44,6 +44,15 @@ class DashboardController
         $checkout_today = $data["checkout_today"];
         $revenue_today = $data["revenue_today"];
 
+        $data_last_booked = $data["data_last_booked"];
+        $data_last_check_in = $data["data_last_check_in"];
+        $data_last_check_out = $data["data_last_check_out"];
+
+        $data_dirty_room = $data["dirty_room"];
+        $data_maintenance_room = $data["maintenance_room"];
+
+        $data_last_payment = $data["data_last_payment"];
+
         $data_reservation = $data["data_reservation"];
         $data_rooms = $data["data_rooms"];
 

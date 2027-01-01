@@ -154,20 +154,18 @@
 </head>
 
 <body>
-    <?php if (isset($_SESSION["error_login"])) { ?>
-        <!-- Panggil CDN SweetAlert2 terlebih dahulu jika belum ada di <head> -->
+    <?php if (isset($_SESSION["status"])) { ?>
         <script>
             Swal.fire({
-                icon: 'error',
-                title: 'Gagal Login',
-                text: '<?= $_SESSION["error_login"]; ?>', // Diapit tanda kutip PHP
-                confirmButtonText: 'OK'
+                icon: '<?= $_SESSION["status"] ?>',
+                title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
+                text: '<?= $_SESSION["message"] ?>',
+                confirmButtonText: 'oke'
             });
         </script>
-
         <?php
-        // Hapus session setelah ditampilkan
-        unset($_SESSION["error_login"]);
+        unset($_SESSION["message"]);
+        unset($_SESSION["status"]);
         ?>
     <?php } ?>
 

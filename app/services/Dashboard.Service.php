@@ -21,10 +21,10 @@ class DashboardService
             // =================================
 
             $checkin_today = $this->reservationModel
-                ->getCheckinToday();
+                ->countCheckinToday();
 
             $checkout_today = $this->reservationModel
-                ->getCheckoutToday();
+                ->countCheckoutToday();
 
             $revenue_today = $this->paymentModel
                 ->getRevenueToday();
@@ -45,6 +45,18 @@ class DashboardService
             $data_rooms = $this->roomModel
                 ->getRoomSummary();
 
+            $dirty_room = $this->roomModel->getAllRoomsByStatus('dirty');
+            $maintenance_room = $this->roomModel->getAllRoomsByStatus('maintenance');
+
+            // =================================
+            // ringkasan transaksi
+            // =================================
+
+            $data_last_booked = $this->reservationModel->getBookedTopLast5();
+            $data_last_check_in = $this->reservationModel->getCheckInTopLast5();
+            $data_last_check_out = $this->reservationModel->getCheckOutTopLast5();
+
+            $data_last_payment = $this->paymentModel->getAllPaymentTop5();
 
             // =================================
             // CASH FLOW
@@ -70,6 +82,15 @@ class DashboardService
 
                     "data_reservation" => $data_reservation,
                     "data_rooms" => $data_rooms,
+
+                    "data_last_booked" => $data_last_booked,
+                    "data_last_check_in" => $data_last_check_in,
+                    "data_last_check_out" => $data_last_check_out,
+
+                    "dirty_room" => $dirty_room,
+                    "maintenance_room" => $maintenance_room,
+
+                    "data_last_payment" => $data_last_payment,
 
                     "period" => $period,
                     "cashFlowData" => $cashFlowData,

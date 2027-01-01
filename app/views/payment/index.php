@@ -40,11 +40,11 @@
 
                     <div>
                         <h4 class="page-title mb-0">
-                            Daftar Kamar
+                            Daftar Pembayaran
                         </h4>
 
                         <small class="text-muted">
-                            Melihat Kamar secara Real Time
+                            Melihat Pembayaran secara Real Time
                         </small>
                     </div>
 
@@ -57,7 +57,7 @@
 
                                 <li class="breadcrumb-item active"
                                     aria-current="page">
-                                    Daftar Kamar
+                                    Daftar Pembayaran
                                 </li>
                             </ol>
                         </nav>

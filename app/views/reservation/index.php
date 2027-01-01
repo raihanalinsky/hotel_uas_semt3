@@ -133,10 +133,10 @@ $all_reservation = $all_reservation ?? [];
                                                 <?php
                                                 } elseif ($row["reservation_status"] == "checked_in") {
                                                 ?>
-                                                    <form action="index.php?page=check-out" method="POST" class="m-0">
+                                                    <form action="index.php?page=check-out" id="formCheckOut" method="POST" class="m-0">
                                                         <input type="hidden" name="reservation_id" value="<?= $row['reservation_id'] ?>">
                                                         <input type="hidden" name="status" value="checked_out">
-                                                        <button type="submit" class="btn btn-dark btn-sm w-100">Check Out</button>
+                                                        <button type="button" class="btn btn-dark btn-sm w-100" onclick="alertCheckOut()">Check Out</button>
                                                     </form>
                                                 <?php
                                                 } else {
@@ -200,4 +200,21 @@ $all_reservation = $all_reservation ?? [];
         });
 
     });
+
+    function alertCheckOut() {
+        Swal.fire({
+            icon: "warning",
+            title: "Konfirmasi Check-Out Awal",
+            text: "Tanggal check-out belum sesuai jadwal. Apakah Anda yakin ingin tetap melanjutkan proses check-out?",
+            showCancelButton: true,
+            confirmButtonText: "Oke",
+            cancelButtonText: "Tidak",
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById("formCheckOut").submit();
+            }
+        });
+    }
 </script>

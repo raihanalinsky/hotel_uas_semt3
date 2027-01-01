@@ -1,8 +1,8 @@
 <?php
 
 $data = $data ?? [];
-
 ?>
+
 
 <!DOCTYPE html>
 <html dir="ltr" lang="en">
@@ -19,6 +19,7 @@ $data = $data ?? [];
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css">
     <script src="assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         body {
             margin: 0;
@@ -110,6 +111,24 @@ $data = $data ?? [];
 </head>
 
 <body>
+    <?php if (isset($_SESSION["status"])) { ?>
+
+        <script>
+            Swal.fire({
+
+                icon: '<?= $_SESSION["status"] ?>',
+                title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
+                text: '<?= $_SESSION["message"] ?>',
+                confirmButtonText: 'oke'
+            });
+        </script>
+
+        <?php
+        // Hapus session setelah ditampilkan
+        unset($_SESSION["message"]);
+        unset($_SESSION["status"]);
+        ?>
+    <?php } ?>
 
     <!-- NAVBAR -->
     <header class="topbar profile-navbar" data-navbarbg="skin5">
@@ -251,10 +270,12 @@ $data = $data ?? [];
                             @<?= $data["username"] ?>
                         </p>
 
-                        <form action="index.php?page=my-profile" method="POST">
+                        <!-- <form action="index.php?page=my-profile" method="POST">
                             <input type="hidden" name="username" id="username" value="<?= $data["username"] ?>">
                             <button class="btn btn-info">Edit Profile</button>
-                        </form>
+                        </form> -->
+
+                        <a href="index.php?page=edit-profile&username=<?= $data["username"] ?>" class="btn btn-info">Edit Profile</a>
 
                         <hr class="my-4">
 

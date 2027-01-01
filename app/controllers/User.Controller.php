@@ -71,6 +71,9 @@ class UserController
         $role = $_POST["role"] ?? "";
 
         $result = $this->userService->updateUser($full_name, $username, $password, $role, $user_id);
+        if ($_SESSION["user_id"] == $user_id) {
+            unset($_SESSION["full_name"], $_SESSION["username"], $_SESSION["user_id"], $_SESSION["role"]);
+        }
         $_SESSION["status"] = $result["status"];
         $_SESSION["message"] = $result["message"];
         header("Location: index.php?page=users");
@@ -96,19 +99,32 @@ class UserController
 
     //profile
 
-    public function updateProfile()
-    {
-        $username = $_SESSION["username"] ?? "";
-        $result = $this->userService->findUserByUsername($username);
-        $data = $result['data'] ?? [];
 
-        require_once "../app/views/profile/update.php";
-    }
     public function myProfile()
     {
         $username = $_SESSION["username"] ?? "";
         $result = $this->userService->findUserByUsername($username);
         $data = $result['data'] ?? [];
         require_once "../app/views/profile/index.php";
+    }
+
+    public function updateProfileView()
+    {
+        if (isset($_GET["username"])) {
+            unset($_SESSION["data_user"]);
+            $username = $_GET["username"];
+            $result = $this->userService->findUserByUsername($username);
+            if ($result['status'] != "success") {
+                $_SESSION["status"] = $result['status'];
+                $_SESSION["message"] = $result['message'];
+                header("Location: index.php?page=my-profile");
+                exit;
+            }
+            $_SESSION["data_user"] = $result['data'] ?? [];
+            header("Location: index.php?page=edit-profile");
+            exit;
+        }
+        $data_user = $_SESSION["data_user"] ?? [];
+        require_once "../app/views/profile/update.php";
     }
 }

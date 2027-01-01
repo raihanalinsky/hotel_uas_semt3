@@ -22,7 +22,8 @@ class AuthController
 
         $user = $this->authServices->login($username, $password);
         if (!$user) {
-            $_SESSION["error_login"] = "Username atau Password salah!";
+            $_SESSION["status"] = "error";
+            $_SESSION["message"] = "Username atau Password salah!";
             header("Location: index.php?page=login");
             exit;
         }

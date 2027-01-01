@@ -109,14 +109,13 @@ include "../app/layouts/navbar.php"; ?>
                                         Deskripsi
                                     </label>
 
-                                    <input
+                                    <textarea
                                         required
                                         type="text"
                                         class="form-control"
                                         id="description"
                                         name="description"
-                                        placeholder="Masukkan Deskripsi"
-                                        value="<?= $data['description'] ?>">
+                                        placeholder="Masukkan Deskripsi"><?= htmlspecialchars($data['description'] ?? "") ?></textarea>
                                 </div>
 
                                 <div class="form-group">

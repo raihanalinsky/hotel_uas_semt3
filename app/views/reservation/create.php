@@ -589,7 +589,8 @@ $data_check = $data_check ?? [];
                                                         <option
                                                             value="<?= $row["room_type_id"] ?>">
 
-                                                            <?= htmlspecialchars($row["type_name"]) ?>
+                                                            <?= htmlspecialchars($row["type_name"]) ?> | Kapasitas :
+                                                            <?= htmlspecialchars($row["capacity"]) ?> Orang
 
                                                         </option>
                                                     <?php }

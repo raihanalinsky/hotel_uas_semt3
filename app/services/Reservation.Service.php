@@ -215,6 +215,13 @@ class ReservationService
 
         if ($status === "checked_in") {
 
+            $check_in = $this->reservationModel->findReservationById($id);
+            $now = date("Y-m-d");
+
+            if ($now != $check_in["check_in"]) {
+                return ["status" => "error", "message" => "Belum saatnya check in, tunggu sesuai jadwal!"];
+            }
+
             $check_payment = $this->paymentModel->findPaymentByReservationId($id);
 
             if (!$check_payment) {
@@ -231,20 +238,24 @@ class ReservationService
 
         if ($status == "booked") {
             $room_status = "booked";
+            $query = null;
         } elseif ($status == "checked_in") {
             $room_status = "occupied";
+            $query = "check_in_at";
         } elseif ($status == "checked_out") {
             $room_status = "dirty";
+            $query = "check_out_at";
         } else {
             $room_status = "maintenance";
+            $query = null;
         }
 
         $change_room_status = $this->roomModel->updateStatusRoomByReservationId($id, $room_status);
-        if (!$change_room_status){
+        if (!$change_room_status) {
             return ["status" => "error", "message" => "Gagal mengubah status kamar"];
         }
 
-        $result = $this->reservationModel->updateReservationStatusById($id, $status);
+        $result = $this->reservationModel->updateReservationStatusById($id, $status, $query);
         if ($result) {
             return ["status" => "success", "message" => "Berhasil mengubah status"];
         }

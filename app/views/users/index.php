@@ -90,7 +90,6 @@ $data_users = $data_users ?? [];
                                     <th>No</th>
                                     <th>Nama Lengkap</th>
                                     <th>Username</th>
-                                    <th>Password</th>
                                     <th>Role</th>
                                     <th>Dibuat</th>
                                     <th>Opsi</th>
@@ -103,7 +102,6 @@ $data_users = $data_users ?? [];
                                         <td><?= $n++ ?></td>
                                         <td><?= $row["full_name"] ?></td>
                                         <td><?= $row["username"] ?></td>
-                                        <td><?= password_hash($row["password"], PASSWORD_DEFAULT) ?></td>
                                         <td><?= $row["role"] ?></td>
                                         <td><?= $row["created_at"] ?></td>
                                         <td>

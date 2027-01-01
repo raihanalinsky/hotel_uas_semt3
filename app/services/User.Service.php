@@ -64,9 +64,9 @@ class UserService
         return ["status" => "error", "message" => "Gagal menambahkan akun user!"];
     }
 
-    public function updateUser(string $full_name, string $username, string $password, string $role, int $user_id)
+    public function updateUser(string $full_name, string $username, ?string $password = null, string $role, int $user_id)
     {
-        if (empty($full_name) || empty($username) || empty($password) || empty($role) || $user_id <= 0 || empty($user_id)) {
+        if (empty($full_name) || empty($username) || empty($role) || $user_id <= 0 || empty($user_id)) {
             return ["status" => "error", "message" => "Semua kolom wajib diisi!"];
         }
 
@@ -74,12 +74,17 @@ class UserService
             return ["status" => "error", "message" => "Username tidak boleh mengandung spasi / tab / enter!"];
         }
 
-        if (preg_match('/\s/', $password)) {
-            return ["status" => "error", "message" => "Password tidak boleh mengandung spasi / tab / enter!"];
-        }
+        if ($password != null || $password != "") {
+            if (preg_match('/\s/', $password)) {
+                return ["status" => "error", "message" => "Password tidak boleh mengandung spasi / tab / enter!"];
+            }
 
-        if (strlen($password) <= 5) {
-            return ["status" => "error", "message" => "Password minimal lebih dari 6 huruf!"];
+            if (strlen($password) < 6) {
+                return ["status" => "error", "message" => "Password minimal lebih dari 6 huruf!"];
+            }
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+        } else {
+            $password_hash = null;
         }
 
         $cek = $this->userModel->findByUsername($username, $user_id);
@@ -87,7 +92,6 @@ class UserService
             return ["status" => "error", "message" => "Username sudah digunakan silahkan gunakan yang lain!"];
         }
 
-        $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
         $result = $this->userModel->updateUser($full_name, $username, $password_hash, $role, $user_id);
         if ($result) {

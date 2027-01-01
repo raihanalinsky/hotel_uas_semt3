@@ -9,7 +9,7 @@ class ReservationModel
         $this->connect = $connect;
     }
 
-    public function getCheckinToday(): int
+    public function countCheckinToday(): int
     {
         $query = "
         SELECT COUNT(*) AS total
@@ -23,7 +23,7 @@ class ReservationModel
         return (int) $result->fetch_assoc()["total"];
     }
 
-    public function getCheckoutToday(): int
+    public function countCheckoutToday(): int
     {
         $query = "
         SELECT COUNT(*) AS total
@@ -35,6 +35,56 @@ class ReservationModel
         $result = $this->connect->query($query);
 
         return (int) $result->fetch_assoc()["total"];
+    }
+
+    public function getBookedTopLast5()
+    {
+        $stmt = $this->connect->query("SELECT 
+                r.reservation_id, 
+                r.guest_id, 
+                g.full_name, 
+                r.booking_date,
+                rt.type_name
+            FROM reservations r 
+            JOIN guests g ON g.guest_id = r.guest_id 
+            JOIN rooms rs ON rs.room_id = r.room_id 
+            JOIN room_types rt ON rt.room_type_id = rs.room_type_id 
+            ORDER BY r.booking_date DESC, r.reservation_id DESC 
+            LIMIT 5");
+
+        return $stmt ? $stmt->fetch_all(MYSQLI_ASSOC) : [];
+    }
+    public function getCheckInTopLast5()
+    {
+        $stmt = $this->connect->query("SELECT 
+                g.full_name, 
+                rt.type_name,
+                rs.room_number
+            FROM reservations r 
+            JOIN guests g ON g.guest_id = r.guest_id 
+            JOIN rooms rs ON rs.room_id = r.room_id 
+            JOIN room_types rt ON rt.room_type_id = rs.room_type_id 
+            WHERE r.check_in_at IS NOT NULL
+            ORDER BY r.check_in_at DESC, r.reservation_id DESC 
+            LIMIT 5");
+
+        return $stmt ? $stmt->fetch_all(MYSQLI_ASSOC) : [];
+    }
+    public function getCheckOutTopLast5()
+    {
+        $stmt = $this->connect->query("SELECT 
+                g.full_name, 
+                rt.type_name,
+                rs.room_number
+            FROM reservations r 
+            JOIN guests g ON g.guest_id = r.guest_id 
+            JOIN rooms rs ON rs.room_id = r.room_id 
+            JOIN room_types rt ON rt.room_type_id = rs.room_type_id
+            WHERE r.check_out_at IS NOT NULL
+            ORDER BY r.check_out_at DESC, r.reservation_id DESC 
+            LIMIT 5");
+
+        return $stmt ? $stmt->fetch_all(MYSQLI_ASSOC) : [];
     }
 
     public function getReservationSummary(): array
@@ -71,24 +121,6 @@ class ReservationModel
 
         return $result->fetch_assoc();
     }
-
-    public function countAllReservationByStatus(?string $status = null)
-    {
-        if ($status !== null) {
-            $stmt = $this->connect->prepare("SELECT count(*) as total FROM reservations WHERE reservation_status = ?;");
-
-            $stmt->bind_param("s", $status);
-        } else {
-            $stmt = $this->connect->prepare("SELECT count(*) as total FROM reservations");
-        }
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $total = $result->fetch_assoc();
-
-        $data = $total["total"] ?? 0;
-        return $data;
-    }
-
     public function addReservation(int $guest_id, int $user_id, int $room_id, int $guest_count, int $price_per_night, string $checkin, string $checkout, string $reservation_status)
     {
         $stmt = $this->connect->prepare("INSERT INTO reservations(guest_id, user_id, room_id, guest_count, price_per_night, check_in, check_out, reservation_status) VALUES (?,?,?,?,?,?,?,?)");
@@ -125,7 +157,7 @@ class ReservationModel
     JOIN rooms rm ON r.room_id = rm.room_id
     LEFT JOIN payments p ON r.reservation_id = p.reservation_id
     GROUP BY r.reservation_id
-    ORDER BY r.booking_date DESC");
+    ORDER BY r.check_in DESC, r.booking_date DESC");
 
         return $stmt ? $stmt->fetch_all(MYSQLI_ASSOC) : [];
     }
@@ -195,12 +227,28 @@ class ReservationModel
         return $result;
     }
 
-    public function updateReservationStatusById(int $id, string $status)
+    public function updateReservationStatusById(int $id, string $status, ?string $query = null)
     {
-        $stmt = $this->connect->prepare("UPDATE reservations SET reservation_status = ? WHERE reservation_id = ?");
+        if ($query !== null) {
+            $allowedColumns = ['check_in_at', 'check_out_at'];
+
+            if (!in_array($query, $allowedColumns, true)) {
+                throw new InvalidArgumentException("Kolom tanggal tidak valid: " . $query);
+            }
+
+            $sql = "UPDATE reservations SET reservation_status = ?, `$query` = now() WHERE reservation_id = ?";
+        } else {
+            $sql = "UPDATE reservations SET reservation_status = ? WHERE reservation_id = ?";
+        }
+
+        $stmt = $this->connect->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
         $stmt->bind_param("si", $status, $id);
         $result = $stmt->execute();
-
         $stmt->close();
 
         return $result;

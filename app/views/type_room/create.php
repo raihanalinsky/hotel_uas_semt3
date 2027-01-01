@@ -115,13 +115,13 @@
                                         Deskripsi
                                     </label>
 
-                                    <input
+                                    <textarea
                                         required
                                         type="text"
                                         class="form-control"
                                         id="description"
                                         name="description"
-                                        placeholder="Masukkan Deskripsi">
+                                        placeholder="Masukkan Deskripsi"></textarea>
                                 </div>
 
                                 <div class="form-group">
