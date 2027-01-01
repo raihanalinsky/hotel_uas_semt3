@@ -1,8 +1,6 @@
 <?php
 
-/**
- * @var mixed $data_payment
- */
+$data_payment = $data_payment ?? [];
 
 ?>
 

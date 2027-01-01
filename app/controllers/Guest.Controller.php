@@ -17,7 +17,6 @@ class GuestController
             header("Location: index.php?page=405");
         }
 
-        $guest_id = $_POST["guest_id"] ?? "";
         $full_name = $_POST["full_name"] ?? "";
         $identity_type = $_POST["identity_type"] ?? "";
         $identity_number = $_POST["identity_number"] ?? "";
@@ -101,7 +100,6 @@ class GuestController
     }
     public function report()
     {
-
         $data_guests = $this->guestService->getAllGuests() ?? [];
         require_once "../app/views/guests/report.php";
     }

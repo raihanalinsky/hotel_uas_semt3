@@ -1,8 +1,6 @@
 <?php
 
-/**
- * @var mixed $data_guests
- */
+$data_guests = $data_guests ?? [];
 
 ?>
 

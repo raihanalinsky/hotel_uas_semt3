@@ -1,8 +1,6 @@
 <?php
 
-/**
- * @var mixed $data
- */
+$data = $data ?? [];
 
 include "../app/layouts/navbar.php"; ?>
 
@@ -237,8 +235,8 @@ include "../app/layouts/navbar.php"; ?>
     <!-- End Main Wrapper -->
     </div>
     <script>
-        function cancel(){
-            window.location.href=`index.php?page=guest`;
+        function cancel() {
+            window.location.href = `index.php?page=guest`;
         }
     </script>
 </body>

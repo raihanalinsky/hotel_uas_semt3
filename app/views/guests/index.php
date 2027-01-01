@@ -1,8 +1,6 @@
 <?php
 
-/**
- * @var mixed $data_guests
- */
+$data_guests = $data_guests ?? [];
 
 ?>
 
@@ -10,17 +8,17 @@
 <?php include "../app/layouts/sidebar.php"; ?>
 <?php if (isset($_SESSION["status"])) { ?>
 
-    <script>
-        Swal.fire({
+<script>
+Swal.fire({
 
-            icon: '<?= $_SESSION["status"] ?>',
-            title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
-            text: '<?= $_SESSION["message"] ?>',
-            confirmButtonText: 'oke'
-        });
-    </script>
+    icon: '<?= $_SESSION["status"] ?>',
+    title: '<?= $_SESSION["status"] === "success" ? "Berhasil" : "Gagal" ?>',
+    text: '<?= $_SESSION["message"] ?>',
+    confirmButtonText: 'oke'
+});
+</script>
 
-    <?php
+<?php
     // Hapus session setelah ditampilkan
     unset($_SESSION["message"]);
     unset($_SESSION["status"]);
@@ -88,10 +86,7 @@
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-4">
-                            <input
-                                type="text"
-                                id="search_guest"
-                                class="form-control"
+                            <input type="text" id="search_guest" class="form-control"
                                 placeholder="Cari nama, tipe identitas, nomor identitas...">
                         </div>
                     </div>
@@ -112,27 +107,28 @@
                             <tbody>
                                 <?php $no = 1;
                                 foreach ($data_guests as $row) { ?>
-                                    <tr>
-                                        <td><?= $no++ ?></td>
-                                        <td><?= $row["full_name"] ?></td>
-                                        <td><?= $row["identity_type"] ?></td>
-                                        <td><?= $row["identity_number"] ?></td>
-                                        <td><?= $row["email"] ?></td>
-                                        <td><?= $row["phone"] ?></td>
-                                        <td><?= $row["address"] ?></td>
-                                        <td>
-                                            <div class="d-grid gap-2" style="width: fit-content;">
-                                                <a href="index.php?page=edit-guest&guest_id=<?= $row['guest_id'] ?>" class="btn btn-info w-100">
-                                                    Edit
-                                                </a>
+                                <tr>
+                                    <td><?= $no++ ?></td>
+                                    <td><?= $row["full_name"] ?></td>
+                                    <td><?= $row["identity_type"] ?></td>
+                                    <td><?= $row["identity_number"] ?></td>
+                                    <td><?= $row["email"] ?></td>
+                                    <td><?= $row["phone"] ?></td>
+                                    <td><?= $row["address"] ?></td>
+                                    <td>
+                                        <div class="d-grid gap-2" style="width: fit-content;">
+                                            <a href="index.php?page=edit-guest&guest_id=<?= $row['guest_id'] ?>"
+                                                class="btn btn-info w-100">
+                                                Edit
+                                            </a>
 
-                                                <form action="index.php?page=delete-guest" method="POST" class="m-0">
-                                                    <input type="hidden" name="guest_id" value="<?= $row['guest_id'] ?>">
-                                                    <button type="submit" class="btn btn-warning w-100">Delete</button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                            <form action="index.php?page=delete-guest" method="POST" class="m-0">
+                                                <input type="hidden" name="guest_id" value="<?= $row['guest_id'] ?>">
+                                                <button type="submit" class="btn btn-warning w-100">Delete</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
                                 <?php } ?>
                             </tbody>
                         </table>
@@ -145,26 +141,26 @@
     <?php include "../app/layouts/footer.php"; ?>
 </div>
 <script>
-    const searchInput = document.getElementById("search_guest");
-    const table = document.getElementById("zero_config");
+const searchInput = document.getElementById("search_guest");
+const table = document.getElementById("zero_config");
 
-    searchInput.addEventListener("input", function() {
+searchInput.addEventListener("input", function() {
 
-        const keyword = this.value.toLowerCase();
+    const keyword = this.value.toLowerCase();
 
-        const rows = table.querySelectorAll("tbody tr");
+    const rows = table.querySelectorAll("tbody tr");
 
-        rows.forEach(row => {
+    rows.forEach(row => {
 
-            const data = row.textContent.toLowerCase();
+        const data = row.textContent.toLowerCase();
 
-            if (data.includes(keyword)) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
-
-        });
+        if (data.includes(keyword)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
 
     });
+
+});
 </script>

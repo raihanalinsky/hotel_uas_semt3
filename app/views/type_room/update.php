@@ -1,9 +1,6 @@
 <?php
 
-/**
- *  @var mixed $data
-
- */
+$data = $data ?? [];
 
 include "../app/layouts/navbar.php"; ?>
 

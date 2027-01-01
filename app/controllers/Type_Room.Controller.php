@@ -6,7 +6,6 @@ class TypeRoomController
         private TypeRoomService $type_room_Service
     ) {}
 
-    // Menampilkan seluruh kategori
     public function index()
     {
         $categories = $this->type_room_Service->getAllCategory();
@@ -14,13 +13,11 @@ class TypeRoomController
         require_once "../app/views/type_room/index.php";
     }
 
-    // Menampilkan form tambah
     public function createTypeRoom()
     {
         require_once "../app/views/type_room/create.php";
     }
 
-    // Memproses penambahan kategori
     public function create()
     {
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {

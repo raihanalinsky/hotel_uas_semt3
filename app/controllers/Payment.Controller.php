@@ -28,7 +28,7 @@ class PaymentController
                 header("Location: index.php?page=payment");
                 exit;
             }
-            unset($_SESSION["data"]);
+            unset($_SESSION["data"], $_SESSION["remaining_payment"]);
             $_SESSION["data"] = $result["data"];
             $_SESSION["remaining_payment"] = $result["remaining_payment"];
             header("Location: index.php?page=edit-payment");

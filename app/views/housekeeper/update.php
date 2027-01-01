@@ -1,9 +1,8 @@
 <?php
 
-/**
- * @var mixed $data_rooms
- * @var mixed $data_category_rooms
- */
+$data_rooms = $data_rooms ?? [];
+
+$data_category_rooms = $data_category_rooms ?? [];
 
 include "../app/layouts/navbar.php"; ?>
 

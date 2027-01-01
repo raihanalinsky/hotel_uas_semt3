@@ -1,8 +1,6 @@
 <?php
 
-/**
- * @var mixed $categories
- */
+$categories = $categories ?? [];
 
 ?>
 
